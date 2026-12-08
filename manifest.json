@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T17:11:15.941Z",
+  "generatedAt": "2026-12-08T17:32:32.622Z",
   "algorithm": "sha256",
   "entries": [
     {
@@ -111,8 +111,8 @@
       "path": "harness/docs/model-watch.md",
       "installPath": "docs/model-watch.md",
       "origin": "~/.config/opencode/docs/model-watch.md",
-      "sha256": "338d1280f80bc2d35aa0bc0a708873e659a17f6985629bc7ab4527fd1003e9c2",
-      "size": 3195,
+      "sha256": "3160cf0cd40fba70616ebbe63c32bd0416217a88a15fd625c1c19e723276cbe2",
+      "size": 561,
       "mode": "666"
     },
     {
@@ -535,8 +535,8 @@
       "path": "harness/scripts/model-watch.py",
       "installPath": "scripts/model-watch.py",
       "origin": "~/.config/opencode/scripts/model-watch.py",
-      "sha256": "b7c5106b2b1c838fbf267b2865dc8e4052525fc9f972fde2baf8d91b192861b7",
-      "size": 7215,
+      "sha256": "094d3acb410478d7e9bd316da3adec10b7f7fe51489fa9a0e2f422f9b86a2a0a",
+      "size": 10890,
       "mode": "666"
     },
     {

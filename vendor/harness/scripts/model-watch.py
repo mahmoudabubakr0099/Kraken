@@ -23,6 +23,8 @@ import argparse
 import json
 import re
 import sys
+import shutil
+import subprocess
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
@@ -60,6 +62,8 @@ RELEASE_HINT = re.compile(
     r"adds? (?:a )?model|provider .{0,20}added|context window)",
     re.IGNORECASE,
 )
+# A release-note line only counts if it names a versioned model (GLM 5.3, MiniMax M4).
+VERSIONED_MODEL = re.compile(r"\b([A-Z][A-Za-z0-9]{1,15}(?:\.[A-Za-z0-9]{1,10})?[- ]?\d{1,2}(?:\.\d{1,2})?)\b")
 MODEL_NAME = re.compile(r"\b([A-Z][A-Za-z0-9]+(?:\s?[0-9]+(?:\.[0-9]+)?)?(?:\s?(?:Flash|Pro|Alpha|Beta|Super|Mini|Max|VL|Savant))?)\b")
 
 
@@ -107,6 +111,54 @@ def signature(item: str) -> str:
     return re.sub(r"\W+", " ", item.lower())[:160].strip()
 
 
+def catalog_models() -> set[str]:
+    """Model ids this install can actually use, from `opencode models` (local, no network)."""
+    exe = shutil.which("opencode") or shutil.which("opencode.cmd") or "opencode"
+    try:
+        # npm shims on Windows need the .cmd resolution shutil.which provides;
+        # a bare "opencode" raised FileNotFoundError and silently emptied the set.
+        out = subprocess.run([exe, "models"], capture_output=True, text=True, timeout=60,
+                             shell=False)
+        text = (out.stdout or "") + (out.stderr or "")
+    except Exception:
+        return set()
+    ids = set()
+    for line in text.splitlines():
+        line = line.strip()
+        if not line or " " in line and "/" not in line:
+            continue
+        for token in re.split(r"\s+", line):
+            if "/" in token and len(token) > 3:
+                ids.add(token.lower())
+    return ids
+
+
+def _variants(model: str) -> list[str]:
+    """Id tail, minus qualifiers: subq-savant-1.4-free -> subqsavant14."""
+    base = model.lower()
+    out = {base}
+    for sep in ("-free", "-beta", "-alpha", "-preview", "-experimental"):
+        if sep in base:
+            out.add(base.split(sep, 1)[0])
+    out.add(re.sub(r"-(?:free|beta|alpha|preview|experimental)$", "", base))
+    return [re.sub(r"\W+", "", v) for v in out if v]
+
+
+def match_catalog(item_text: str, ids: set[str]) -> str | None:
+    """Longest catalog id whose model name appears in the item text.
+
+    Qualifier suffixes must not defeat the match: the announcement says
+    "SubQ Savant 1.4", the catalog id is opencode/subq-savant-1.4-free.
+    """
+    hay = re.sub(r"\W+", "", item_text.lower())
+    best, best_len = None, 0
+    for mid in ids:
+        for needle in _variants(mid.split("/", 1)[-1]):
+            if len(needle) >= 4 and needle in hay and len(needle) > best_len:
+                best, best_len = mid, len(needle)
+    return best
+
+
 def load_state() -> dict:
     if STATE.is_file():
         try:
@@ -127,7 +179,7 @@ def main() -> int:
     seen: dict = state.setdefault("seen", {})
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
 
-    failures, new_items = [], []
+    failures, new_items, changelog_skipped = [], [], 0
     for name, url in SOURCES:
         try:
             text = strip_tags(fetch(url))
@@ -137,6 +189,9 @@ def main() -> int:
         for line in item_lines(text):
             if name == "releases" and not RELEASE_HINT.search(line):
                 continue
+            if name == "releases" and not VERSIONED_MODEL.search(line):
+                changelog_skipped += 1
+                continue
             sig = signature(line)
             if not sig or sig in seen:
                 continue
@@ -144,29 +199,51 @@ def main() -> int:
             new_items.append({"at": now, "source": name, "text": line[:300], "url": url})
 
     new_items = new_items[: args.limit]
+    ids = catalog_models()
+    for it in new_items:
+        mid = match_catalog(it["text"], ids)
+        it["modelId"] = mid
+        it["catalog"] = "listed" if mid else ("announced" if it["source"] == "x" else "unmatched")
     result = {
         "checkedAt": now,
         "new": len(new_items),
         "items": new_items,
         "failures": failures,
+        "changelogSkipped": changelog_skipped,
     }
 
-    if not args.dry_run and new_items:
-        # 1) harness signal inbox
-        INBOX.parent.mkdir(parents=True, exist_ok=True)
-        with INBOX.open("a", encoding="utf-8") as fh:
-            for it in new_items:
-                fh.write(json.dumps({"type": "model-release", "at": it["at"], "source": it["source"],
-                                     "text": it["text"], "url": it["url"]}) + "\n")
-        # 2) a dated doc the agent can read
+    if not args.dry_run:
+        # 1) harness signal inbox (only genuinely new items)
+        if new_items:
+            INBOX.parent.mkdir(parents=True, exist_ok=True)
+            with INBOX.open("a", encoding="utf-8") as fh:
+                for it in new_items:
+                    fh.write(json.dumps({"type": "model-release", "at": it["at"], "source": it["source"],
+                                         "text": it["text"], "url": it["url"],
+                                     "modelId": it.get("modelId"), "catalog": it.get("catalog")}) + "\n")
+        # 2) the doc's header always records the last CHECK, even with 0 new items:
+        # "Last run" that only moves when something is found reads as a stale watcher.
         DOC.parent.mkdir(parents=True, exist_ok=True)
-        lines = ["# Model watch", "", f"Last run: {now}", ""]
+        old = []
         if DOC.is_file():
-            old = DOC.read_text(encoding="utf-8").splitlines()[4:]
-        else:
-            old = []
-        block = [f"## {now[:10]}", ""] + [f"- **{it['source']}** - {it['text']}  " for it in new_items] + [""]
-        DOC.write_text("\n".join(lines + block + old) + "\n", encoding="utf-8")
+            old = DOC.read_text(encoding="utf-8").splitlines()
+            try:
+                old = old[old.index(next(l for l in old if l.startswith("## "))):]
+            except StopIteration:
+                old = []
+        head = ["# Model watch", "", f"Last run: {now}", f"Last result: {len(new_items)} new item(s)"
+                + (f"; failed: {', '.join(failures)}" if failures else ""), ""]
+        block = []
+        if new_items:
+            bullets = [f"- **{it['source']}** [{it.get('modelId') or it.get('catalog')}] - {it['text']}  " for it in new_items]
+            today = now[:10]
+            if old and old[0].strip() == f"## {today}":
+                # same day again: keep one heading, put the newest bullets first
+                old = old[2:] if len(old) > 1 and old[1].strip() == "" else old[1:]
+                block = [f"## {today}", ""] + bullets + [""]
+            else:
+                block = [f"## {today}", ""] + bullets + [""]
+        DOC.write_text("\n".join(head + block + old) + "\n", encoding="utf-8")
 
     if not args.dry_run:
         STATE.parent.mkdir(parents=True, exist_ok=True)
@@ -177,9 +254,10 @@ def main() -> int:
     if args.json:
         print(json.dumps(result, indent=1))
     else:
-        print(f"new={len(new_items)} failures={','.join(failures) or '-'}")
+        print(f"new={len(new_items)} changelog_skipped={changelog_skipped} failures={','.join(failures) or '-'}")
         for it in new_items:
-            print(f"  [{it['source']}] {it['text'][:150]}")
+            tag = it.get("modelId") or it.get("catalog")
+            print(f"  [{it['source']}:{tag}] {it['text'][:150]}")
     return 0
 
 
