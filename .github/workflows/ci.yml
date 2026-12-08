@@ -28,8 +28,14 @@ jobs:
       - name: Sandbox install
         shell: bash
         run: |
-          node tui/index.mjs --home "$RUNNER_TEMP/kh" --yes
-          node tui/index.mjs --home "$RUNNER_TEMP/kh" --yes | grep -E "wrote +0 file"
+          # Exit 1 is expected on a clean runner: Hermes is a user-installed
+          # prerequisite, so step 3 reports blocked and the verdict is not DONE.
+          node tui/index.mjs --home "$RUNNER_TEMP/kh" --yes || true
+          test -f "$RUNNER_TEMP/kh/.config/opencode/opencode.jsonc"
+          test -d "$RUNNER_TEMP/kh/.config/opencode/plugins"
+          # Second run must be idempotent: 0 files written.
+          node tui/index.mjs --home "$RUNNER_TEMP/kh" --yes | tee /tmp/run2.log || true
+          grep -qE "wrote +0 file" /tmp/run2.log
       - name: Sandbox rollback
         shell: bash
         run: node tui/index.mjs --home "$RUNNER_TEMP/kh" --rollback
