@@ -9,6 +9,7 @@ import path from 'node:path';
 import process from 'node:process';
 import { fileURLToPath } from 'node:url';
 import { repoRoot, home as resolveHome, hermesDir, normalizeTildes, expandTilde } from './core/paths.mjs';
+import { loadIndex, findSkill, describe, sourceDir, cloneCommand, defaultTargetDir, scratchDir } from './core/skills.mjs';
 import { loadStore } from './core/secrets.mjs';
 import { createReport, addStep, finalizeReport, writeReport, pathFingerprint } from './core/report.mjs';
 import { readManifest, verifyManifest } from './core/manifest.mjs';
@@ -23,6 +24,7 @@ import {
   stepLine,
   ttyKeySource,
 } from './ui.mjs';
+import { runCmd } from './steps/_common.mjs';
 import * as stepPreflight from './steps/1-preflight.mjs';
 import * as stepOpencode from './steps/2-opencode.mjs';
 import * as stepHermes from './steps/3-hermes.mjs';
@@ -73,6 +75,8 @@ export function usage() {
     '  --rollback         restore the tree recorded by the last install report',
     '  --doctor           print environment diagnostics; writes nothing',
     '  --print-plan       print the numbered step plan without executing it',
+    '  --skill-list [q]   list catalogued skills (272, not vendored), optional filter',
+    '  --skill-install <id>  enable one catalogued skill into skills/Claude/<id>',
     '',
     'Options:',
     '  --yes              non-interactive: never prompt',
@@ -142,6 +146,13 @@ export function parseArgs(argv = []) {
       case '--report': flags.report = value(); break;
       case '--verify-manifest': flags.verifyManifest = true; break;
       case '--rollback': flags.rollback = true; break;
+      case '--skill-install': flags.skillInstall = value(); break;
+      case '--skill-list':
+        // optional filter: --skill-list seo  /  --skill-list=seo  /  bare flag
+        flags.skillList = inlineValue !== null
+          ? inlineValue
+          : (i + 1 < args.length && !args[i + 1].startsWith('-') ? args[(i += 1)] : true);
+        break;
       case '--force': flags.force = true; break;
       case '--doctor': flags.doctor = true; break;
       case '--no-color': flags.noColor = true; break;
@@ -166,6 +177,8 @@ export function modeOf(flags) {
   if (flags.rollback) modes.push('rollback');
   if (flags.doctor) modes.push('doctor');
   if (flags.printPlan) modes.push('print-plan');
+  if (flags.skillInstall) modes.push('skill-install');
+  if (flags.skillList) modes.push('skill-list');
   if (modes.length > 1) throw new UsageError(`choose one mode: ${modes.join(', ')}`);
   return modes[0] || 'install';
 }
@@ -418,6 +431,111 @@ function printNextSteps(ctx) {
   if (!ctx.flags.openKeys) print(ctx, 'Tip: add --open-keys to open these pages in your browser.');
 }
 
+
+// ---------------------------------------------------------------- skill library
+// The reel's 272 skills are catalogued in data/skill-index.json but not vendored.
+// These two commands make one of them live without shipping 131 MB.
+
+function skillIndexPath(ctx) {
+  const local = path.join(ctx.configDir, 'skill-library', 'index.json');
+  const shipped = path.join(ctx.repoRoot, 'data', 'skill-index.json');
+  if (fs.existsSync(shipped)) return shipped;
+  if (fs.existsSync(local)) return local;
+  return null;
+}
+
+function runSkillList(ctx) {
+  const file = skillIndexPath(ctx);
+  if (!file) {
+    print(ctx, '[!!] no skill index found (data/skill-index.json missing)');
+    return 1;
+  }
+  const skills = loadIndex(file);
+  const q = String(ctx.flags.skillList === true ? '' : ctx.flags.skillList || '').toLowerCase();
+  const rows = q ? skills.filter((s) => `${s.id} ${s.repo} ${s.description}`.toLowerCase().includes(q)) : skills;
+  print(ctx, `${rows.length} of ${skills.length} skills${q ? ` matching "${q}"` : ''}:`);
+  for (const s of rows.slice(0, 200)) print(ctx, `  ${describe(s)}`);
+  if (rows.length > 200) print(ctx, `  ... ${rows.length - 200} more; narrow the query`);
+  print(ctx, '');
+  print(ctx, 'Enable one:  node tui/index.mjs --skill-install <id>');
+  return 0;
+}
+
+
+function findSkillDir(root, id) {
+  const stack = [root];
+  while (stack.length) {
+    const cur = stack.pop();
+    let entries = [];
+    try { entries = fs.readdirSync(cur, { withFileTypes: true }); } catch { continue; }
+    if (entries.some((e) => e.isFile() && e.name === 'SKILL.md') && path.basename(cur) === id) return cur;
+    for (const e of entries) if (e.isDirectory() && e.name !== '.git') stack.push(path.join(cur, e.name));
+  }
+  return null;
+}
+
+function runSkillInstall(ctx) {
+  const file = skillIndexPath(ctx);
+  if (!file) {
+    print(ctx, '[!!] no skill index found (data/skill-index.json missing)');
+    return 1;
+  }
+  const found = findSkill(loadIndex(file), ctx.flags.skillInstall);
+  if (found.error) {
+    print(ctx, `[!!] ${found.error}`);
+    for (const c of found.candidates || []) print(ctx, `     ${c}`);
+    return 2;
+  }
+  const skill = found.match;
+  const target = defaultTargetDir(ctx.configDir, skill);
+  if (fs.existsSync(path.join(target, 'SKILL.md')) && !ctx.flags.force) {
+    print(ctx, `[ok] ${skill.id} already installed at ${target}`);
+    print(ctx, '     re-run with --force to overwrite');
+    return 0;
+  }
+
+  let { dir } = sourceDir(skill, { configDir: ctx.configDir });
+  let tmp = null;
+  if (!dir) {
+    tmp = scratchDir(skill);
+    fs.rmSync(tmp, { recursive: true, force: true });
+    const { cmd, args } = cloneCommand(skill, tmp);
+    print(ctx, `[..] ${skill.repo} not local; cloning (shallow)...`);
+    const res = runCmd(ctx, cmd, args, { timeoutMs: 180000 });
+    if (res.exitCode !== 0) {
+      print(ctx, `[!!] clone failed: ${(res.stderr || res.stdout || '').split('\n')[0]}`);
+      return 1;
+    }
+    // The index path is relative to the local library root, which carries a
+    // repo-name segment (mattpocock_skills/...). Inside a fresh clone that
+    // segment is the checkout itself, so drop it and fall back to a search.
+    const rel = skill.path.split('/').slice(1).join('/');
+    dir = path.join(tmp, rel);
+    if (!fs.existsSync(path.join(dir, 'SKILL.md'))) {
+      const hit = findSkillDir(tmp, skill.id);
+      if (hit) dir = hit;
+    }
+  }
+  if (!fs.existsSync(path.join(dir, 'SKILL.md'))) {
+    print(ctx, `[!!] ${skill.path} has no SKILL.md in ${skill.repo}`);
+    if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
+    return 1;
+  }
+  if (fs.existsSync(target)) {
+    const backup = `${target}.bak-${new Date().toISOString().replace(/[:.]/g, '-')}`;
+    fs.cpSync(target, backup, { recursive: true });
+    fs.rmSync(target, { recursive: true, force: true });
+    print(ctx, `[ok] previous copy backed up to ${backup}`);
+  }
+  fs.mkdirSync(path.dirname(target), { recursive: true });
+  fs.cpSync(dir, target, { recursive: true });
+  if (tmp) fs.rmSync(tmp, { recursive: true, force: true });
+  print(ctx, `[ok] ${skill.id} installed -> ${target}`);
+  print(ctx, `     ${skill.repo} (${skill.license || 'no license'})`);
+  print(ctx, '     Restart OpenCode or start a new session to load it.');
+  return 0;
+}
+
 function runVerifyManifest(ctx) {
   const manifestFile = path.join(ctx.repoRoot, 'manifest.json');
   if (!fs.existsSync(manifestFile)) {
@@ -576,6 +694,8 @@ export async function main(argv = process.argv.slice(2), opts = {}) {
     if (mode === 'rollback') return runRollback(ctx);
     if (mode === 'doctor') return await runDoctor(ctx);
     if (mode === 'print-plan') return await runPrintPlan(ctx);
+    if (mode === 'skill-list') return runSkillList(ctx);
+    if (mode === 'skill-install') return runSkillInstall(ctx);
     return await runInstall(ctx);
   } catch (err) {
     if (err instanceof InterruptError || ctx.interrupted) {

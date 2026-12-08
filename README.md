@@ -208,3 +208,18 @@ MIT - see [LICENSE](LICENSE). Fully open source: use, modify, redistribute, sell
 The eight enabled Claude skills are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 Another 272 skills from the same ten repositories are catalogued (not loaded) in
 [docs/skill-library.md](docs/skill-library.md) - searchable by id, repo and license.
+
+## Skill library commands
+
+Only eight Claude skills ship enabled. The other 272 are catalogued in
+`docs/skill-library.md` and `data/skill-index.json`; enable any one by name:
+
+```sh
+node tui/index.mjs --skill-list seo        # search the catalogue
+node tui/index.mjs --skill-install grill-me
+```
+
+`--skill-install` copies from `~/.config/opencode/skill-library` when present,
+otherwise it shallow-clones that one upstream repo, copies the skill into
+`skills/Claude/<id>/`, backs up any previous copy, and tells you to restart.
+Refuses to guess: a name that exists in two repos lists candidates instead.

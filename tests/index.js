@@ -15,3 +15,4 @@ import './vendor-hygiene.test.mjs';
 import './bridge-merge.test.mjs';
 import './verify-parse.test.mjs';
 import './build-fixes.test.mjs';
+import './skill-install.test.mjs';

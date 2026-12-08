@@ -1,0 +1,2454 @@
+{
+ "generated": "2026-12-08T16:54:59",
+ "count": 272,
+ "skills": [
+  {
+   "id": "ask-matt",
+   "name": "ask-matt",
+   "description": "Ask which skill or flow fits your situation. A router over the skills in this repo.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/ask-matt",
+   "stray": false
+  },
+  {
+   "id": "code-review",
+   "name": "code-review",
+   "description": "Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo's documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them s",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/code-review",
+   "stray": false
+  },
+  {
+   "id": "codebase-design",
+   "name": "codebase-design",
+   "description": "Shared vocabulary for designing deep modules. Use when the user wants to design or improve a module's interface, find deepening opportunities, decide where a seam goes, make code more testable or AI-navigable, or when another skill needs the deep-module vocabulary.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/codebase-design",
+   "stray": false
+  },
+  {
+   "id": "diagnosing-bugs",
+   "name": "diagnosing-bugs",
+   "description": "Diagnosis loop for hard bugs and performance regressions. Use when the user says \"diagnose\"/\"debug this\", or reports something broken/throwing/failing/slow.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/diagnosing-bugs",
+   "stray": false
+  },
+  {
+   "id": "domain-modeling",
+   "name": "domain-modeling",
+   "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/domain-modeling",
+   "stray": false
+  },
+  {
+   "id": "grill-with-docs",
+   "name": "grill-with-docs",
+   "description": "A relentless interview to sharpen a plan or design, which also creates docs (ADR's and glossary) as we go.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/grill-with-docs",
+   "stray": false
+  },
+  {
+   "id": "implement",
+   "name": "implement",
+   "description": "Implement a piece of work based on a spec or set of tickets.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/implement",
+   "stray": false
+  },
+  {
+   "id": "implement-spec",
+   "name": "implement-spec",
+   "description": "Implement the result of /to-spec and /to-tickets in code.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/implement-spec",
+   "stray": false
+  },
+  {
+   "id": "improve-codebase-architecture",
+   "name": "improve-codebase-architecture",
+   "description": "Scan a codebase for deepening opportunities, present them as a visual HTML report, then grill through whichever one you pick.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/improve-codebase-architecture",
+   "stray": false
+  },
+  {
+   "id": "pr",
+   "name": "pr",
+   "description": "Use when writing a PR body.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/pr",
+   "stray": false
+  },
+  {
+   "id": "prototype",
+   "name": "prototype",
+   "description": "Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic feels right, or explore what a UI should look like.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/prototype",
+   "stray": false
+  },
+  {
+   "id": "research",
+   "name": "research",
+   "description": "Investigate a question against high-trust primary sources and capture the findings as a Markdown file in the repo. Use when the user wants a topic researched, docs or API facts gathered, or reading legwork delegated to a background agent.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/research",
+   "stray": false
+  },
+  {
+   "id": "retro",
+   "name": "retro",
+   "description": "Conduct a retrospective on a coding session.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/retro",
+   "stray": false
+  },
+  {
+   "id": "setup-matt-pocock-skills",
+   "name": "setup-matt-pocock-skills",
+   "description": "Configure this repo for the engineering skills: set up its issue tracker, triage label vocabulary, and domain doc layout. Run once before first use of the other engineering skills.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/setup-matt-pocock-skills",
+   "stray": false
+  },
+  {
+   "id": "tdd",
+   "name": "tdd",
+   "description": "Test-driven development. Use when the user wants to build features or fix bugs test-first, mentions \"red-green-refactor\", or wants integration tests.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/tdd",
+   "stray": false
+  },
+  {
+   "id": "to-spec",
+   "name": "to-spec",
+   "description": "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/to-spec",
+   "stray": false
+  },
+  {
+   "id": "to-tickets",
+   "name": "to-tickets",
+   "description": "Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/to-tickets",
+   "stray": false
+  },
+  {
+   "id": "triage",
+   "name": "triage",
+   "description": "Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready briefs.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/triage",
+   "stray": false
+  },
+  {
+   "id": "wayfinder",
+   "name": "wayfinder",
+   "description": "Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/wayfinder",
+   "stray": false
+  },
+  {
+   "id": "wizard",
+   "name": "wizard",
+   "description": "Generate an interactive bash wizard that walks a human through steps only they can perform. Use when provisioning infrastructure, setting up credentials or CI secrets, walking an unfamiliar third-party dashboard, or running a one-off migration or cutover. Don't invoke this for steps the agent can pe",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/engineering/wizard",
+   "stray": false
+  },
+  {
+   "id": "chief-of-staff",
+   "name": "chief-of-staff",
+   "description": "Delegate the work to fresh subagents and remember what it taught you in a dated wiki, so the next session picks up the thread.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/in-progress/chief-of-staff",
+   "stray": false
+  },
+  {
+   "id": "claude-handoff",
+   "name": "claude-handoff",
+   "description": "Hand the current conversation off to a fresh background agent that picks up the work immediately.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/in-progress/claude-handoff",
+   "stray": false
+  },
+  {
+   "id": "loop-me",
+   "name": "loop-me",
+   "description": "Grill me about specs for the workflows I want to build, within this workspace.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/in-progress/loop-me",
+   "stray": false
+  },
+  {
+   "id": "perfect-docs",
+   "name": "perfect-docs",
+   "description": "The target state for a library's documentation site: quick starts, Learn, Guides and Reference, one home per fact, concepts taught in learning-graph order, every code example checked against the source, every export covered, rigorous cross-links, redirects for every moved URL. Use when writing, rest",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/in-progress/perfect-docs",
+   "stray": false
+  },
+  {
+   "id": "setup-ts-deep-modules",
+   "name": "setup-ts-deep-modules",
+   "description": "Wire dependency-cruiser into a TypeScript repo so each package is a deep module, with implementation hidden in subfolders and reachable only through its entry-point files. User-invoked.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/in-progress/setup-ts-deep-modules",
+   "stray": false
+  },
+  {
+   "id": "software-factory",
+   "name": "software-factory",
+   "description": "Shared language for designing a software factory: the tasks it runs and the services it plugs into.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/in-progress/software-factory",
+   "stray": false
+  },
+  {
+   "id": "writing-beats",
+   "name": "writing-beats",
+   "description": "Writing, exploit; assemble raw material into a journey of beats, grounding each term before a beat leans on it.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/in-progress/writing-beats",
+   "stray": false
+  },
+  {
+   "id": "writing-fragments",
+   "name": "writing-fragments",
+   "description": "Writing, explore: mine raw fragments, no structure yet.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/in-progress/writing-fragments",
+   "stray": false
+  },
+  {
+   "id": "writing-shape",
+   "name": "writing-shape",
+   "description": "Writing, exploit: shape raw material into an article, paragraph by paragraph.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/in-progress/writing-shape",
+   "stray": false
+  },
+  {
+   "id": "git-guardrails-claude-code",
+   "name": "git-guardrails-claude-code",
+   "description": "Set up Claude Code hooks to block dangerous git commands (push, reset --hard, clean, branch -D, etc.) before they execute. Use when user wants to prevent destructive git operations, add git safety hooks, or block git push/reset in Claude Code.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/misc/git-guardrails-claude-code",
+   "stray": false
+  },
+  {
+   "id": "migrate-to-shoehorn",
+   "name": "migrate-to-shoehorn",
+   "description": "Migrate test files from `as` type assertions to @total-typescript/shoehorn. Use when user mentions shoehorn, wants to replace `as` in tests, or needs partial test data.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/misc/migrate-to-shoehorn",
+   "stray": false
+  },
+  {
+   "id": "scaffold-exercises",
+   "name": "scaffold-exercises",
+   "description": "Create exercise directory structures with sections, problems, solutions, and explainers that pass linting. Use when user wants to scaffold exercises, create exercise stubs, or set up a new course section.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/misc/scaffold-exercises",
+   "stray": false
+  },
+  {
+   "id": "setup-pre-commit",
+   "name": "setup-pre-commit",
+   "description": "Set up Husky pre-commit hooks with lint-staged (Prettier), type checking, and tests in the current repo. Use when user wants to add pre-commit hooks, set up Husky, configure lint-staged, or add commit-time formatting/typechecking/testing.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/misc/setup-pre-commit",
+   "stray": false
+  },
+  {
+   "id": "grill-me",
+   "name": "grill-me",
+   "description": "A relentless interview to sharpen a plan or design.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/productivity/grill-me",
+   "stray": false
+  },
+  {
+   "id": "grilling",
+   "name": "grilling",
+   "description": "Grill the user relentlessly about a plan, decision, or idea. Use when the user wants to stress-test their thinking, or uses any 'grill' trigger phrases.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/productivity/grilling",
+   "stray": false
+  },
+  {
+   "id": "handoff",
+   "name": "handoff",
+   "description": "Compact the current conversation into a handoff document for another agent to pick up.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/productivity/handoff",
+   "stray": false
+  },
+  {
+   "id": "teach",
+   "name": "teach",
+   "description": "Teach the user a new skill or concept, within this workspace.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/productivity/teach",
+   "stray": false
+  },
+  {
+   "id": "to-questionnaire",
+   "name": "to-questionnaire",
+   "description": "Turn a decision you can't fully answer into a questionnaire for someone else to fill in.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/productivity/to-questionnaire",
+   "stray": false
+  },
+  {
+   "id": "wait-what",
+   "name": "wait-what",
+   "description": "Stop. That last message did not land: re-pitch it.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/productivity/wait-what",
+   "stray": false
+  },
+  {
+   "id": "writing-for-agents",
+   "name": "writing-for-agents",
+   "description": "Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md.",
+   "repo": "mattpocock/skills",
+   "license": "MIT",
+   "path": "mattpocock_skills/skills/productivity/writing-for-agents",
+   "stray": false
+  },
+  {
+   "id": "brainstorming",
+   "name": "brainstorming",
+   "description": "You MUST use this before any creative work - creating features, building components, adding functionality, modifying behavior, or planning anything new, in software or out of it (a talk, a business, a renovation).",
+   "repo": "obra/superpowers",
+   "license": "MIT",
+   "path": "obra_superpowers/skills/brainstorming",
+   "stray": false
+  },
+  {
+   "id": "diagnosing-superpowers",
+   "name": "diagnosing-superpowers",
+   "description": "Use when a superpowers session went wrong and your human partner wants to know why \u2014 repeated work, ignored plans, stumbles, poor results, a skill that didn't fire, \"it took too long\", \"why is it so expensive\", \"what is it doing\" \u2014 or wants to build a bug report for the superpowers maintainers, for ",
+   "repo": "obra/superpowers",
+   "license": "MIT",
+   "path": "obra_superpowers/skills/diagnosing-superpowers",
+   "stray": false
+  },
+  {
+   "id": "dispatching-parallel-agents",
+   "name": "dispatching-parallel-agents",
+   "description": "Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies",
+   "repo": "obra/superpowers",
+   "license": "MIT",
+   "path": "obra_superpowers/skills/dispatching-parallel-agents",
+   "stray": false
+  },
+  {
+   "id": "executing-plans",
+   "name": "executing-plans",
+   "description": "Use when executing an implementation plan in the current session as the implementer yourself \u2014 your human partner chose inline execution, or no subagent tool is available",
+   "repo": "obra/superpowers",
+   "license": "MIT",
+   "path": "obra_superpowers/skills/executing-plans",
+   "stray": false
+  },
+  {
+   "id": "finishing-a-development-branch",
+   "name": "finishing-a-development-branch",
+   "description": "Use when implementation is complete, all tests pass, and you need to decide how to integrate the work",
+   "repo": "obra/superpowers",
+   "license": "MIT",
+   "path": "obra_superpowers/skills/finishing-a-development-branch",
+   "stray": false
+  },
+  {
+   "id": "receiving-code-review",
+   "name": "receiving-code-review",
+   "description": "Use when receiving code review feedback, before implementing suggestions, especially if feedback seems unclear or technically questionable - requires technical rigor and verification, not performative agreement or blind implementation",
+   "repo": "obra/superpowers",
+   "license": "MIT",
+   "path": "obra_superpowers/skills/receiving-code-review",
+   "stray": false
+  },
+  {
+   "id": "requesting-code-review",
+   "name": "requesting-code-review",
+   "description": "Use when completing tasks, implementing major features, or before merging to verify work meets requirements",
+   "repo": "obra/superpowers",
+   "license": "MIT",
+   "path": "obra_superpowers/skills/requesting-code-review",
+   "stray": false
+  },
+  {
+   "id": "subagent-driven-development",
+   "name": "subagent-driven-development",
+   "description": "Use when executing implementation plans with independent tasks in the current session",
+   "repo": "obra/superpowers",
+   "license": "MIT",
+   "path": "obra_superpowers/skills/subagent-driven-development",
+   "stray": false
+  },
+  {
+   "id": "systematic-debugging",
+   "name": "systematic-debugging",
+   "description": "Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes",
+   "repo": "obra/superpowers",
+   "license": "MIT",
+   "path": "obra_superpowers/skills/systematic-debugging",
+   "stray": false
+  },
+  {
+   "id": "test-driven-development",
+   "name": "test-driven-development",
+   "description": "Use when implementing any feature or bugfix, before writing implementation code",
+   "repo": "obra/superpowers",
+   "license": "MIT",
+   "path": "obra_superpowers/skills/test-driven-development",
+   "stray": false
+  },
+  {
+   "id": "using-git-worktrees",
+   "name": "using-git-worktrees",
+   "description": "Use when starting feature work that needs isolation from current workspace or before executing implementation plans - ensures an isolated workspace exists via native tools or git worktree fallback",
+   "repo": "obra/superpowers",
+   "license": "MIT",
+   "path": "obra_superpowers/skills/using-git-worktrees",
+   "stray": false
+  },
+  {
+   "id": "using-superpowers",
+   "name": "using-superpowers",
+   "description": "Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions",
+   "repo": "obra/superpowers",
+   "license": "MIT",
+   "path": "obra_superpowers/skills/using-superpowers",
+   "stray": false
+  },
+  {
+   "id": "verification-before-completion",
+   "name": "verification-before-completion",
+   "description": "Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always",
+   "repo": "obra/superpowers",
+   "license": "MIT",
+   "path": "obra_superpowers/skills/verification-before-completion",
+   "stray": false
+  },
+  {
+   "id": "writing-plans",
+   "name": "writing-plans",
+   "description": "Use when you have a spec or requirements for a multi-step task, before touching code",
+   "repo": "obra/superpowers",
+   "license": "MIT",
+   "path": "obra_superpowers/skills/writing-plans",
+   "stray": false
+  },
+  {
+   "id": "writing-skills",
+   "name": "writing-skills",
+   "description": "Use when creating new skills, editing existing skills, or verifying skills work before deployment",
+   "repo": "obra/superpowers",
+   "license": "MIT",
+   "path": "obra_superpowers/skills/writing-skills",
+   "stray": false
+  },
+  {
+   "id": "taste-skill",
+   "name": "design-taste-frontend",
+   "description": ">-",
+   "repo": "Leonxlnx/taste-skill",
+   "license": "MIT",
+   "path": "Leonxlnx_taste-skill/skills/taste-skill",
+   "stray": false
+  },
+  {
+   "id": "captions-overlay",
+   "name": "captions-overlay",
+   "description": "Overlay doctrine for captions in HyperFrames videos \u2014 the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, wh",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/.agents/skills/captions-overlay",
+   "stray": false
+  },
+  {
+   "id": "changelog-video",
+   "name": "changelog-video",
+   "description": "Turn a weekly changelog .md into a finished branded changelog video (square 1080, ~45-60s, Annie VO, animated brand background, mock-UI visualizations, lowkey captions). Use when the user provides a changelog/digest markdown and wants the weekly video, or says \"changelog video\". Self-contained \u2014 fon",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/.agents/skills/changelog-video",
+   "stray": false
+  },
+  {
+   "id": "cut-the-curve",
+   "name": "cut-the-curve",
+   "description": "The technique catalog: five velocity-matched SEAMS (zoom-through, INVERSE zoom-through, cut-the-curve, waterfall cut, rack-focus blur-cut) plus the two in-scene techniques \u2014 waterfall ENTRY (staggered arrival cascades for title cards / segment openers) and the nudge curve (slow-fast-slow three-phase",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/.agents/skills/cut-the-curve",
+   "stray": false
+  },
+  {
+   "id": "motion-doctrine",
+   "name": "motion-doctrine",
+   "description": "GATEWAY \u2014 load FIRST before composing any HyperFrames animation or video. The high-level motion law that makes a multi-scene video feel like ONE continuous camera move instead of a stack of independently-animated slides. Covers the vector law (how you exit determines how you enter, incl. the Z scale",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/.agents/skills/motion-doctrine",
+   "stray": false
+  },
+  {
+   "id": "oversized-cursor",
+   "name": "oversized-cursor",
+   "description": "House-style oversized macOS cursor technique for HyperFrames launch videos. Load whenever a scene involves cursors or a pointer-led action, when kicking off a UI scene, when igniting a morph/transition/typing run with a click, or when a scene reads as static, dead, or stale and needs a cheap high-yi",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/.agents/skills/oversized-cursor",
+   "stray": false
+  },
+  {
+   "id": "seam-craft",
+   "name": "seam-craft",
+   "description": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos \u2014 the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark fil",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/.agents/skills/seam-craft",
+   "stray": false
+  },
+  {
+   "id": "captions-overlay",
+   "name": "captions-overlay",
+   "description": "Overlay doctrine for captions in HyperFrames videos \u2014 the caption MODEL (drop / rail / embed) and the rule that captions are an OVERLAY composited on top of the film, never a reserved bottom band you shift content up to avoid. Load when adding captions/subtitles to a talking-head or launch video, wh",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/.claude/skills/captions-overlay",
+   "stray": false
+  },
+  {
+   "id": "changelog-video",
+   "name": "changelog-video",
+   "description": "Turn a weekly changelog .md into a finished branded changelog video (square 1080, ~45-60s, Annie VO, animated brand background, mock-UI visualizations, lowkey captions). Use when the user provides a changelog/digest markdown and wants the weekly video, or says \"changelog video\". Self-contained \u2014 fon",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/.claude/skills/changelog-video",
+   "stray": false
+  },
+  {
+   "id": "cut-the-curve",
+   "name": "cut-the-curve",
+   "description": "The technique catalog: five velocity-matched SEAMS (zoom-through, INVERSE zoom-through, cut-the-curve, waterfall cut, rack-focus blur-cut) plus the two in-scene techniques \u2014 waterfall ENTRY (staggered arrival cascades for title cards / segment openers) and the nudge curve (slow-fast-slow three-phase",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/.claude/skills/cut-the-curve",
+   "stray": false
+  },
+  {
+   "id": "motion-doctrine",
+   "name": "motion-doctrine",
+   "description": "GATEWAY \u2014 load FIRST before composing any HyperFrames animation or video. The high-level motion law that makes a multi-scene video feel like ONE continuous camera move instead of a stack of independently-animated slides. Covers the vector law (how you exit determines how you enter, incl. the Z scale",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/.claude/skills/motion-doctrine",
+   "stray": false
+  },
+  {
+   "id": "oversized-cursor",
+   "name": "oversized-cursor",
+   "description": "House-style oversized macOS cursor technique for HyperFrames launch videos. Load whenever a scene involves cursors or a pointer-led action, when kicking off a UI scene, when igniting a morph/transition/typing run with a click, or when a scene reads as static, dead, or stale and needs a cheap high-yi",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/.claude/skills/oversized-cursor",
+   "stray": false
+  },
+  {
+   "id": "seam-craft",
+   "name": "seam-craft",
+   "description": "Render-correctness doctrine for scene-to-scene seams in HyperFrames launch videos \u2014 the prerequisites that make transitions composite correctly on the master timeline. Load when assembling the master timeline / index.html, when a white flash appears at a cut or crossfade seam (especially on dark fil",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/.claude/skills/seam-craft",
+   "stray": false
+  },
+  {
+   "id": "canopy-part-title",
+   "name": "canopy-part-title",
+   "description": "Leaves sweep through the frame and part to reveal the headline. HyperFrames block, 1920\u00d71080, 12s, 11 variables.",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/registry/blocks/canopy-part-title",
+   "stray": false
+  },
+  {
+   "id": "code-slice-hero",
+   "name": "code-slice-hero",
+   "description": "A tiled headline surface flips cell by cell under a sweeping depth field to reveal the rear headline. HyperFrames block, 1920\u00d71080, 8s, 18 variables.",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/registry/blocks/code-slice-hero",
+   "stray": false
+  },
+  {
+   "id": "cuboid-carousel",
+   "name": "cuboid-carousel",
+   "description": "A chain of bevelled cuboids rides a travelling wave as a content carousel. HyperFrames block, 1920\u00d71080, 6.666666666666667s, 40 variables.",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/registry/blocks/cuboid-carousel",
+   "stray": false
+  },
+  {
+   "id": "frost-sequence-camera-orbit",
+   "name": "frost-sequence-camera-orbit",
+   "description": "An orbiting camera follows an ice logo as it breaks apart, reforms into two text moments, and fades. HyperFrames block, 1920\u00d71080, 22.5s, 216 variables.",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/registry/blocks/frost-sequence-camera-orbit",
+   "stray": false
+  },
+  {
+   "id": "glass-shard-title",
+   "name": "glass-shard-title",
+   "description": "Glass shards fly in through fog and tile themselves into the headline. HyperFrames block, 1920\u00d71080, 12.16s, 19 variables.",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/registry/blocks/glass-shard-title",
+   "stray": false
+  },
+  {
+   "id": "orbit-card",
+   "name": "orbit-card",
+   "description": "A single feature card orbits a dot sphere on approved Blender camera motion. HyperFrames block, 1920\u00d71080, 10s, 4 variables.",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/registry/blocks/orbit-card",
+   "stray": false
+  },
+  {
+   "id": "wireframe-portal-title",
+   "name": "wireframe-portal-title",
+   "description": "A wireframe portal bursts open, the title comes through, then its letters swap into a second phrase. HyperFrames block, 1920\u00d71080, 8s, 9 variables.",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/registry/blocks/wireframe-portal-title",
+   "stray": false
+  },
+  {
+   "id": "registry-pinned-command",
+   "name": "registry-pinned-command",
+   "description": "",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/scripts/fixtures/registry-pinned-command",
+   "stray": false
+  },
+  {
+   "id": "figma",
+   "name": "figma",
+   "description": "Bring Figma into a HyperFrames video - rendered assets, brand tokens, components, storyboard frames as reconstructed motion (frames read as states, not slides), shaders and connector-assisted motion. Use when the person asks to use a Figma design, frame, logo or brand in a video; a bare figma.com li",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/skills/figma",
+   "stray": false
+  },
+  {
+   "id": "hyperframes",
+   "name": "hyperframes",
+   "description": "Read first to make, edit, animate or render any video with HyperFrames (HTML rendered to video), including launch films, explainers, music videos, charts, maps, vertical clips, title cards, captions and overlays. Holds the render contract, the work loop and what each kind of video needs.",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/skills/hyperframes",
+   "stray": false
+  },
+  {
+   "id": "hyperframes-cli",
+   "name": "hyperframes-cli",
+   "description": "HyperFrames CLI - scaffold, check frames, edit timelines, preview, render, share and project history; read JSON and recover from failures.",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/skills/hyperframes-cli",
+   "stray": false
+  },
+  {
+   "id": "hyperframes-registry",
+   "name": "hyperframes-registry",
+   "description": "About 450 ready-made HyperFrames blocks and components installed as editable source - transitions, overlays, titles, kinetic type, captions, charts, map overlays, 3D, camera moves. Use it before hand-building any named visual (CRT scanlines, glitch, film grain, a chart); also for hyperframes add and",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/skills/hyperframes-registry",
+   "stray": false
+  },
+  {
+   "id": "media-use",
+   "name": "media-use",
+   "description": "Get or make any media for a HyperFrames video - music, sound effects, images, icons, logos, voiceover, avatar and generated video, transcripts, cutouts, colour grades and looks - with HeyGen or free local tools, and mix placed audio. Also for footage that looks dark, flat or dull, or should be styli",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/skills/media-use",
+   "stray": false
+  },
+  {
+   "id": "remotion-to-hyperframes",
+   "name": "remotion-to-hyperframes",
+   "description": "Bring existing video code or footage into HyperFrames and verify it frame by frame against the original - Remotion first, also Motion Canvas, Lottie, Three.js, p5.js, canvas or plain HTML/CSS animation, or renders from Manim, After Effects or Blender. Use to port, convert, migrate or reuse work made",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/skills/remotion-to-hyperframes",
+   "stray": false
+  },
+  {
+   "id": "reverse-any-video",
+   "name": "reverse-any-video",
+   "description": "Rebuild any video file as an editable HyperFrames project - motion graphics, talking heads, live action or AI-generated footage - checked against the original frame by frame. Use to reverse, recreate, remake, replicate or copy a video, or \u300c\u590d\u523b\u8fd9\u4e2a\u89c6\u9891\u300d\u300c\u7167\u7740\u8fd9\u4e2a\u89c6\u9891\u505a\u4e00\u4e2a\u300d.",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/skills/reverse-any-video",
+   "stray": false
+  },
+  {
+   "id": "slideshow",
+   "name": "slideshow",
+   "description": "Build a HyperFrames slideshow to present live - slides, fragment reveals, branching hotspots and presenter mode with speaker notes, served by `hyperframes present` - or turn an existing page into one. Use when the person wants a deck or presentation rather than a rendered video.",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/skills/slideshow",
+   "stray": false
+  },
+  {
+   "id": "style-sampling",
+   "name": "style-sampling",
+   "description": "Make a new episode in a proven video style - Collage Explainer, Finance Explainer, Animated Science Explainer, 3D Brand Explainer, 3D True Crime - on the person's topic. Use for \"an episode of\", \"in the style of\", \"sample this style\", \u300c\u7528\u8fd9\u4e2a\u98ce\u683c\u505a\u4e00\u96c6\u300d. One video to copy is reverse-any-video.",
+   "repo": "heygen-com/hyperframes",
+   "license": "Apache-2.0",
+   "path": "heygen-com_hyperframes/skills/style-sampling",
+   "stray": false
+  },
+  {
+   "id": "academy-guide",
+   "name": "academy-guide",
+   "description": ">",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/academy-guide",
+   "stray": false
+  },
+  {
+   "id": "algorithmic-art",
+   "name": "algorithmic-art",
+   "description": "Creating algorithmic art using p5.js with seeded randomness and interactive parameter exploration. Use this when users request creating art using code, generative art, algorithmic art, flow fields, or particle systems. Create original algorithmic art rather than copying existing artists' work to avo",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/algorithmic-art",
+   "stray": false
+  },
+  {
+   "id": "brand-guidelines",
+   "name": "brand-guidelines",
+   "description": "Applies Anthropic's official brand colors and typography to any sort of artifact that may benefit from having Anthropic's look-and-feel. Use it when brand colors or style guidelines, visual formatting, or company design standards apply.",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/brand-guidelines",
+   "stray": false
+  },
+  {
+   "id": "canvas-design",
+   "name": "canvas-design",
+   "description": "Create beautiful visual art in .png and .pdf documents using design philosophy. You should use this skill when the user asks to create a poster, piece of art, design, or other static piece. Create original visual designs, never copying existing artists' work to avoid copyright violations.",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/canvas-design",
+   "stray": false
+  },
+  {
+   "id": "claude-api",
+   "name": "claude-api",
+   "description": "|-",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/claude-api",
+   "stray": false
+  },
+  {
+   "id": "discernment-nudge",
+   "name": "discernment-nudge",
+   "description": ">",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/discernment-nudge",
+   "stray": false
+  },
+  {
+   "id": "doc-coauthoring",
+   "name": "doc-coauthoring",
+   "description": "Guide users through a structured workflow for co-authoring documentation. Use when user wants to write documentation, proposals, technical specs, decision docs, or similar structured content. This workflow helps users efficiently transfer context, refine content through iteration, and verify the doc",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/doc-coauthoring",
+   "stray": false
+  },
+  {
+   "id": "docx",
+   "name": "docx",
+   "description": "Use this skill whenever the user wants to create, read, edit, or manipulate Word documents (.docx files) or Word templates (.dotx files). Triggers include: any mention of 'Word doc', 'word document', '.docx', '.dotx', or requests to produce professional documents with formatting like tables of conte",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/docx",
+   "stray": false
+  },
+  {
+   "id": "frontend-design",
+   "name": "frontend-design",
+   "description": "Guidance for distinctive, intentional visual design when building new UI or reshaping an existing one. Helps with aesthetic direction, typography, and making choices that don't read as templated defaults.",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/frontend-design",
+   "stray": false
+  },
+  {
+   "id": "internal-comms",
+   "name": "internal-comms",
+   "description": "A set of resources to help me write all kinds of internal communications, using the formats that my company likes to use. Claude should use this skill whenever asked to write some sort of internal communications (status reports, leadership updates, 3P updates, company newsletters, FAQs, incident rep",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/internal-comms",
+   "stray": false
+  },
+  {
+   "id": "mcp-builder",
+   "name": "mcp-builder",
+   "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/mcp-builder",
+   "stray": false
+  },
+  {
+   "id": "pdf",
+   "name": "pdf",
+   "description": "Use this skill whenever the user wants to do anything with PDF files. This includes reading or extracting text/tables from PDFs, combining or merging multiple PDFs into one, splitting PDFs apart, rotating pages, adding watermarks, creating new PDFs, filling PDF forms, encrypting/decrypting PDFs, ext",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/pdf",
+   "stray": false
+  },
+  {
+   "id": "pptx",
+   "name": "pptx",
+   "description": "Use this skill any time a .pptx or .potx file is involved in any way \u2014 as input, output, or both. This includes: creating slide decks, pitch decks, or presentations; reading, parsing, or extracting text from any .pptx or .potx file (even if the extracted content will be used elsewhere, like in an em",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/pptx",
+   "stray": false
+  },
+  {
+   "id": "skill-creator",
+   "name": "skill-creator",
+   "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better t",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/skill-creator",
+   "stray": false
+  },
+  {
+   "id": "slack-gif-creator",
+   "name": "slack-gif-creator",
+   "description": "Knowledge and utilities for creating animated GIFs optimized for Slack. Provides constraints, validation tools, and animation concepts. Use when users request animated GIFs for Slack like \"make me a GIF of X doing Y for Slack.",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/slack-gif-creator",
+   "stray": false
+  },
+  {
+   "id": "theme-factory",
+   "name": "theme-factory",
+   "description": "Toolkit for styling artifacts with a theme. These artifacts can be slides, docs, reportings, HTML landing pages, etc. There are 10 pre-set themes with colors/fonts that you can apply to any artifact that has been creating, or can generate a new theme on-the-fly.",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/theme-factory",
+   "stray": false
+  },
+  {
+   "id": "web-artifacts-builder",
+   "name": "web-artifacts-builder",
+   "description": "Suite of tools for creating elaborate, multi-component claude.ai HTML artifacts using modern frontend web technologies (React, Tailwind CSS, shadcn/ui). Use for complex artifacts requiring state management, routing, or shadcn/ui components - not for simple single-file HTML/JSX artifacts.",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/web-artifacts-builder",
+   "stray": false
+  },
+  {
+   "id": "webapp-testing",
+   "name": "webapp-testing",
+   "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/webapp-testing",
+   "stray": false
+  },
+  {
+   "id": "xlsx",
+   "name": "xlsx",
+   "description": "Use this skill any time a spreadsheet file is the primary input or output. This means any task where the user wants to: open, read, edit, or fix an existing .xlsx, .xlsm, .xltx, .csv, or .tsv file (e.g., adding columns, computing formulas, formatting, charting, cleaning messy data); create a new spr",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/skills/xlsx",
+   "stray": false
+  },
+  {
+   "id": "template",
+   "name": "template-skill",
+   "description": "Replace with description of the skill and when Claude should use it.",
+   "repo": "anthropics/skills",
+   "license": null,
+   "path": "anthropics_skills/template",
+   "stray": false
+  },
+  {
+   "id": "community-sweep",
+   "name": "community-sweep",
+   "description": "Land community pull requests as the contributor and answer community issues on thedotmack/claude-mem. Takes stock of every open PR (the owner's own included, except the ones the owner marked experimental) and community issue, triages each against the owner's merge philosophy and the cmem.ai hosted-s",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/.claude/skills/community-sweep",
+   "stray": false
+  },
+  {
+   "id": "agent-cost-report",
+   "name": "agent-cost-report",
+   "description": ">-",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/claude-mem-cursor/skills/agent-cost-report",
+   "stray": false
+  },
+  {
+   "id": "install",
+   "name": "claude-mem-install",
+   "description": ">-",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/claude-mem-cursor/skills/install",
+   "stray": false
+  },
+  {
+   "id": "mem-search",
+   "name": "mem-search",
+   "description": ">-",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/claude-mem-cursor/skills/mem-search",
+   "stray": false
+  },
+  {
+   "id": "agent-cost-report",
+   "name": "agent-cost-report",
+   "description": ">-",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/claude-mem-grok-bot/skills/agent-cost-report",
+   "stray": false
+  },
+  {
+   "id": "host-observer",
+   "name": "host-observer",
+   "description": ">-",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/claude-mem-grok-bot/skills/host-observer",
+   "stray": false
+  },
+  {
+   "id": "install",
+   "name": "claude-mem-install",
+   "description": ">-",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/claude-mem-grok-bot/skills/install",
+   "stray": false
+  },
+  {
+   "id": "mem-search",
+   "name": "mem-search",
+   "description": ">-",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/claude-mem-grok-bot/skills/mem-search",
+   "stray": false
+  },
+  {
+   "id": "agent-cost-report",
+   "name": "agent-cost-report",
+   "description": ">-",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/cowork/skills/agent-cost-report",
+   "stray": false
+  },
+  {
+   "id": "mem-search",
+   "name": "mem-search",
+   "description": ">",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/cowork/skills/mem-search",
+   "stray": false
+  },
+  {
+   "id": "mem-setup",
+   "name": "mem-setup",
+   "description": ">",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/cowork/skills/mem-setup",
+   "stray": false
+  },
+  {
+   "id": "dashboard-chat-best-practices",
+   "name": "dashboard-chat-best-practices",
+   "description": "Apply dashboard-grade chat UX patterns in the Eve chat template. Use when changing Next.js Cache Components/PPR behavior, static shell layout, Suspense bootstrap boundaries, theme hydration, auth display hydration, signed-in/signed-out static shell behavior, optimistic messages, streaming row identi",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/integrations/eve/template/.agents/skills/dashboard-chat-best-practices",
+   "stray": false
+  },
+  {
+   "id": "eve-chat-template-eve",
+   "name": "eve-chat-template-eve",
+   "description": "Work safely on Eve-specific internals in the Eve chat template. Use when changing the Eve agent, withEve routes, eveChannel auth, useEveAgent, ClientSession/SessionState, persisted event logs, stream/resume behavior, connection authorization, Vercel Connect MCP connections, local Eve tools, or upstr",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/integrations/eve/template/.agents/skills/eve-chat-template-eve",
+   "stray": false
+  },
+  {
+   "id": "openclaw",
+   "name": "openclaw",
+   "description": "",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/openclaw",
+   "stray": false
+  },
+  {
+   "id": "agent-cost-report",
+   "name": "agent-cost-report",
+   "description": ">-",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/openclaw/skills/agent-cost-report",
+   "stray": false
+  },
+  {
+   "id": "do",
+   "name": "do",
+   "description": "",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/openclaw/skills/do",
+   "stray": false
+  },
+  {
+   "id": "make-plan",
+   "name": "make-plan",
+   "description": "",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/openclaw/skills/make-plan",
+   "stray": false
+  },
+  {
+   "id": "agent-cost-report",
+   "name": "agent-cost-report",
+   "description": ">-",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/agent-cost-report",
+   "stray": false
+  },
+  {
+   "id": "babysit",
+   "name": "babysit",
+   "description": "Watch a pull request or review cycle until it is ready to merge. Use when asked to babysit, monitor, or keep checking PR comments, reviews, and CI until all actionable issues are resolved.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/babysit",
+   "stray": false
+  },
+  {
+   "id": "backup-setup",
+   "name": "backup-setup",
+   "description": "Set up, check, or restore local claude-mem database snapshots. Use when the user says \"set up backups\", \"back up my memories\", \"backup status\", or \"restore my database\".",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/backup-setup",
+   "stray": false
+  },
+  {
+   "id": "build",
+   "name": "build",
+   "description": "Fully automate a coding task with make-plan, do, and babysit.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/build",
+   "stray": false
+  },
+  {
+   "id": "build-and-release",
+   "name": "build-and-release",
+   "description": "Fully automate building and releasing a coding task.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/build-and-release",
+   "stray": false
+  },
+  {
+   "id": "ccs-align",
+   "name": "ccs-align",
+   "description": "Run the CCS Align seat's hourly breathing cycle \u2014 prove the local claude-mem worker is healthy, pull needle observations through search \u2192 timeline \u2192 get_observations, land them in a seat-owned middle cache via atomic grab \u2192 append \u2192 filter exclude-marks \u2192 replace, manage exclude marks, and walk hous",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/ccs-align",
+   "stray": false
+  },
+  {
+   "id": "childhood",
+   "name": "childhood",
+   "description": "Babysit a shipped release after merge, publication, or deployment. Verify published packages, production behavior, installed plugins, and late CI or user reports until the observation window is clean; use babysit for PR readiness before release.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/childhood",
+   "stray": false
+  },
+  {
+   "id": "cloud-sync",
+   "name": "cloud-sync",
+   "description": "Set up or check claude-mem cloud sync with cmem.ai Pro. Use when the user says \"set up cloud sync\", \"sync my memories\", \"cmem pro\", \"cloud backup\", \"sync status\", or wants their memory database backed up or synced to their cmem.ai account.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/cloud-sync",
+   "stray": false
+  },
+  {
+   "id": "design-is",
+   "name": "design-is",
+   "description": "Audit a design against Dieter Rams' ten \"Good design is...\" principles, then hand off a /make-plan prompt for one of three outcomes \u2014 new design, refine design, or redesign. Use when the user says \"audit this design\", \"design review\", \"check this UI against Rams\", \"is this UI good\", \"critique this d",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/design-is",
+   "stray": false
+  },
+  {
+   "id": "do",
+   "name": "do",
+   "description": "Execute a phased implementation plan using subagents. Use when asked to execute, run, or carry out a plan \u2014 especially one created by make-plan.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/do",
+   "stray": false
+  },
+  {
+   "id": "handoff",
+   "name": "handoff",
+   "description": "Generate a HANDOFF.md that captures goal, current state, files touched, failed attempts, and next steps \u2014 so a fresh Claude session can continue exactly where this one left off. Use when sessions are getting long, Claude keeps retrying the same broken solution, or the user wants to step away and res",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/handoff",
+   "stray": false
+  },
+  {
+   "id": "how-it-works",
+   "name": "how-it-works",
+   "description": "Explain how claude-mem captures observations, when memory injection kicks in, and where data lives. Use when the user asks \"how does claude-mem work?\" or \"what is this thing doing?\".",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/how-it-works",
+   "stray": false
+  },
+  {
+   "id": "knowledge-agent",
+   "name": "knowledge-agent",
+   "description": "Build and query AI-powered knowledge bases from claude-mem observations. Use when users want to create focused \"brains\" from their observation history, ask questions about past work patterns, or compile expertise on specific topics.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/knowledge-agent",
+   "stray": false
+  },
+  {
+   "id": "learn-codebase",
+   "name": "learn-codebase",
+   "description": "Prime a codebase by reading every source file in full. Use when starting work on a new or unfamiliar project, or when the user asks to \"learn the codebase\", \"read the codebase\", \"prime\", or \"get up to speed\".",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/learn-codebase",
+   "stray": false
+  },
+  {
+   "id": "make-plan",
+   "name": "make-plan",
+   "description": "Create a detailed, phased implementation plan with documentation discovery. Use when asked to plan a feature, task, or multi-step implementation \u2014 especially before executing with do.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/make-plan",
+   "stray": false
+  },
+  {
+   "id": "mem-search",
+   "name": "mem-search",
+   "description": "Smart search (default). Search claude-mem's persistent cross-session memory database in three steps \u2014 search, timeline, then selected get_observations. Use when user asks \"did we already solve this?\", \"how did we do X last time?\", or needs work from previous sessions.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/mem-search",
+   "stray": false
+  },
+  {
+   "id": "mode-creator",
+   "name": "mode-creator",
+   "description": "Interactively create, install, activate, and verify custom claude-mem modes, including domain-specific observation types, concept tags, optional Telegram alerts, bot setup, worker restart, and startup-context verification. Use this whenever someone asks to customize what claude-mem remembers, create",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/mode-creator",
+   "stray": false
+  },
+  {
+   "id": "oh-my-issues",
+   "name": "oh-my-issues",
+   "description": "Cluster a GitHub issue backlog by root cause into a small set of plan-master issues, redirect children with a standardized comment, and bundle architectural-fix PRs that close clusters atomically. Use when an issue tracker has accumulated dozens of reports that share underlying defects, when asked t",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/oh-my-issues",
+   "stray": false
+  },
+  {
+   "id": "owner-goals",
+   "name": "owner-goals",
+   "description": "Map what the owner wants from the prompts they typed themselves (prompts an agent wrote are left out), then sort it into focus areas, asks and rules, each with dated quotes, and save them to My Work (areas as My Focus suggestions, rules as My Rules suggestions). Use when asked for \"owner goals\", \"my",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/owner-goals",
+   "stray": false
+  },
+  {
+   "id": "pathfinder",
+   "name": "pathfinder",
+   "description": "Map a codebase into feature-grouped flowcharts, identify duplicated concerns across features, and propose a unified architecture. Use when asked to \"find the ideal path,\" unify duplicated systems, or audit architecture before a refactor. Emits a proposed unified flowchart plus per-system /make-plan ",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/pathfinder",
+   "stray": false
+  },
+  {
+   "id": "release",
+   "name": "release",
+   "description": "Fully automate a release with version-bump and childhood.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/release",
+   "stray": false
+  },
+  {
+   "id": "request-progress",
+   "name": "request-progress",
+   "description": "Group recent conversations into overall requests, review each one's progress from memory, sort each into one of the owner's focus areas and group each area's requests into sub focuses, and write the build story, so My Work shows progress meters, shipping velocity and learned working preferences. Use",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/request-progress",
+   "stray": false
+  },
+  {
+   "id": "screenpipe",
+   "name": "screenpipe",
+   "description": "Search screen and audio history recorded by Screenpipe and optionally save selected context into claude-mem. Use when the user asks to recall desktop activity, a meeting, or something seen in another app through Screenpipe.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/screenpipe",
+   "stray": false
+  },
+  {
+   "id": "smart-explore",
+   "name": "smart-explore",
+   "description": "Token-optimized structural code search using tree-sitter AST parsing. Use instead of reading full files when you need to understand code structure, find functions, or explore a codebase efficiently.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/smart-explore",
+   "stray": false
+  },
+  {
+   "id": "standup",
+   "name": "standup",
+   "description": "Facilitate a read-only standup across git worktrees, branches, or PRs to compare changes and produce one consolidation plan.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/standup",
+   "stray": false
+  },
+  {
+   "id": "timeline-report",
+   "name": "timeline-report",
+   "description": "Generate a \"Journey Into [Project]\" narrative report analyzing a project's entire development history from claude-mem's timeline. Use when asked for a timeline report, project history analysis, development journey, or full project report.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/timeline-report",
+   "stray": false
+  },
+  {
+   "id": "version-bump",
+   "name": "version-bump",
+   "description": "Maintainer release workflow for the thedotmack/claude-mem repository only. Handles version increments across package.json, marketplace.json, plugin.json manifests, build verification, git tagging, GitHub releases, and changelog generation. npm publishing is done by the tag-triggered GitHub Actions w",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/version-bump",
+   "stray": false
+  },
+  {
+   "id": "weekly-digests",
+   "name": "weekly-digests",
+   "description": "Generate a serial week-by-week narrative digest of a project's full claude-mem timeline. Splits the timeline into per-ISO-week files, then runs one consecutive subagent per week \u2014 each receiving the prior week's carry-forward block \u2014 to produce one chapter per ISO week of data. Use when asked for \"w",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/weekly-digests",
+   "stray": false
+  },
+  {
+   "id": "what-the",
+   "name": "what-the",
+   "description": "What the? Use when the user wants a plain-English breakdown of something technical \u2014 the who, what, where, why, and when.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/what-the",
+   "stray": false
+  },
+  {
+   "id": "wowerpoint",
+   "name": "wowerpoint",
+   "description": "Turn one document into a kawaii NotebookLM slide deck. Use for \"wowerpoint this\", \"make a deck about <file>\", \"turn this report into slides\", or any request to render a single document as shareable narrative slides.",
+   "repo": "thedotmack/claude-mem",
+   "license": "Apache-2.0",
+   "path": "thedotmack_claude-mem/plugin/skills/wowerpoint",
+   "stray": false
+  },
+  {
+   "id": "blader_humanizer",
+   "name": "humanizer",
+   "description": "|",
+   "repo": "blader/humanizer",
+   "license": "MIT",
+   "path": "blader_humanizer",
+   "stray": false
+  },
+  {
+   "id": "last30days",
+   "name": "last30days",
+   "description": "Research the last 30 days; doctor diagnoses broken sources.",
+   "repo": "mvanhorn/last30days-skill",
+   "license": "MIT",
+   "path": "mvanhorn_last30days-skill/skills/last30days",
+   "stray": false
+  },
+  {
+   "id": "seo-ahrefs",
+   "name": "seo-ahrefs",
+   "description": "Ahrefs API analyst (extension). Reads referring domains, backlinks, organic keywords, and content explorer data via the tested @ahrefs/mcp@0.0.11 server. Pairs with seo-backlinks for multi-source confidence weighting.",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/extensions/ahrefs/skills/seo-ahrefs",
+   "stray": false
+  },
+  {
+   "id": "seo-image-gen",
+   "name": "seo-image-gen",
+   "description": "AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product photography, infographics. Powered by Gemini via nanobanana-mcp. Requires banana extension installed. Use when the user wants an SEO asset and says \\\"OG image\\\", \\\"social preview\\\", \\\"hero image\\\",",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/extensions/banana/skills/seo-image-gen",
+   "stray": false
+  },
+  {
+   "id": "seo-bing",
+   "name": "seo-bing",
+   "description": "Bing Webmaster Tools + IndexNow extension. Microsoft Copilot citations are fed by the Bing index; this skill makes Bing visibility, link data, and IndexNow URL submission first-class.",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/extensions/bing-webmaster/skills/seo-bing",
+   "stray": false
+  },
+  {
+   "id": "seo-dataforseo",
+   "name": "seo-dataforseo",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/extensions/dataforseo/skills/seo-dataforseo",
+   "stray": false
+  },
+  {
+   "id": "seo-firecrawl",
+   "name": "seo-firecrawl",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/extensions/firecrawl/skills/seo-firecrawl",
+   "stray": false
+  },
+  {
+   "id": "seo-matomo",
+   "name": "seo-matomo",
+   "description": "Matomo Reporting API extension. Self-hosted or Matomo Cloud analytics as a GA4 alternative or complement. Organic traffic, landing pages, device / country breakdowns, referrers, search keywords. Triggers on \"Matomo\", \"self-hosted analytics\", \"analytics ohne Google\", \"GA4 alternative\", \"Matomo Report",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/extensions/matomo/skills/seo-matomo",
+   "stray": false
+  },
+  {
+   "id": "seo-posthog",
+   "name": "seo-posthog",
+   "description": "PostHog MCP extension. PostHog analytics as a GA4 alternative or complement. Organic traffic, landing pages, device / country breakdowns, referrers, via the PostHog MCP server. Triggers on \"PostHog\", \"posthog analytics\", \"GA4 alternative\", \"product analytics SEO\".",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/extensions/posthog/skills/seo-posthog",
+   "stray": false
+  },
+  {
+   "id": "seo-profound",
+   "name": "seo-profound",
+   "description": "Profound LLM citation tracker (extension). Time-series brand citation rates across ChatGPT, Perplexity, and other LLMs. Pairs with seo-seranking for triangulated AI visibility coverage.",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/extensions/profound/skills/seo-profound",
+   "stray": false
+  },
+  {
+   "id": "seo-seranking",
+   "name": "seo-seranking",
+   "description": "SE Ranking AI visibility analyst (extension). Tracks AI Share-of-Voice across ChatGPT, Gemini, Perplexity, AI Overviews, and AI Mode in a single query.",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/extensions/seranking/skills/seo-seranking",
+   "stray": false
+  },
+  {
+   "id": "seo-shopify",
+   "name": "seo-shopify",
+   "description": "Uncapped, sitemap-complete crawl of a Shopify storefront using the merchant's Crawler Access signature from a project-local .shopify-env, feeding the standard seo-audit pipeline. Use when the user says 'Shopify audit', 'crawl the whole store', 'Crawler access', 'signature-agent', 'web-bot-auth', 'ra",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/extensions/shopify/skills/seo-shopify",
+   "stray": false
+  },
+  {
+   "id": "seo-unlighthouse",
+   "name": "seo-unlighthouse",
+   "description": "Multi-page Lighthouse audit via the MIT-licensed Unlighthouse CLI. Free-tier alternative to running PageSpeed against every URL on a site, no API quota burn, runs locally.",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/extensions/unlighthouse/skills/seo-unlighthouse",
+   "stray": false
+  },
+  {
+   "id": "seo",
+   "name": "seo",
+   "description": "Comprehensive SEO analysis for any website or business type. Full site audits, single-page analysis, technical SEO (crawlability, indexability, Core Web Vitals with INP), schema markup, content quality (E-E-A-T), image optimization, sitemap analysis, and GEO for AI Overviews/ChatGPT/Perplexity. Indu",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo",
+   "stray": false
+  },
+  {
+   "id": "seo-agentic",
+   "name": "seo-agentic",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-agentic",
+   "stray": false
+  },
+  {
+   "id": "seo-audit",
+   "name": "seo-audit",
+   "description": "Run a full-site SEO audit and return a scored, prioritized report. Use only for site-wide checks; use seo-page for one URL or seo-technical for a technical-only review.",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-audit",
+   "stray": false
+  },
+  {
+   "id": "seo-backlinks",
+   "name": "seo-backlinks",
+   "description": "Analyze a site's backlink profile, anchors, toxic signals, competitors, gaps, and disavow candidates. Use only when links or referring domains are the requested focus.",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-backlinks",
+   "stray": false
+  },
+  {
+   "id": "seo-bing",
+   "name": "seo-bing",
+   "description": "Bing Webmaster Tools + IndexNow extension. Microsoft Copilot citations are fed by the Bing index; this skill makes Bing visibility, link data, and IndexNow URL submission first-class.",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-bing",
+   "stray": false
+  },
+  {
+   "id": "seo-cluster",
+   "name": "seo-cluster",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-cluster",
+   "stray": false
+  },
+  {
+   "id": "seo-competitor-pages",
+   "name": "seo-competitor-pages",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-competitor-pages",
+   "stray": false
+  },
+  {
+   "id": "seo-content",
+   "name": "seo-content",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-content",
+   "stray": false
+  },
+  {
+   "id": "seo-content-brief",
+   "name": "seo-content-brief",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-content-brief",
+   "stray": false
+  },
+  {
+   "id": "seo-dataforseo",
+   "name": "seo-dataforseo",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-dataforseo",
+   "stray": false
+  },
+  {
+   "id": "seo-drift",
+   "name": "seo-drift",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-drift",
+   "stray": false
+  },
+  {
+   "id": "seo-ecommerce",
+   "name": "seo-ecommerce",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-ecommerce",
+   "stray": false
+  },
+  {
+   "id": "seo-flow",
+   "name": "seo-flow",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-flow",
+   "stray": false
+  },
+  {
+   "id": "seo-geo",
+   "name": "seo-geo",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-geo",
+   "stray": false
+  },
+  {
+   "id": "seo-google",
+   "name": "seo-google",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-google",
+   "stray": false
+  },
+  {
+   "id": "seo-hreflang",
+   "name": "seo-hreflang",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-hreflang",
+   "stray": false
+  },
+  {
+   "id": "seo-image-gen",
+   "name": "seo-image-gen",
+   "description": "AI image generation for SEO assets: OG/social preview images, blog hero images, schema images, product photography, infographics. Powered by Gemini via nanobanana-mcp. Requires banana extension installed. Use when the user wants an SEO asset and says \\\"OG image\\\", \\\"social preview\\\", \\\"hero image\\\",",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-image-gen",
+   "stray": false
+  },
+  {
+   "id": "seo-images",
+   "name": "seo-images",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-images",
+   "stray": false
+  },
+  {
+   "id": "seo-local",
+   "name": "seo-local",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-local",
+   "stray": false
+  },
+  {
+   "id": "seo-maps",
+   "name": "seo-maps",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-maps",
+   "stray": false
+  },
+  {
+   "id": "seo-page",
+   "name": "seo-page",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-page",
+   "stray": false
+  },
+  {
+   "id": "seo-plan",
+   "name": "seo-plan",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-plan",
+   "stray": false
+  },
+  {
+   "id": "seo-posthog",
+   "name": "seo-posthog",
+   "description": "PostHog MCP extension. PostHog analytics as a GA4 alternative or complement. Organic traffic, landing pages, device / country breakdowns, referrers, via the PostHog MCP server. Triggers on \"PostHog\", \"posthog analytics\", \"GA4 alternative\", \"product analytics SEO\".",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-posthog",
+   "stray": false
+  },
+  {
+   "id": "seo-programmatic",
+   "name": "seo-programmatic",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-programmatic",
+   "stray": false
+  },
+  {
+   "id": "seo-schema",
+   "name": "seo-schema",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-schema",
+   "stray": false
+  },
+  {
+   "id": "seo-shopify",
+   "name": "seo-shopify",
+   "description": "Uncapped, sitemap-complete crawl of a Shopify storefront using the merchant's Crawler Access signature from a project-local .shopify-env, feeding the standard seo-audit pipeline. Use when the user says 'Shopify audit', 'crawl the whole store', 'Crawler access', 'signature-agent', 'web-bot-auth', 'ra",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-shopify",
+   "stray": false
+  },
+  {
+   "id": "seo-sitemap",
+   "name": "seo-sitemap",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-sitemap",
+   "stray": false
+  },
+  {
+   "id": "seo-sxo",
+   "name": "seo-sxo",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-sxo",
+   "stray": false
+  },
+  {
+   "id": "seo-technical",
+   "name": "seo-technical",
+   "description": ">",
+   "repo": "AgriciDaniel/claude-seo",
+   "license": "MIT",
+   "path": "AgriciDaniel_claude-seo/skills/seo-technical",
+   "stray": false
+  },
+  {
+   "id": "adopt",
+   "name": "adopt",
+   "description": "Brownfield audit \u2014 do existing artifacts actually work? Numbered migration plan. Unlike /project-stage-detect, checks compliance not existence.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/adopt",
+   "stray": false
+  },
+  {
+   "id": "architecture-decision",
+   "name": "architecture-decision",
+   "description": "Create an ADR documenting a technical decision: context, alternatives considered, consequences.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/architecture-decision",
+   "stray": false
+  },
+  {
+   "id": "architecture-review",
+   "name": "architecture-review",
+   "description": "Traceability matrix mapping GDD requirements to ADRs. Finds gaps, cross-ADR conflicts, engine compatibility. PASS/CONCERNS/NOT ASSESSED/FAIL.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/architecture-review",
+   "stray": false
+  },
+  {
+   "id": "art-bible",
+   "name": "art-bible",
+   "description": "Author the Art Bible \u2014 visual identity gating asset production. Run before /map-systems.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/art-bible",
+   "stray": false
+  },
+  {
+   "id": "asset-audit",
+   "name": "asset-audit",
+   "description": "Audit assets against naming conventions, file size budgets, format standards. Finds orphaned assets, missing references.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/asset-audit",
+   "stray": false
+  },
+  {
+   "id": "asset-spec",
+   "name": "asset-spec",
+   "description": "Per-asset visual specs plus AI generation prompts from GDDs and character profiles. After the art bible.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/asset-spec",
+   "stray": false
+  },
+  {
+   "id": "balance-check",
+   "name": "balance-check",
+   "description": "Find balance outliers, broken progressions, degenerate strategies, economy imbalances in formulas and data. 'Check game balance'.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/balance-check",
+   "stray": false
+  },
+  {
+   "id": "brainstorm",
+   "name": "brainstorm",
+   "description": "Guides the user through finding and choosing a game concept. Use when the user wants game ideas, a new concept, a game jam idea, or to explore other directions, including dropping the current idea and starting over.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/brainstorm",
+   "stray": false
+  },
+  {
+   "id": "bug-report",
+   "name": "bug-report",
+   "description": "Structured bug report from a description, or analyze code for potential bugs. Reproduction steps, severity.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/bug-report",
+   "stray": false
+  },
+  {
+   "id": "bug-triage",
+   "name": "bug-triage",
+   "description": "Re-evaluate open bugs \u2014 priority vs severity, assign to sprints, surface systemic trends. Run when the count grows.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/bug-triage",
+   "stray": false
+  },
+  {
+   "id": "changelog",
+   "name": "changelog",
+   "description": "Old name of /write-changelog. Prints one line, then runs /write-changelog.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/changelog",
+   "stray": false
+  },
+  {
+   "id": "code-review",
+   "name": "code-review",
+   "description": "Architectural review of written code: coding standards, SOLID, testability, performance.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/code-review",
+   "stray": false
+  },
+  {
+   "id": "consistency-check",
+   "name": "consistency-check",
+   "description": "Scan GDDs against the entity registry for cross-document conflicts. Grep-first approach targets conflicting sections, different stats.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/consistency-check",
+   "stray": false
+  },
+  {
+   "id": "content-audit",
+   "name": "content-audit",
+   "description": "Audit GDD content counts against what's implemented \u2014 planned vs built.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/content-audit",
+   "stray": false
+  },
+  {
+   "id": "create-architecture",
+   "name": "create-architecture",
+   "description": "Author the architecture blueprint before code is written. Validates decisions against the pinned engine, flags knowledge gaps.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/create-architecture",
+   "stray": false
+  },
+  {
+   "id": "create-control-manifest",
+   "name": "create-control-manifest",
+   "description": "Builds a short list of must-do and never-do coding rules per system from accepted ADRs. Use when the user wants programmer rules or a cheat sheet from the ADRs, or needs it regenerated after ADR changes.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/create-control-manifest",
+   "stray": false
+  },
+  {
+   "id": "create-epics",
+   "name": "create-epics",
+   "description": "Turns the GDDs and architecture into epics, one per architectural module. Use when the user wants to break the game into epics or plan the work before writing stories. Not for splitting one epic into stories.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/create-epics",
+   "stray": false
+  },
+  {
+   "id": "create-stories",
+   "name": "create-stories",
+   "description": "Breaks one epic into implementable stories with acceptance criteria. Use when the user wants stories for an epic or the next batch of work to build. Not for turning the whole design into epics.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/create-stories",
+   "stray": false
+  },
+  {
+   "id": "cut",
+   "name": "cut",
+   "description": "Proposes cuts and a polish list to finish the game from its brief and what is built; the person picks each cut. A game to sell also gets a release date and a feature freeze. Use when asked what to cut, how to finish or ship it, or for a polish list.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/cut",
+   "stray": false
+  },
+  {
+   "id": "day-one-patch",
+   "name": "day-one-patch",
+   "description": "Day-one launch patch \u2014 focused fix for known issues found after gold master. Mini-sprint with QA gate and rollback.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/day-one-patch",
+   "stray": false
+  },
+  {
+   "id": "design-review",
+   "name": "design-review",
+   "description": "Reviews one design document for completeness, internal consistency, implementability, and design standards. Before handing to programmers.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/design-review",
+   "stray": false
+  },
+  {
+   "id": "design-system",
+   "name": "design-system",
+   "description": "Section-by-section GDD authoring for one system \u2014 walks through each required section, cross-references dependencies.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/design-system",
+   "stray": false
+  },
+  {
+   "id": "dev-story",
+   "name": "dev-story",
+   "description": "Implements one story in code with tests, following its ADRs. Use when the user says to build, implement or start working on a story. Not for checking readiness beforehand or closing the story after.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/dev-story",
+   "stray": false
+  },
+  {
+   "id": "estimate",
+   "name": "estimate",
+   "description": "Estimate task effort from complexity, dependencies, velocity, risk. Structured estimate with confidence levels.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/estimate",
+   "stray": false
+  },
+  {
+   "id": "gate-check",
+   "name": "gate-check",
+   "description": "Ready to advance between development stages? PASS/CONCERNS/NOT ASSESSED/FAIL with blockers and required artifacts. 'Can we move to production?'",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/gate-check",
+   "stray": false
+  },
+  {
+   "id": "help",
+   "name": "help",
+   "description": "Old name of /next-step. Prints one line, then runs /next-step.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/help",
+   "stray": false
+  },
+  {
+   "id": "hotfix",
+   "name": "hotfix",
+   "description": "Emergency fix bypassing normal sprint process \u2014 hotfix branch, approvals tracked, backport verified, full audit trail.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/hotfix",
+   "stray": false
+  },
+  {
+   "id": "launch-checklist",
+   "name": "launch-checklist",
+   "description": "Launch readiness across every department: code, content, store, marketing, community, infrastructure, legal, go/no-go sign-offs.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/launch-checklist",
+   "stray": false
+  },
+  {
+   "id": "localize",
+   "name": "localize",
+   "description": "Localization pipeline \u2014 find hardcoded strings, extract string tables, cultural review, VO, RTL, enforce string freeze.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/localize",
+   "stray": false
+  },
+  {
+   "id": "map-systems",
+   "name": "map-systems",
+   "description": "Decompose a concept into individual systems, map dependencies, prioritize design order, create the systems index.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/map-systems",
+   "stray": false
+  },
+  {
+   "id": "milestone-review",
+   "name": "milestone-review",
+   "description": "Milestone progress review \u2014 completeness, quality metrics, risk, go/no-go recommendation. At checkpoints or before a deadline.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/milestone-review",
+   "stray": false
+  },
+  {
+   "id": "next-step",
+   "name": "next-step",
+   "description": "Names the one next step: make a game, change it after play, grow it, or the next studio-mode step. Use when asked what to do next, or stuck.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/next-step",
+   "stray": false
+  },
+  {
+   "id": "onboard",
+   "name": "onboard",
+   "description": "Onboarding doc for a new contributor or agent \u2014 project state, conventions, priorities relevant to the specified role.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/onboard",
+   "stray": false
+  },
+  {
+   "id": "patch-notes",
+   "name": "patch-notes",
+   "description": "Player-facing patch notes from git history and changelogs. Translates developer language into player communication.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/patch-notes",
+   "stray": false
+  },
+  {
+   "id": "perf-profile",
+   "name": "perf-profile",
+   "description": "Performance profiling \u2014 find bottlenecks, measure against budgets, produce ranked optimization recommendations.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/perf-profile",
+   "stray": false
+  },
+  {
+   "id": "playtest-report",
+   "name": "playtest-report",
+   "description": "Structured playtest report template, or turn existing playtest notes into structured feedback.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/playtest-report",
+   "stray": false
+  },
+  {
+   "id": "project-settings",
+   "name": "project-settings",
+   "description": "Shows or changes a project setting and where its value comes from. Use to check or set one.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/project-settings",
+   "stray": false
+  },
+  {
+   "id": "project-stage-detect",
+   "name": "project-stage-detect",
+   "description": "Analyze project state, detect stage, identify gaps, recommend next steps. 'Where are we in development?'",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/project-stage-detect",
+   "stray": false
+  },
+  {
+   "id": "propagate-design-change",
+   "name": "propagate-design-change",
+   "description": "Finds architecture decisions (ADRs) made stale by a changed GDD and walks through resolving each. Use when the user changed a number or rule in a GDD and asks which ADRs or architecture decisions are now out of date.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/propagate-design-change",
+   "stray": false
+  },
+  {
+   "id": "prototype",
+   "name": "prototype",
+   "description": "Asks a few questions, writes a one-page brief, builds a playable browser game as one HTML folder it plays and screenshots; with an engine set, a throwaway engine or paper prototype. Ends on proceed, pivot or kill. Use when the user says make me a game, wants to try a game idea or mechanic, needs a q",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/prototype",
+   "stray": false
+  },
+  {
+   "id": "qa-plan",
+   "name": "qa-plan",
+   "description": "QA test plan for a sprint \u2014 classifies stories by Logic/Integration/Visual/UI, covers automated tests, manual cases, smoke scope.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/qa-plan",
+   "stray": false
+  },
+  {
+   "id": "quick-design",
+   "name": "quick-design",
+   "description": "Lightweight spec for small changes \u2014 tuning adjustments, minor mechanics. Embeds directly into stories; skips full GDD.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/quick-design",
+   "stray": false
+  },
+  {
+   "id": "regression-suite",
+   "name": "regression-suite",
+   "description": "Map test coverage to GDD critical paths, find fixed bugs lacking regression tests, flag drift from new features.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/regression-suite",
+   "stray": false
+  },
+  {
+   "id": "release-checklist",
+   "name": "release-checklist",
+   "description": "Pre-release checklist \u2014 build verification, certification requirements, store metadata, launch readiness.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/release-checklist",
+   "stray": false
+  },
+  {
+   "id": "retrospective",
+   "name": "retrospective",
+   "description": "Sprint or milestone retrospective from completed work, velocity, blockers. Actionable insights for the next iteration.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/retrospective",
+   "stray": false
+  },
+  {
+   "id": "reverse-document",
+   "name": "reverse-document",
+   "description": "Writes missing design or architecture docs, or a game's brief, from code. Use when code or prototypes have no docs.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/reverse-document",
+   "stray": false
+  },
+  {
+   "id": "review-all-gdds",
+   "name": "review-all-gdds",
+   "description": "Holistic cross-GDD review \u2014 contradictions between systems, dominant strategies, economic imbalance, cognitive overload, pillar drift.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/review-all-gdds",
+   "stray": false
+  },
+  {
+   "id": "scope-check",
+   "name": "scope-check",
+   "description": "Scope creep check \u2014 current scope versus the original plan. Flags additions, quantifies bloat, recommends cuts. 'Any scope creep?' Finishing a game from its brief is /cut's.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/scope-check",
+   "stray": false
+  },
+  {
+   "id": "security-audit",
+   "name": "security-audit",
+   "description": "Security audit \u2014 save tampering, cheat vectors, network exploits, data exposure, input validation. Before public or multiplayer release.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/security-audit",
+   "stray": false
+  },
+  {
+   "id": "settings",
+   "name": "settings",
+   "description": "Old name of /project-settings. Prints one line, then runs /project-settings.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/settings",
+   "stray": false
+  },
+  {
+   "id": "setup-engine",
+   "name": "setup-engine",
+   "description": "Sets up and pins the engine version: web for a new project unless Godot, Unity or Unreal is named. Use to choose or upgrade it.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/setup-engine",
+   "stray": false
+  },
+  {
+   "id": "skill-improve",
+   "name": "skill-improve",
+   "description": "Improve a skill via a test-fix-retest loop \u2014 static checks, targeted fixes, keep or revert on score change.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/skill-improve",
+   "stray": false
+  },
+  {
+   "id": "skill-test",
+   "name": "skill-test",
+   "description": "Validate skill files for structural compliance and behavioral correctness. Four modes: static linter, spec, category rubric, audit.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/skill-test",
+   "stray": false
+  },
+  {
+   "id": "smoke-check",
+   "name": "smoke-check",
+   "description": "Critical-path smoke gate before QA hand-off \u2014 runs the automated suite. A failed check means the build is not QA-ready.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/smoke-check",
+   "stray": false
+  },
+  {
+   "id": "soak-test",
+   "name": "soak-test",
+   "description": "Soak test protocol for extended play \u2014 what to observe and log for slow leaks, fatigue, late-appearing edge cases.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/soak-test",
+   "stray": false
+  },
+  {
+   "id": "sprint-plan",
+   "name": "sprint-plan",
+   "description": "New or updated sprint plan from the current milestone, completed work, and available capacity.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/sprint-plan",
+   "stray": false
+  },
+  {
+   "id": "sprint-status",
+   "name": "sprint-status",
+   "description": "Fast, concise sprint snapshot \u2014 burndown and emerging risks for situational awareness. 'How is the sprint going?'",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/sprint-status",
+   "stray": false
+  },
+  {
+   "id": "start",
+   "name": "start",
+   "description": "Guides a first-time user through onboarding and picks the right workflow. Use when the user is new, just cloned or installed the studio, has no idea or engine yet, asks where to begin, or wants to bring in an existing game. A request for a game itself ('make me a game where...') is /prototype's.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/start",
+   "stray": false
+  },
+  {
+   "id": "story-done",
+   "name": "story-done",
+   "description": "Closes a finished story: verifies each acceptance criterion, checks for design or ADR deviations and updates its status. Use when the user says a story is done, finished or ready to close.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/story-done",
+   "stray": false
+  },
+  {
+   "id": "story-readiness",
+   "name": "story-readiness",
+   "description": "Checks whether a story is ready to implement: clear acceptance criteria, no open questions, valid ADR and dependencies. Use when the user asks if a story, or the sprint's stories, are ready to start or build.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/story-readiness",
+   "stray": false
+  },
+  {
+   "id": "team-audio",
+   "name": "team-audio",
+   "description": "Orchestrate the audio team \u2014 audio-director, sound-designer, technical-artist, gameplay-programmer \u2014 direction through implementation.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/team-audio",
+   "stray": false
+  },
+  {
+   "id": "team-combat",
+   "name": "team-combat",
+   "description": "Orchestrate the combat team \u2014 game-designer, gameplay-programmer, ai-programmer, technical-artist, sound-designer, qa-tester \u2014 design through implement and validate.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/team-combat",
+   "stray": false
+  },
+  {
+   "id": "team-level",
+   "name": "team-level",
+   "description": "Orchestrate the level team \u2014 level-designer, narrative-director, world-builder, art-director, systems-designer, qa-tester \u2014 for complete area creation.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/team-level",
+   "stray": false
+  },
+  {
+   "id": "team-live-ops",
+   "name": "team-live-ops",
+   "description": "Orchestrate the live-ops team \u2014 live-ops-designer, economy-designer, analytics-engineer, community-manager, writer \u2014 for a season or live event.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/team-live-ops",
+   "stray": false
+  },
+  {
+   "id": "team-narrative",
+   "name": "team-narrative",
+   "description": "Orchestrate the narrative team \u2014 narrative-director, writer, world-builder, level-designer \u2014 for story, world lore, narrative-driven levels.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/team-narrative",
+   "stray": false
+  },
+  {
+   "id": "team-polish",
+   "name": "team-polish",
+   "description": "Orchestrate the polish team \u2014 performance-analyst, technical-artist, sound-designer, qa-tester \u2014 to optimize and harden a feature or area.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/team-polish",
+   "stray": false
+  },
+  {
+   "id": "team-qa",
+   "name": "team-qa",
+   "description": "Orchestrate the QA team through a full testing cycle \u2014 qa-lead strategy and test plan, qa-tester case writing, execution, sign-off.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/team-qa",
+   "stray": false
+  },
+  {
+   "id": "team-release",
+   "name": "team-release",
+   "description": "Orchestrate the release team \u2014 release-manager, qa-lead, devops-engineer, producer \u2014 to execute a release from candidate to deployment.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/team-release",
+   "stray": false
+  },
+  {
+   "id": "team-ui",
+   "name": "team-ui",
+   "description": "Orchestrate the UI team through the UX pipeline \u2014 authoring, visual design, implementation, review, polish. Uses /ux-design, /ux-review, studio templates.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/team-ui",
+   "stray": false
+  },
+  {
+   "id": "tech-debt",
+   "name": "tech-debt",
+   "description": "Track, categorize and prioritize technical debt across the codebase \u2014 scans for debt indicators, maintains a register.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/tech-debt",
+   "stray": false
+  },
+  {
+   "id": "test-evidence-review",
+   "name": "test-evidence-review",
+   "description": "Quality review of test files and evidence \u2014 goes beyond existence, evaluates assertion coverage. ADEQUATE/INCOMPLETE/MISSING/NOT ASSESSED per story.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/test-evidence-review",
+   "stray": false
+  },
+  {
+   "id": "test-flakiness",
+   "name": "test-flakiness",
+   "description": "Find flaky tests from CI logs \u2014 aggregates pass rates, spots intermittent failures, recommends quarantine. After multiple runs.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/test-flakiness",
+   "stray": false
+  },
+  {
+   "id": "test-helpers",
+   "name": "test-helpers",
+   "description": "Generate engine-specific test helper libraries \u2014 assertion utilities, factory functions, mocks in the engine's test folder. Reduces boilerplate.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/test-helpers",
+   "stray": false
+  },
+  {
+   "id": "test-setup",
+   "name": "test-setup",
+   "description": "Sets up the test framework and CI: tests/ directory, engine runner, GitHub Actions workflow. Use once, before the first sprint.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/test-setup",
+   "stray": false
+  },
+  {
+   "id": "ux-design",
+   "name": "ux-design",
+   "description": "Section-by-section UX spec authoring for a screen, flow or HUD. Reads the player journey to provide context; also project-wide accessibility.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/ux-design",
+   "stray": false
+  },
+  {
+   "id": "ux-review",
+   "name": "ux-review",
+   "description": "Validate a UX spec, HUD design or pattern library \u2014 accessibility, GDD alignment, readiness. APPROVED / NOT ASSESSED / NEEDS REVISION / MAJOR REVISION NEEDED.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/ux-review",
+   "stray": false
+  },
+  {
+   "id": "vertical-slice",
+   "name": "vertical-slice",
+   "description": "Pre-production validation \u2014 end-to-end build to confirm the full loop is achievable before committing to Production. After GDDs, architecture, UX specs.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/vertical-slice",
+   "stray": false
+  },
+  {
+   "id": "write-changelog",
+   "name": "write-changelog",
+   "description": "Writes a changelog from git commits and sprint data. Use for an internal or player-facing one.",
+   "repo": "Donchitos/Claude-Code-Game-Studios",
+   "license": "MIT",
+   "path": "Donchitos_Claude-Code-Game-Studios/.claude/skills/write-changelog",
+   "stray": false
+  }
+ ]
+}
