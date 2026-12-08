@@ -147,6 +147,7 @@ export function parseArgs(argv = []) {
       case '--no-color': flags.noColor = true; break;
       case '--force-posix': flags.forcePosix = true; break;
       case '--print-plan': flags.printPlan = true; break;
+      case '--open-keys': flags.openKeys = true; break;
       case '--bridge-webhook': flags.bridgeWebhook = value(); break;
       case '--version': case '-v': flags.version = true; break;
       case '--help': case '-h': flags.help = true; break;
@@ -375,7 +376,46 @@ async function runInstall(ctx) {
   }
   print(ctx, verdict(ctx.report, ctx.mode));
   print(ctx, `Report: ${ctx.flags.home ? ctx.reportPath : normalizeTildes(ctx.reportPath, resolveHome(ctx.env, ctx.platform))}`);
+  if (ctx.mode === 'install') printNextSteps(ctx);
   return exitCodeFor(ctx.report);
+}
+
+// Where each provider's key comes from, and how to add it afterwards. Printed at
+// the end of a real install so the user is sent to the right page and told the
+// exact place the key belongs - the installer never asks for keys it cannot use.
+const KEY_LINKS = [
+  { id: 'deepai-free', label: 'DeepAI Code', url: 'https://deepai.org/dashboard', env: 'KRAKEN_DEEPAI_KEY', gain: 'DeepAI Code lane + media tools' },
+  { id: 'openrouter', label: 'OpenRouter', url: 'https://openrouter.ai/keys', env: 'KRAKEN_OPENROUTER_KEY', gain: 'free-tier OpenRouter models' },
+  { id: 'tokenrouter', label: 'TokenRouter', url: 'https://www.tokenrouter.com/', env: 'KRAKEN_TOKENROUTER_KEY', gain: 'TokenRouter models (this harness main lane)' },
+  { id: 'freellmapi', label: 'FreeLLMAPI (local app)', url: 'http://127.0.0.1:31416', env: 'KRAKEN_FREELLMAPI_KEY', gain: '326 upstream models, media, search' },
+  { id: 'freepi', label: 'free-pi', url: 'https://api.freepi.ai/v1', env: 'KRAKEN_FREEPI_KEY', gain: 'small free models, 1 request at a time' },
+];
+
+function openUrl(ctx, url) {
+  try {
+    const cmd = ctx.platform === 'win32' ? 'cmd' : ctx.platform === 'darwin' ? 'open' : 'xdg-open';
+    const args = ctx.platform === 'win32' ? ['/c', 'start', '', url] : [url];
+    return runCmd(ctx, cmd, args, { timeoutMs: 5000 }).exitCode === 0;
+  } catch {
+    return false;
+  }
+}
+
+function printNextSteps(ctx) {
+  print(ctx, '');
+  print(ctx, 'Next steps - API keys (all optional, skip the ones you do not use)');
+  for (const [i, link] of KEY_LINKS.entries()) {
+    print(ctx, `  ${i + 1}. ${link.label} - create a key: ${link.url}`);
+    print(ctx, `     gains: ${link.gain}`);
+    if (ctx.flags.openKeys) openUrl(ctx, link.url);
+  }
+  print(ctx, '');
+  print(ctx, 'Where a key goes, in order of preference:');
+  print(ctx, '  a. Re-run the installer and paste it at step 6 (masked prompt).');
+  print(ctx, `  b. Export ${KEY_LINKS.map((l) => l.env).join(' / ')} before running.`);
+  print(ctx, `  c. It is stored at: ${path.join(ctx.configDir, 'state', 'secrets', 'providers.json')} (restricted ACL).`);
+  print(ctx, `Providers are rendered into: ${path.join(ctx.configDir, 'opencode.jsonc')} (block "providers").`);
+  if (!ctx.flags.openKeys) print(ctx, 'Tip: add --open-keys to open these pages in your browser.');
 }
 
 function runVerifyManifest(ctx) {

@@ -45,6 +45,7 @@ node tui/index.mjs --yes          # never prompt (CI / scripted installs)
 node tui/index.mjs --home /tmp/kraken-home --yes   # throwaway sandbox (POSIX)
 node tui/index.mjs --doctor       # environment diagnostics
 node tui/index.mjs --verify-manifest
+node tui/index.mjs --open-keys       # open the provider signup pages at the end
 node tui/index.mjs --rollback
 ```
 

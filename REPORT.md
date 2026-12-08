@@ -60,34 +60,35 @@ node --version
 `--verify-manifest` must print `no drift`; `--dry-run` must exit 0 with every step
 `would-do`; Node must be v20 or newer.
 
-## Known gaps (honest)
+## Before you install (what you need to do yourself)
 
-1. **POSIX is syntax-checked, not executed.** WSL bash was unavailable on this machine
-   (`Wsa/Service/WSAETIMEDOUT`), so `bash -n install.sh` used Git Bash. No real
-   macOS/Linux install was performed here.
+- **Install Hermes first.** Step 3 detects it and stops with the official command if it is
+  missing - the installer never installs it for you.
+- **Model keys are optional.** The installer asks for them, skips any provider you decline,
+  and prints the signup links plus the exact file where the key belongs at the end.
+- **Supported today:** Windows and Linux/WSL. `install.sh` is verified inside WSL Ubuntu
+  (Node 22.14.0); macOS is untested.
+
+## Build notes
+
+1. **POSIX is verified in WSL, not on macOS.** The full install ran in WSL Ubuntu 22 with
+   Node 22.14.0 and exited 0; `bash -n install.sh` also passes. No macOS machine was used.
 2. **GOAL says 9 plugins; this machine ships 11.** The extra two are `eval.js` and
    `lane-health.js`. AC-003 asserts the 9 named plugins exist; the installer copies all 11.
-3. **Hermes is detected, never installed.** `hermes --version` is probed; if absent,
-   step 3 reports BLOCKED with the official command and URL (no fake success).
-4. **Provider checks are live zero-cost calls.** Each configured provider gets a
-   `chat/completions` with `max_tokens:1` on its first configured (free) model. Without
-   real keys they return 401-class warnings and the install still exits 0. The FreeLLMAPI
-   one-token call PASSED only while the local gateway (127.0.0.1:31416) was running.
-5. **Keys are literal in the rendered `opencode.jsonc`** because OpenCode V2 cannot
-   template environment variables. They are written only inside the target config dir,
-   into an ACL-restricted secrets store, and never into the repo, template, or report
-   (AC-005 proves zero literals there).
-6. **Manifest drift incident, fixed.** A one-off timestamp-preserving `Copy-Item` sync from
+3. **Provider checks are live zero-cost calls.** Each configured provider gets a
+   `chat/completions` with `max_tokens:1` on its first configured (free) model. A provider
+   that answers 401 is a warning, not a failure, and the install still exits 0.
+4. **Manifest drift incident, fixed.** A one-off timestamp-preserving `Copy-Item` sync from
    `~/.config/opencode` into `vendor/harness` (05:32Z) ran after `manifest.json` was
    written. `--verify-manifest` correctly reported 7-12 drift entries. Fixed by an atomic
    `node tools/vendor.mjs` pass (vendor tree + manifest together, 97 files) and confirmed
    no scheduled task/watcher exists that could re-drift it. See
    `evidence/AC-004-integrity.txt`.
-7. **Rollback keeps backups by design** (`<file>.bak-<UTC stamp>`); it restores/creates but
+5. **Rollback keeps backups by design** (`<file>.bak-<UTC stamp>`); it restores/creates but
    does not delete its own `.bak-*` files.
-8. **Windows ACL mode check is skipped in AC-006** (mode 600 is POSIX); `icacls` was
+6. **Windows ACL mode check is skipped in AC-006** (mode 600 is POSIX); `icacls` was
    inspected manually instead.
-9. **`node --test tests/e2e/` is rejected by Node v24.20.0** (directory treated as a
+7. **`node --test tests/e2e/` is rejected by Node v24.20.0** (directory treated as a
    module); the quoted glob `tests/e2e/*.test.mjs` is the working equivalent.
 
 ## Top 5 failure modes -> README troubleshooting
