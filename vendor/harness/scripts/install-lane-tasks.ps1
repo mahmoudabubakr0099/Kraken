@@ -26,7 +26,10 @@ $ErrorActionPreference = 'Stop'
 
 $tasks = @(
   [pscustomobject]@{ Name = 'OpenCode-LaneWatch'; Script = 'lane-watch.py'; Args = '--interrupt --quiet'; Log = 'watch.log'; Every5Minutes = $true },
-  [pscustomobject]@{ Name = 'OpenCode-LaneDaily'; Script = 'lane-daily-check.py'; Args = ''; Log = 'daily.log'; Every5Minutes = $false }
+  [pscustomobject]@{ Name = 'OpenCode-LaneDaily'; Script = 'lane-daily-check.py'; Args = ''; Log = 'daily.log'; Every5Minutes = $false; At = '07:00' },
+  # Before the 09:00 digest: what models are new, kept in state/model-watch.json
+  # (deduped) and curator/inbox.jsonl, so Kraken knows them without re-reading.
+  [pscustomobject]@{ Name = 'OpenCode-ModelWatch'; Script = 'model-watch.py'; Args = ''; Log = 'model-watch.log'; Every5Minutes = $false; At = '08:50' }
 )
 
 if (-not (Get-Command Register-ScheduledTask -ErrorAction SilentlyContinue)) {
@@ -86,8 +89,9 @@ foreach ($t in $tasks) {
     $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
     $schedule = 'every 5 minutes'
   } else {
-    $trigger = New-ScheduledTaskTrigger -Daily -At '07:00'
-    $schedule = 'daily at 07:00'
+    $at = if ($t.At) { $t.At } else { '07:00' }
+    $trigger = New-ScheduledTaskTrigger -Daily -At $at
+    $schedule = "daily at $at"
   }
   if ($PSCmdlet.ShouldProcess($t.Name, 'Register scheduled task')) {
     Register-ScheduledTask -TaskName $t.Name -Action $action -Trigger $trigger -Force | Out-Null

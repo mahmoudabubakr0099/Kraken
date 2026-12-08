@@ -7,7 +7,10 @@ exe = WScript.Arguments(0)
 script = WScript.Arguments(1)
 extra = WScript.Arguments(2)
 logPath = WScript.Arguments(3)
-cmd = Chr(34) & exe & Chr(34) & " " & Chr(34) & script & Chr(34)
-If Len(extra) > 0 Then cmd = cmd & " " & extra
-cmd = "cmd /c " & cmd & " >> " & Chr(34) & logPath & Chr(34) & " 2>&1"
-sh.Run cmd, 0, False
+Q = Chr(34)
+' The redirect lives in lane-run.cmd, not here: building cmd /c "..." >> log
+' inside VBScript needs three levels of quoting and, when it is wrong, the task
+' reports success while no log file is ever created (observed 2026-12-08).
+runner = Q & Left(WScript.ScriptFullName, InStrRev(WScript.ScriptFullName, "\")) & "lane-run.cmd" & Q
+cmdline = runner & " " & Q & exe & Q & " " & Q & script & Q & " " & Q & extra & Q & " " & Q & logPath & Q
+sh.Run cmdline, 0, False

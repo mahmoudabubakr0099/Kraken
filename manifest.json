@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T15:12:16.040Z",
+  "generatedAt": "2026-12-08T17:11:15.941Z",
   "algorithm": "sha256",
   "entries": [
     {
@@ -105,6 +105,14 @@
       "origin": "~/.config/opencode/docs/model-availability.md",
       "sha256": "f97d3486a239c3043f57ee556e77b61b4901c9851c7297ff69b9fe2ec09ce955",
       "size": 5245,
+      "mode": "666"
+    },
+    {
+      "path": "harness/docs/model-watch.md",
+      "installPath": "docs/model-watch.md",
+      "origin": "~/.config/opencode/docs/model-watch.md",
+      "sha256": "338d1280f80bc2d35aa0bc0a708873e659a17f6985629bc7ab4527fd1003e9c2",
+      "size": 3195,
       "mode": "666"
     },
     {
@@ -471,8 +479,8 @@
       "path": "harness/scripts/install-lane-tasks.ps1",
       "installPath": "scripts/install-lane-tasks.ps1",
       "origin": "~/.config/opencode/scripts/install-lane-tasks.ps1",
-      "sha256": "88174139ba0fba4cdcc2638e306c43b653fd8d22510c85a37ca901e20a6c9195",
-      "size": 3969,
+      "sha256": "d3e3e0ba6fa2086fb223436486b7ffae1b6dd89c545d1472b965977359fa986a",
+      "size": 4340,
       "mode": "666"
     },
     {
@@ -487,8 +495,8 @@
       "path": "harness/scripts/lane-hidden.vbs",
       "installPath": "scripts/lane-hidden.vbs",
       "origin": "~/.config/opencode/scripts/lane-hidden.vbs",
-      "sha256": "c567c7d77e32cd6dd941f5e8700c04840af2aa1a2fc877d5dda2e4085e4a35f6",
-      "size": 589,
+      "sha256": "cf8b21962a8b1b46485a16bb6819fab6dd516deff80e3ccadd9e9e6bf7438298",
+      "size": 862,
       "mode": "666"
     },
     {
@@ -521,6 +529,14 @@
       "origin": "~/.config/opencode/scripts/model-availability.py",
       "sha256": "882714d6cbd9fd6aa9d4094a405dbb3f1179796b176c2d77368db96b447fadf0",
       "size": 27119,
+      "mode": "666"
+    },
+    {
+      "path": "harness/scripts/model-watch.py",
+      "installPath": "scripts/model-watch.py",
+      "origin": "~/.config/opencode/scripts/model-watch.py",
+      "sha256": "b7c5106b2b1c838fbf267b2865dc8e4052525fc9f972fde2baf8d91b192861b7",
+      "size": 7215,
       "mode": "666"
     },
     {
@@ -900,7 +916,7 @@
       "mode": "666"
     }
   ],
-  "vendorFiles": 112,
+  "vendorFiles": 114,
   "installRoots": [
     "agents",
     "docs",
