@@ -202,3 +202,9 @@ refusal deliberately. Use `--report <path>` to roll back from a specific report.
 ## License
 
 MIT - see [LICENSE](LICENSE). Fully open source: use, modify, redistribute, sell.
+
+## Skill library
+
+The eight enabled Claude skills are documented in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Another 272 skills from the same ten repositories are catalogued (not loaded) in
+[docs/skill-library.md](docs/skill-library.md) - searchable by id, repo and license.
