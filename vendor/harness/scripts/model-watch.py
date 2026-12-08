@@ -41,6 +41,7 @@ SOURCES = [
     ("releases", "https://github.com/anomalyco/opencode/releases"),
 ]
 
+MAX_PROBES = 3  # per run: a probe costs a real request
 UA = "Mozilla/5.0 (compatible; kraken-model-watch/1.0)"
 # Words that make an item about model availability rather than marketing.
 MODEL_WORDS = re.compile(
@@ -64,6 +65,9 @@ RELEASE_HINT = re.compile(
 )
 # A release-note line only counts if it names a versioned model (GLM 5.3, MiniMax M4).
 VERSIONED_MODEL = re.compile(r"\b([A-Z][A-Za-z0-9]{1,15}(?:\.[A-Za-z0-9]{1,10})?[- ]?\d{1,2}(?:\.\d{1,2})?)\b")
+# An announcement must actually announce something: a name and an availability phrase.
+AVAIL_PHRASE = re.compile(r"(now available|is now free|free for the next|free for a limited|now in opencode|now on)", re.I)
+NAME_TOKEN = re.compile(r"\b(?![A-Z]{1}$)[A-Z][A-Za-z0-9]{2,}")
 MODEL_NAME = re.compile(r"\b([A-Z][A-Za-z0-9]+(?:\s?[0-9]+(?:\.[0-9]+)?)?(?:\s?(?:Flash|Pro|Alpha|Beta|Super|Mini|Max|VL|Savant))?)\b")
 
 
@@ -159,6 +163,28 @@ def match_catalog(item_text: str, ids: set[str]) -> str | None:
     return best
 
 
+def probe_model(mid: str, timeout: int = 70) -> str:
+    """One 1-token call. Returns 'live' | 'failing' | 'unknown'.
+
+    Proves a single call goes through, not that quota exists - so it is capped
+    at MAX_PROBES per run and a same-day result is never re-probed.
+    """
+    exe = shutil.which("opencode") or shutil.which("opencode.cmd") or "opencode"
+    try:
+        out = subprocess.run(
+            [exe, "run", "--archived", "-m", mid, "--auto", "Reply with exactly: OK"],
+            capture_output=True, text=True, timeout=timeout,
+        )
+    except Exception:
+        return "unknown"
+    text = ((out.stdout or "") + (out.stderr or "")).lower()
+    if out.returncode == 0 and "ok" in text and "error" not in text:
+        return "live"
+    if out.returncode != 0 or "rate limit" in text or "401" in text or "402" in text:
+        return "failing"
+    return "unknown"
+
+
 def load_state() -> dict:
     if STATE.is_file():
         try:
@@ -173,6 +199,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="fetch and print, write nothing")
     ap.add_argument("--json", action="store_true", help="print the result object")
     ap.add_argument("--limit", type=int, default=8, help="max new items to report")
+    ap.add_argument("--no-probe", action="store_true", help="skip the 1-token availability probe")
     args = ap.parse_args()
 
     state = load_state()
@@ -187,11 +214,17 @@ def main() -> int:
             failures.append(f"{name}:{type(err).__name__}")
             continue
         for line in item_lines(text):
-            if name == "releases" and not RELEASE_HINT.search(line):
-                continue
-            if name == "releases" and not VERSIONED_MODEL.search(line):
-                changelog_skipped += 1
-                continue
+            if name == "releases":
+                if not RELEASE_HINT.search(line):
+                    continue
+                if not VERSIONED_MODEL.search(line):
+                    changelog_skipped += 1
+                    continue
+            if name == "x":
+                # "A lightweight model built for agentic coding tasks." announces
+                # nothing - no name, no availability. Drop fragments like it.
+                if not (AVAIL_PHRASE.search(line) and NAME_TOKEN.search(line)):
+                    continue
             sig = signature(line)
             if not sig or sig in seen:
                 continue
@@ -204,6 +237,24 @@ def main() -> int:
         mid = match_catalog(it["text"], ids)
         it["modelId"] = mid
         it["catalog"] = "listed" if mid else ("announced" if it["source"] == "x" else "unmatched")
+
+    # Bounded availability probe: only matched models, only ones not measured
+    # today, at most MAX_PROBES. A 1-token call says "reachable now", not "has quota".
+    probes = state.setdefault("probes", {})
+    today = now[:10]
+    probed_now = 0
+    for it in new_items:
+        mid = it.get("modelId")
+        if not mid or probed_now >= MAX_PROBES or args.no_probe:
+            continue
+        prev = probes.get(mid)
+        if prev and str(prev.get("at", ""))[:10] == today:
+            it["probe"] = prev.get("status", "unknown")
+            continue
+        status = probe_model(mid)
+        probes[mid] = {"at": now, "status": status}
+        it["probe"] = status
+        probed_now += 1
     result = {
         "checkedAt": now,
         "new": len(new_items),
@@ -220,7 +271,8 @@ def main() -> int:
                 for it in new_items:
                     fh.write(json.dumps({"type": "model-release", "at": it["at"], "source": it["source"],
                                          "text": it["text"], "url": it["url"],
-                                     "modelId": it.get("modelId"), "catalog": it.get("catalog")}) + "\n")
+                                     "modelId": it.get("modelId"), "catalog": it.get("catalog"),
+                                     "probe": it.get("probe")}) + "\n")
         # 2) the doc's header always records the last CHECK, even with 0 new items:
         # "Last run" that only moves when something is found reads as a stale watcher.
         DOC.parent.mkdir(parents=True, exist_ok=True)
@@ -257,6 +309,8 @@ def main() -> int:
         print(f"new={len(new_items)} changelog_skipped={changelog_skipped} failures={','.join(failures) or '-'}")
         for it in new_items:
             tag = it.get("modelId") or it.get("catalog")
+            if it.get("probe"):
+                tag = f"{tag}/{it['probe']}"
             print(f"  [{it['source']}:{tag}] {it['text'][:150]}")
     return 0
 
