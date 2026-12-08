@@ -1,7 +1,7 @@
 // Vendored-file manifest: build, verify, read/write.
 import fs from 'node:fs';
 import path from 'node:path';
-import { walkFiles, sha256File } from './fsx.mjs';
+import { walkFiles, sha256NormalizedFile } from './fsx.mjs';
 import { normalizeTildes } from './paths.mjs';
 
 /**
@@ -25,7 +25,7 @@ export function buildManifest(opts = {}) {
       path: rel,
       installPath: installRelFor(rel),
       origin: normalizeTildes(originAbs),
-      sha256: sha256File(abs),
+      sha256: sha256NormalizedFile(abs),
       size: stat.size,
       mode: (stat.mode & 0o777).toString(8).padStart(3, '0'),
     });
@@ -56,7 +56,7 @@ export function verifyManifest(manifest, vendorRoot) {
       continue;
     }
     checked += 1;
-    const actual = sha256File(abs);
+    const actual = sha256NormalizedFile(abs);
     if (actual !== entry.sha256) drift.push({ path: entry.path, expected: entry.sha256, actual });
   }
   return { ok: drift.length === 0 && missing.length === 0, checked, drift, missing };

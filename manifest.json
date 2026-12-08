@@ -1,13 +1,13 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T07:16:10.943Z",
+  "generatedAt": "2026-12-08T08:21:07.235Z",
   "algorithm": "sha256",
   "entries": [
     {
       "path": "harness/agents/build.md",
       "installPath": "agents/build.md",
       "origin": "~/.config/opencode/agents/build.md",
-      "sha256": "93258172a4e3f5c991d878276eef4e64548893479c9c55b0144d8a16c9f06db8",
+      "sha256": "a947ad7600f7fef00d08b6da2872061cc045ca78d39377a99ca5cb80debb460d",
       "size": 2566,
       "mode": "666"
     },
@@ -15,7 +15,7 @@
       "path": "harness/agents/criticize.md",
       "installPath": "agents/criticize.md",
       "origin": "~/.config/opencode/agents/criticize.md",
-      "sha256": "defc4b819fcbd9d4f29a7a1ef9b15a4c1fbc44bb18151c4ee57bcee0b642574c",
+      "sha256": "e9fb33957aeb023381659d7ad6b219a3ac760b562e55b12b0b8d8621acace2e3",
       "size": 2556,
       "mode": "666"
     },
@@ -31,7 +31,7 @@
       "path": "harness/agents/research.md",
       "installPath": "agents/research.md",
       "origin": "~/.config/opencode/agents/research.md",
-      "sha256": "809ac30207ef69e43d4f44f74f9e407e9d86a70a53e451b47838afd3b933013d",
+      "sha256": "c57d34d2fe8315cdf2cdc386d098da5f1e52896a029fce1d0e0443081e71786a",
       "size": 3234,
       "mode": "666"
     },
@@ -39,7 +39,7 @@
       "path": "harness/agents/test.md",
       "installPath": "agents/test.md",
       "origin": "~/.config/opencode/agents/test.md",
-      "sha256": "c95d84a141d3efe91c4b16eda83ad2a5b6df983920e821e68cda08c14951cce8",
+      "sha256": "95a2657807d7958fa277b6066e695ee38e9d5a684662fb47b66b4eee6a8d976b",
       "size": 2011,
       "mode": "666"
     },
@@ -47,7 +47,7 @@
       "path": "harness/agents/verify.md",
       "installPath": "agents/verify.md",
       "origin": "~/.config/opencode/agents/verify.md",
-      "sha256": "39f9e522b61edb0ae656e6c349143c91971ccfeaa7ec47a28d5dcd0e6f1afc56",
+      "sha256": "b47249da906b8b5787fbb1570be7523dd8ebaee1e994b96c94d711fddb5ad46b",
       "size": 2692,
       "mode": "666"
     },
@@ -103,7 +103,7 @@
       "path": "harness/docs/model-availability.md",
       "installPath": "docs/model-availability.md",
       "origin": "~/.config/opencode/docs/model-availability.md",
-      "sha256": "929955818d34953832a22b93ec4929d8caf4bc3699be9513f9315930ee24d3c0",
+      "sha256": "f97d3486a239c3043f57ee556e77b61b4901c9851c7297ff69b9fe2ec09ce955",
       "size": 5245,
       "mode": "666"
     },
@@ -463,7 +463,7 @@
       "path": "harness/scripts/harness-drift.py",
       "installPath": "scripts/harness-drift.py",
       "origin": "~/.config/opencode/scripts/harness-drift.py",
-      "sha256": "6d06d2a8695e97081e0e372c4c1dfe720b2f3bff541230f5895543ba7071bb36",
+      "sha256": "fbeaa19abf6ebc03e51b8f1386d7ca5122fe5125739ba4e5a6b663274fd2edcb",
       "size": 11404,
       "mode": "666"
     },
@@ -791,7 +791,7 @@
       "path": "harness/tests/lane-health.test.mjs",
       "installPath": "tests/lane-health.test.mjs",
       "origin": "~/.config/opencode/tests/lane-health.test.mjs",
-      "sha256": "7fb0bd0f55dac4fdbcd50f6d1a6fc8885bad7cf2ca1bfb474f7907df357ccf6c",
+      "sha256": "27f5236526cdd908e9b51988de30dab6a4ed195bc2345d100760e85b08d37eea",
       "size": 50885,
       "mode": "666"
     },
@@ -807,7 +807,7 @@
       "path": "harness/tests/live-guard.test.mjs",
       "installPath": "tests/live-guard.test.mjs",
       "origin": "~/.config/opencode/tests/live-guard.test.mjs",
-      "sha256": "1526a0ab1f307683207f00c987149a5c3cb3413b763d3c5d0cb2b246d0d3d6b1",
+      "sha256": "db72640b8897d1a21ffa5bb7ef92f98471f412fbafa1d1137fd3b7e8fc386a9f",
       "size": 22698,
       "mode": "666"
     },

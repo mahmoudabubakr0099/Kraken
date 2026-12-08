@@ -10,6 +10,17 @@ export function sha256File(file) {
   return crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 }
 
+// Manifest hashes must survive git's line-ending conversion: a file checked out
+// as CRLF on Windows and LF in CI is the same file. Rollback proofs keep using
+// sha256File (byte-exact); only the vendor manifest normalizes.
+export function normalizeEol(buffer) {
+  return Buffer.from(buffer.toString('utf8').replace(/\r\n/g, '\n'), 'utf8');
+}
+
+export function sha256NormalizedFile(file) {
+  return crypto.createHash('sha256').update(normalizeEol(fs.readFileSync(file))).digest('hex');
+}
+
 export function isDir(p) {
   try { return fs.statSync(p).isDirectory(); } catch { return false; }
 }

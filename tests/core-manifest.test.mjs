@@ -9,7 +9,7 @@ import {
   writeManifest,
   readManifest,
 } from '../tui/core/manifest.mjs';
-import { sha256File } from '../tui/core/fsx.mjs';
+import { sha256NormalizedFile } from '../tui/core/fsx.mjs';
 
 function sandbox(t) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'kraken-manifest-'));
@@ -39,7 +39,7 @@ test('buildManifest records sorted entries with sha256, size, mode and tilde ori
   assert.deepEqual(manifest.entries.map((e) => e.path), ['agents/build.md', 'plugins/ledger.js']);
   const entry = manifest.entries[1];
   assert.equal(entry.installPath, 'cfg/plugins/ledger.js');
-  assert.equal(entry.sha256, sha256File(path.join(vendorRoot, 'plugins', 'ledger.js')));
+  assert.equal(entry.sha256, sha256NormalizedFile(path.join(vendorRoot, 'plugins', 'ledger.js')));
   assert.equal(entry.size, fs.statSync(path.join(vendorRoot, 'plugins', 'ledger.js')).size);
   assert.match(entry.mode, /^[0-7]{3}$/);
   assert.equal(entry.origin.startsWith('~/.config/opencode/'), true);
