@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T12:08:36.989Z",
+  "generatedAt": "2026-12-08T15:12:16.040Z",
   "algorithm": "sha256",
   "entries": [
     {
@@ -548,6 +548,70 @@
       "mode": "666"
     },
     {
+      "path": "harness/skills/Claude/brainstorming/SKILL.md",
+      "installPath": "skills/Claude/brainstorming/SKILL.md",
+      "origin": "~/.config/opencode/skills/Claude/brainstorming/SKILL.md",
+      "sha256": "2c9ca71f94886f9ca9f4aef055f7cafb3e1a9bdf3aeebf8f4cb547c69405d207",
+      "size": 15190,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Claude/code-review/SKILL.md",
+      "installPath": "skills/Claude/code-review/SKILL.md",
+      "origin": "~/.config/opencode/skills/Claude/code-review/SKILL.md",
+      "sha256": "034f9ad06a221478f76139f907727782a4f30514142838136761c7b5446bb06d",
+      "size": 6795,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Claude/humanizer/SKILL.md",
+      "installPath": "skills/Claude/humanizer/SKILL.md",
+      "origin": "~/.config/opencode/skills/Claude/humanizer/SKILL.md",
+      "sha256": "3013910ef5433dab12f0d2b86d9cf9e3421a253ef986518a68ef07aa29629bdc",
+      "size": 34132,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Claude/systematic-debugging/SKILL.md",
+      "installPath": "skills/Claude/systematic-debugging/SKILL.md",
+      "origin": "~/.config/opencode/skills/Claude/systematic-debugging/SKILL.md",
+      "sha256": "51c6435d98c83c42c96ba7c35725a0b2c376cd487fb1a4e6bd0ddbe7e33ef202",
+      "size": 9530,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Claude/tdd/SKILL.md",
+      "installPath": "skills/Claude/tdd/SKILL.md",
+      "origin": "~/.config/opencode/skills/Claude/tdd/SKILL.md",
+      "sha256": "5505d25bbaa8fc14a79e4d20163936958992a2995b7f1dd1d6197edc9ed722e0",
+      "size": 3667,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Claude/to-spec/SKILL.md",
+      "installPath": "skills/Claude/to-spec/SKILL.md",
+      "origin": "~/.config/opencode/skills/Claude/to-spec/SKILL.md",
+      "sha256": "43ad9cf318e5e7d3d1fa360253a37021796dc87a0c2e595ad262661a10f85088",
+      "size": 3118,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Claude/triage/SKILL.md",
+      "installPath": "skills/Claude/triage/SKILL.md",
+      "origin": "~/.config/opencode/skills/Claude/triage/SKILL.md",
+      "sha256": "917b0baf74be583e74f110857ed45df2766617f75c00baf61fd136d7af515edf",
+      "size": 6670,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Claude/writing-plans/SKILL.md",
+      "installPath": "skills/Claude/writing-plans/SKILL.md",
+      "origin": "~/.config/opencode/skills/Claude/writing-plans/SKILL.md",
+      "sha256": "a6c67c1900064347c2a329990dd3c555657c51c3ec53b259a08aa01a2c26139a",
+      "size": 10335,
+      "mode": "666"
+    },
+    {
       "path": "harness/skills/Design/offline-first-ui/SKILL.md",
       "installPath": "skills/Design/offline-first-ui/SKILL.md",
       "origin": "~/.config/opencode/skills/Design/offline-first-ui/SKILL.md",
@@ -836,7 +900,7 @@
       "mode": "666"
     }
   ],
-  "vendorFiles": 104,
+  "vendorFiles": 112,
   "installRoots": [
     "agents",
     "docs",
