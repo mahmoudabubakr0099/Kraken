@@ -1,0 +1,35 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        node: [20, 22]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Unit tests
+        run: node tests/index.js
+      - name: Manifest integrity
+        run: node tui/index.mjs --verify-manifest
+      - name: Dry run (writes nothing)
+        run: node tui/index.mjs --dry-run
+      - name: Sandbox install
+        shell: bash
+        run: |
+          node tui/index.mjs --home "$RUNNER_TEMP/kh" --yes
+          node tui/index.mjs --home "$RUNNER_TEMP/kh" --yes | grep -E "wrote +0 file"
+      - name: Sandbox rollback
+        shell: bash
+        run: node tui/index.mjs --home "$RUNNER_TEMP/kh" --rollback

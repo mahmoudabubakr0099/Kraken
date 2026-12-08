@@ -1,1 +1,6 @@
 .temp/
+node_modules/
+install-report.json
+.opencode/factory/
+.opencode/specs/
+*.bak-*
