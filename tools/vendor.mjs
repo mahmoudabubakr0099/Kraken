@@ -54,7 +54,7 @@ function isIncluded(rel) {
     case 'mcp':
       return p.length >= 2 && MCP_DIRS.has(p[1]);
     case 'scripts':
-      return p.length === 2 && (p[1].endsWith('.py') || p[1].endsWith('.mjs') || p[1].endsWith('.ps1'));
+      return p.length === 2 && (p[1].endsWith('.py') || p[1].endsWith('.mjs') || p[1].endsWith('.ps1') || p[1].endsWith('.vbs'));
     case 'docs':
       return p.length === 2 && (p[1].endsWith('.md') || p[1].endsWith('.html'));
     case 'lib':

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T09:18:27.296Z",
+  "generatedAt": "2026-12-08T12:08:36.989Z",
   "algorithm": "sha256",
   "entries": [
     {
@@ -471,8 +471,8 @@
       "path": "harness/scripts/install-lane-tasks.ps1",
       "installPath": "scripts/install-lane-tasks.ps1",
       "origin": "~/.config/opencode/scripts/install-lane-tasks.ps1",
-      "sha256": "5ecdc63b8d1235be23fbfed85a70b68926f588ea176d635d9466dca6e5ed66ba",
-      "size": 3439,
+      "sha256": "88174139ba0fba4cdcc2638e306c43b653fd8d22510c85a37ca901e20a6c9195",
+      "size": 3969,
       "mode": "666"
     },
     {
@@ -481,6 +481,14 @@
       "origin": "~/.config/opencode/scripts/lane-daily-check.py",
       "sha256": "9533ac4800b7fd13137f34a567ff5a8be4c85bd71d52b5403e6afb2d36570163",
       "size": 19192,
+      "mode": "666"
+    },
+    {
+      "path": "harness/scripts/lane-hidden.vbs",
+      "installPath": "scripts/lane-hidden.vbs",
+      "origin": "~/.config/opencode/scripts/lane-hidden.vbs",
+      "sha256": "c567c7d77e32cd6dd941f5e8700c04840af2aa1a2fc877d5dda2e4085e4a35f6",
+      "size": 589,
       "mode": "666"
     },
     {
@@ -828,7 +836,7 @@
       "mode": "666"
     }
   ],
-  "vendorFiles": 103,
+  "vendorFiles": 104,
   "installRoots": [
     "agents",
     "docs",

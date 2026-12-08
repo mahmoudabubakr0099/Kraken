@@ -18,7 +18,8 @@
 [CmdletBinding(SupportsShouldProcess = $true)]
 param(
   [string]$ConfigDir = $(if ($env:OPENCODE_CONFIG_DIR) { $env:OPENCODE_CONFIG_DIR } else { Join-Path $env:USERPROFILE '.config\opencode' }),
-  [switch]$Remove
+  [switch]$Remove,
+  [switch]$SkipWatch
 )
 
 $ErrorActionPreference = 'Stop'
@@ -66,11 +67,21 @@ if (-not $python) {
 }
 
 foreach ($t in $tasks) {
+  if ($t.Every5Minutes -and $SkipWatch) {
+    Write-Host "skipped $($t.Name) (-SkipWatch: no every-5-minute task wanted)"
+    continue
+  }
   $scriptPath = Join-Path $ConfigDir ('scripts\' + $t.Script)
   $logPath = Join-Path $ConfigDir ('state\lane\' + $t.Log)
-  $extra = if ($t.Args) { " $($t.Args)" } else { '' }
-  $command = '/c ""{0}" "{1}"{2} >> "{3}" 2>&1"' -f $python, $scriptPath, $extra, $logPath
-  $action = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument $command
+  $extra = if ($t.Args) { "$($t.Args)" } else { '' }
+  # wscript + lane-hidden.vbs: no console window. A task that calls cmd.exe
+  # directly flashes a black window every time it fires, which is unusable.
+  $hidden = Join-Path $ConfigDir 'scripts\lane-hidden.vbs'
+  if (-not (Test-Path -LiteralPath $hidden)) {
+    throw "lane-hidden.vbs missing next to the scripts; reinstall the harness files."
+  }
+  $command = '//B //Nologo "{0}" "{1}" "{2}" "{3}" "{4}"' -f $hidden, $python, $scriptPath, $extra, $logPath
+  $action = New-ScheduledTaskAction -Execute 'wscript.exe' -Argument $command
   if ($t.Every5Minutes) {
     $trigger = New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)
     $schedule = 'every 5 minutes'
