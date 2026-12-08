@@ -1,11 +1,11 @@
 {
   "schema": 1,
   "mode": "dry-run",
-  "startedAt": "2026-12-08T07:20:07.029Z",
-  "finishedAt": "2026-12-08T07:20:13.615Z",
+  "startedAt": "2026-12-08T07:23:08.109Z",
+  "finishedAt": "2026-12-08T07:23:14.604Z",
   "targetHome": "~",
   "targetConfigDir": "~/.config/opencode",
-  "targetConfigHash": "9f50d2f2b86f4752aab3baf4a433d385412d31b4264ecede155fcd798e4eab93",
+  "targetConfigHash": "30867b0dd15915ce2d6e7ddede6b5ba5e6a8cc8be0aa20e93acf1456d7fcf615",
   "platform": {
     "os": "win32",
     "arch": "x64",
@@ -131,924 +131,924 @@
         {
           "type": "write",
           "path": "~/.config/opencode/agents/build.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "93258172a4e3f5c991d878276eef4e64548893479c9c55b0144d8a16c9f06db8",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/agents/criticize.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "defc4b819fcbd9d4f29a7a1ef9b15a4c1fbc44bb18151c4ee57bcee0b642574c",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/agents/kraken.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "a77452152a4ab9abf5f0e0cffd596d6c8166b20b71311ae750a02d3844f6af47",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/agents/research.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "809ac30207ef69e43d4f44f74f9e407e9d86a70a53e451b47838afd3b933013d",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/agents/test.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "c95d84a141d3efe91c4b16eda83ad2a5b6df983920e821e68cda08c14951cce8",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/agents/verify.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "39f9e522b61edb0ae656e6c349143c91971ccfeaa7ec47a28d5dcd0e6f1afc56",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/docs/deepai.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "2197770b9a648d2496536578c0e84562f60c34dd74fc3efd8bf5359eb7280f6f",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/docs/free-providers.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "ff5de390d444ca61f3da99fc64c0d5bb196ca65f371282027140146841bc05fa",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/docs/harness-brief.html",
           "status": "would-do",
-          "sha256": "7476e9eba328f8c0bcce6beab2b65e0958379d12adc4c98d3e18051e556a7b35",
+          "sha256": "e83e5bb5b2c6cf32151ba2555be77fbedcae31c53cbaeba4f50199a011dd11c9",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "would replace + backup"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/docs/hermes-bridge.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "f086a7c61209f20c8979b4b4c2447fcc928cc755c6a43a47a0e02cd0aae18001",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/docs/lane-health.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "ddab1fbe504a1ed5ab50101825424a114684158f9cd1d2d6927ef6e59d1de542",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/docs/living-harness.md",
           "status": "would-do",
-          "sha256": "f66228be02e522cda418227e5f131ac10366f50f8e5c5d9cb609cb3255e68b2e",
+          "sha256": "ae7aca2ae8b9fdca8bbf052a385c3fdb26cfc60c8dd0cd21b4bc7fe589eedf69",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "would replace + backup"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/docs/model-availability.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "929955818d34953832a22b93ec4929d8caf4bc3699be9513f9315930ee24d3c0",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/lib/curator-candidates.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "b8450560e0f9ec930ed6cc02321584b3fcb0a53a75c0a9bb0b9a2e25bb88620b",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/lib/curator-ledger.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "d6beb11c7d32ab0904a2500bdcd3187b945cd7613c33c9010e35032304554b4f",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/lib/eval-predicate.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "86c1e3ce22de9d28660724693976fc8b5fb21f7e6c41f0caaa4dfbf49537111b",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/lib/lane-health.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "47ebc726163083ae928a5c17a9a1fcdde315627c5bb677fc0fd2c732b62019d8",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/lib/subagent-lanes.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "d222bf780aa160b1b1d5cf1cf60e259435ecb4aebd1ad0abe3c9050ee63dadf9",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/README.md",
-          "status": "would-do",
-          "sha256": "349dbe502d8880b98fb3574f57dda0e7bd8deeabfd9b936493b57a695836b9e3",
+          "status": "skipped",
+          "sha256": "ec95acbbaf109e3bc4c6ae8c91de03b83c2c0ff487f1e717da556f3cde5588cb",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/lib/actions.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "59c82a91fdebc29e396f5ebdf7fc8952341229387d54ca00e304ab271a65f525",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/lib/cache.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "8fe0873d35028b3fb2dc9dabeb1e4ebbdcff20b7f529bc9894e2d8f18d6bbfd5",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/lib/client.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "eeb477456583a4ea2bbc9b9ca80bbd1f0399d468c968261b7db54cb34b6c7583",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/lib/containers.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "06c1045fd7642175578ccb7b8f98011100a6b0caf2eabdc7fd4b3ce8e5cb3d36",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/lib/disk.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "74365ff1473b8e808766dc57dc4f2b35af29fb96f7de6a006ebe832dd07d5e1e",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/lib/exec.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "af1721a477e52366279bab69a493b31263aa94b541b203f9244b50cb26bf5bdf",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/lib/host.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "bf3922da19091cffd40a7e5f00243ec58ed5cad18bdeac64bd98299f251b3f74",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/lib/kubernetes.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "a38d5f0b5947f3fcb6e86f272a041e7ae227d109222f60d09674a366765fa675",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/lib/normalize.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "c76cb4655246eaa02dbbe7e6e3f0893a8f4d28884587be0eb851d6d2f7840a1f",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/lib/offline.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "a82dbc48cb32ad4fb7b65a57356524cfa64a346075a520dddd67bf5e293e2fcb",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/lib/repo.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "c391e533c5cc45ff3db4af3804253fbb806ad558e3654a9e8fd36d66ee8633b4",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/lib/state.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "cec0377e27ff8f7c100c0fd92f5b0b2b3680495e6594b78122442252bf5c2ef1",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/lib/stats.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "0dc1f2dfc6f0ce217c2704e425db7a6f3b8ac0d8a80e31f3e7658e4c9fd5cd41",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/package.json",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "d9a5bec06955cec43a2a07db5e663f1216312709dddc3bb617a5c2520a101c63",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/server.mjs",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "4166d10bfce65a3fd5ffc0133d114e351ef4638f7fe09bf8d06189ba5fb5cbd8",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/test/actions.test.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "8b03c308dc3cab2931c2581e91b6dc439be07a60ef8463cee90063cac58c278c",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/test/backend.test.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "2c9440d61d3711c5de0fec55a405f387424a5bb8fdb01357257f52dcf91dc3b9",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/test/containers.test.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "479d413c1e9a8947ce6cb5976332659a91ef2d41ce8814845ce5b551e0380cb5",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker-engine/test/mcp.test.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "ebd2582cf8391e315d81614e0e86d22987c409460cfa042bdea54312fcc1d751",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/docker/facade.mjs",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "307c7c3a902c55b4ba2077a3b4991061b324f57fe37929eb3f11590ea1105105",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/hermes-remote/server.py",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "7a41c1e293cddec93210093a5c819ba9ad47aa9a42437160887aab3dd9e381d2",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/mcp/searxng/server.py",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "d152086ba8feea863e902fb55214770992cb609fd9016d87c775e74cfee32e8d",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/plugins/capability-ledger.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "7bd809fde054d36ada5d728564b10c97b50280d02661ad3ee83b232d0f649454",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/plugins/deepai.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "1d97f9bfccacde47464427e0a30df53de0881f0974cb2da2b71c5a05212d5ee1",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/plugins/eval.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "d5e10684bdede95a0247147c5410565d754ccacdec436d5d1e63323d1bf589f1",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/plugins/factory.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "3f9e99e1556c8ab67685e65700a831caa2ed55cc25f2603cc1901d10cc373006",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/plugins/freellmapi.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "61f70ebf041e36fbda2b049adad608b13ffe5981938261e93f9a2daf67ada164",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/plugins/lane-health.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "842019f32221853bc8d86ddf736f896248ec6c4b961beff25f019007a95eec67",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/plugins/live-guard.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "c6b8215376bbe6c275930e31288459a49ac9defa09b0f6cbf8b6726bb701bc11",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/plugins/memory.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "6c942cc46443ac379a0b0ebe2d76028b82bfe111d9fd4c09c84612140de70d86",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/plugins/models.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "f598656ccf2d6335d5ff55e97ec419812e777737e69b3dd5f95ce56981aba2c4",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/plugins/project-guard.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "37cf8315b4b0b0174cd56da989bd313cf2a51b9c97c8767c438716b079b3707f",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/plugins/router.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "0875bdd9fd5252cb2903e67fd90ef5b496244e70e69cb5bfd04fab18538dd40b",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/plugins/style-adhd.js",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "4d24e03d11c8cf1209fb60f49cc2f4474bf5fbdfc3e2fd123972165eeca18ca7",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/scripts/check-doc-constants.py",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "4f3f615cefe028da5ffa6f7e80d3a1eafeb3261b64bbb12c0199142118103c8c",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/scripts/durable-run.py",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "d3680d8e635a80e26d4e7d0b1f34e68e773aa9ee1235a337f806fc5af72c1157",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/scripts/eval_mine.py",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "4e13ae7cb0a0ef1d228d5d1ea8f29ccaeb56ca7e788cf5ded153780887b5b0da",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/scripts/harness-audit.py",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "1e5030af96f040b92ef4c73476cf9035014a7cd5c1bbdc89f26dc85d361242b9",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/scripts/harness-drift.py",
           "status": "would-do",
-          "sha256": "bd3480e33a2a9a7cc050dc8c40266c7ef6db1fefc64b587450bdda47f7b62c08",
+          "sha256": "52f086284f4efcf9271f253831108ccaf558554f9d95fa624d733fd015f7276a",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "would replace + backup"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/scripts/install-lane-tasks.ps1",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "5ecdc63b8d1235be23fbfed85a70b68926f588ea176d635d9466dca6e5ed66ba",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/scripts/lane-daily-check.py",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "dd1e4fc42ee584d0887f2f9cdb7c438fd5067b977f6f6a162a4b3a95f812b0b1",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/scripts/lane-report.py",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "3e757b54e89023f0141903a049e4b60af081408c2673335861a262356d7ab4df",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/scripts/lane-watch.py",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "6861792c1cc5f64b8321d4f2bc629f48901cb9557198440effc98439e15b3a66",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/scripts/ledger-proof.mjs",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "0322fe073d139b0aece5628c1ff2e72ad1e3372822f51f2143817b571775c9c2",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/scripts/model-availability.py",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "882714d6cbd9fd6aa9d4094a405dbb3f1179796b176c2d77368db96b447fadf0",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/scripts/sync-providers.py",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "d27d1300067c13d9592673a2261562d8a4aae9968c2ffe700dff7c44bf87d348",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/scripts/transcribe.py",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "5964bb52b95f8a263d3e95abd798ab1670aabbdd2588f6cccd6683073328ba2c",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Browser/tab-hygiene/SKILL.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "ac5e00095878b8fc6bdc8b80bcad86428d98e86d325a29ef7aaa6fe8d1172f94",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Design/offline-first-ui/SKILL.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "8612640803bc5a28d1c42ed1b9796c2f98e6cdbdaaccb72276e16d243e19efed",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Design/offline-first-ui/references/offline-state-machine.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "f0792a7756f6ebfb4881e54966fa3cf5aa124b133c4b740863cf027c9911736a",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Design/offline-first-ui/references/provenance.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "a867ea033d846517847ce1dfc4a75dcf804699f199a09a7543c264f592a0e6da",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Design/offline-first-ui/references/ui-status-patterns.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "2c500b313cd433e0e474fe97c368b91c9a6be92d01677d53e1d5b26d4decadc5",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Design/offline-first-ui/references/verification-without-a-daemon.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "a14c30c17875749c10905607c14d7091048af0fd7e27fd0391b9d056f5165e54",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Design/ui-ux-design/SKILL.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "3f4ac05f9e7d44017dbb8fcb62451f2ae17380883caed7647418d806724c0dd4",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Design/ui-ux-design/references/checklist.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "a4c1b3c85227c473640e40187544c10eb4316fa972dc29b786d8b92b45206094",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Design/ui-ux-design/references/components.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "02681cf7e221e838c1450ac2441e047dfad0f60399f701c66a79e3e1db521765",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Design/ui-ux-design/references/motion.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "ff4e98da9c9933cc2919bff66530bf69076934a114a5112855f7a1c7cdd210f0",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Design/ui-ux-design/references/palette.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "269ef27ce0c299831c34cc3bde47940fa8cd0e7f4f3d1f0c96382404614b1348",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Design/ui-ux-design/references/provenance.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "d2170147bad8925a530058e7fee8b66f6dcc8ca5e2cc302ef3ab33e392ac9efb",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Design/ui-ux-design/references/type-space.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "0314791def58bad6b9171ec76846f2f487fc5f805bdf1ed832bbae9430fb1e5c",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Infra/Docker/SKILL.md",
-          "status": "would-do",
-          "sha256": "0bce5e462410a6601bfc43a9b1cd0e21693445808312829520eba7ef2bc5571d",
+          "status": "skipped",
+          "sha256": "158ddeefd05670cddb142c8b90411ce20b8cfbd252b39ee9652d7d7cf373e657",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Infra/Docker/references/cleanup.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "664a8e4d081035f326d1110ac59f40fb1a8bb21932e6edbbc183ff6cacfc0256",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Infra/Docker/references/compose.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "4ea0fcf744a343b44ed75fab8ca29ec78d110f32bb43737cec6095052982818c",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Infra/Docker/references/docker-mcp.md",
           "status": "would-do",
-          "sha256": "c365a41cce544479f4976f61cac3de982c226546403ae647f5af7ff314a9e622",
+          "sha256": "8b650a1d2a2f9d30d284b2fbbdf01454e3ca73c0e5869455534eb512debca94e",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "would replace + backup"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Infra/Docker/references/engine-api.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "bed83288c6ff5b3ab2d09f15b6134eebd6f6553a1ccb98a7ad2aa29c657ef418",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Infra/Docker/references/kubernetes-kind.md",
-          "status": "would-do",
-          "sha256": "81a65588bf30904fb1020fbcca7039d1d638cdea0f533056d52ffa7b3816d4ae",
+          "status": "skipped",
+          "sha256": "224ae3cb0ce1d1cadc0b084045c25d7eda2cfab2379417e28259c21a2fede072",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Infra/Docker/references/manifests.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "fb7eba5909d8635082f79e7ccffd7000d4df664a750391942b98355334135bae",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Infra/Docker/references/troubleshooting.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "57d25b49ab925d787148741bec76703de2cbaf9c045f3915f3dfdbec84964ba0",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Infra/Docker/references/wsl2-memory.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "46c27988023f3fe67202ded7afa6b132d2c4abdd9bf789b10dc8147740dd6dec",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Quality/adhd/SKILL.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "19ac7b21375b1fb08167177dc5accc338fe596e85a35eb9cd2944f964e32c283",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Quality/capability-failure-protocol/SKILL.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "2371fcd66490ecc399ed723507dfa0cdf3a1a006d65dba7ee3733e43e85777ae",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Quality/standards-gate/SKILL.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "82f585ad91e25e530cfbbda196059058ffbd4f7cbfb5353c81060ef5229a5f0e",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Research/graphify/SKILL.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "22e02a417499af1ea354b2c1c88d15a9b6cb1af0d74a61e96aadefb4800f88bf",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/skills/Research/searxng/SKILL.md",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "1aa81bb9c95281a462103ed06862f02391c4b91673c19a654a4c0b54946286a9",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/tests/capability-ledger.test.mjs",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "01c26de9cc4ab5f5d9e9751d61b4172306c61c68a3d8366700fc83aa6ae14ee3",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/tests/curator-candidates.test.mjs",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "f88182d0332365116e37326d3b8a6975dcadcfa5996920704f08f623303632af",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/tests/curator-rollback.test.mjs",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "050eb4309d05349b05719b0e14ce5deddc38a2a53831ab4fc99256b9d4f0f742",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/tests/eval-corpus.test.mjs",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "b03edef260d039d165af052149ec3be0fef289a6985b95c777bd7035cf6d5225",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/tests/lane-daily-check.test.py",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "248a1ef8cbbe1c1b1475534969d45aecf60aceee4f93342a5c0a5ef6454c50f9",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/tests/lane-health.test.mjs",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "7fb0bd0f55dac4fdbcd50f6d1a6fc8885bad7cf2ca1bfb474f7907df357ccf6c",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/tests/lane-watch.test.py",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "9e7d1d2981d5a127691af1c3d1ed1edcf610d16b9784fa986a4a2e4ebfde276c",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/tests/live-guard.test.mjs",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "1526a0ab1f307683207f00c987149a5c3cb3413b763d3c5d0cb2b246d0d3d6b1",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         },
         {
           "type": "write",
           "path": "~/.config/opencode/tests/subagent-lanes.test.mjs",
-          "status": "would-do",
+          "status": "skipped",
           "sha256": "8a013154407b2bfb29e40768ad8cb0c273a4e7420627942b4308145130c9b7dc",
           "sha256Before": null,
           "backupPath": null,
-          "detail": "would create"
+          "detail": "identical"
         }
       ],
       "checks": [],
-      "reason": "102 file(s) would change, 0 identical"
+      "reason": "4 file(s) would change, 98 identical"
     },
     {
       "id": "config",
@@ -1077,19 +1077,10 @@
           "detail": "no key for openrouter"
         },
         {
-          "type": "skip",
-          "path": "providers.freellmapi",
-          "status": "skipped",
-          "sha256": null,
-          "sha256Before": null,
-          "backupPath": null,
-          "detail": "no key for freellmapi"
-        },
-        {
           "type": "write",
           "path": "~/.config/opencode/opencode.jsonc",
           "status": "would-do",
-          "sha256": "11bc6851993339d7d871f305147124602ea616062b78958d92188e8f0335445d",
+          "sha256": "1ac08714bbc4ed23001c7b43b1143b5d35b2bd4c6487fa08908ebbe947267e72",
           "sha256Before": null,
           "backupPath": null,
           "detail": "would write + backup + ACL"
@@ -1102,10 +1093,10 @@
           "exitCode": 0,
           "status": "pass",
           "reason": null,
-          "outputHead": "11882 bytes, 2 provider(s), 5 mcp server(s)"
+          "outputHead": "16041 bytes, 3 provider(s), 5 mcp server(s)"
         }
       ],
-      "reason": "2 provider(s)"
+      "reason": "3 provider(s)"
     },
     {
       "id": "providers",
@@ -1153,16 +1144,16 @@
         },
         {
           "type": "probe",
-          "path": "freellmapi",
-          "status": "skipped",
+          "path": "http://127.0.0.1:31416/v1/models",
+          "status": "would-do",
           "sha256": null,
           "sha256Before": null,
           "backupPath": null,
-          "detail": "no key (KRAKEN_FREELMAPI_KEY)"
+          "detail": "GET http://127.0.0.1:31416/v1/models (5s) + POST http://127.0.0.1:31416/v1/chat/completions one-token chat (8s)"
         }
       ],
       "checks": [],
-      "reason": "2 provider(s) would be probed"
+      "reason": "3 provider(s) would be probed"
     },
     {
       "id": "bridge",
@@ -1179,7 +1170,7 @@
           "sha256": null,
           "sha256Before": null,
           "backupPath": null,
-          "detail": "Hermes config.yaml not found (Hermes not installed?)"
+          "detail": "opencode-remote already present (left untouched)"
         }
       ],
       "checks": [
@@ -1192,7 +1183,7 @@
           "outputHead": null
         }
       ],
-      "reason": "Hermes config.yaml not found"
+      "reason": "opencode-remote already present (left untouched)"
     },
     {
       "id": "verify",
@@ -1237,7 +1228,7 @@
         },
         {
           "name": "node import of installed plugins",
-          "command": "each plugin file(s)",
+          "command": "12 plugin file(s)",
           "exitCode": null,
           "status": "would-do",
           "reason": null,
@@ -1263,7 +1254,7 @@
     "fatal": 0,
     "warnings": 0,
     "wrote": 0,
-    "wouldWrote": 103,
+    "wouldWrote": 5,
     "backedUp": 0
   },
   "secretScan": {

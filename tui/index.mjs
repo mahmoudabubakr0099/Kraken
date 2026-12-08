@@ -374,7 +374,7 @@ async function runInstall(ctx) {
     print(ctx, line);
   }
   print(ctx, verdict(ctx.report, ctx.mode));
-  print(ctx, `Report: ${normalizeTildes(ctx.reportPath, ctx.home)}`);
+  print(ctx, `Report: ${ctx.flags.home ? ctx.reportPath : normalizeTildes(ctx.reportPath, resolveHome(ctx.env, ctx.platform))}`);
   return exitCodeFor(ctx.report);
 }
 
