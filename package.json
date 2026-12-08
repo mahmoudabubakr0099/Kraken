@@ -14,5 +14,6 @@
     "start": "node tui/index.mjs",
     "dry-run": "node tui/index.mjs --dry-run",
     "verify": "node tui/index.mjs --verify-manifest"
-  }
+  },
+  "license": "MIT"
 }

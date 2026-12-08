@@ -198,3 +198,7 @@ refusal deliberately. Use `--report <path>` to roll back from a specific report.
 | Rollback refuses wrong target | `[!!] rollback target mismatch` | You are in a different config dir than the report. Re-run from the original location, pass `--report <path>`, or use `--force` only if you really mean it. |
 | Vendored files stopped matching `manifest.json` | `--verify-manifest` prints `[!!] drift: harness/...` for one or more files and exits 1 | Something changed `vendor/` outside the pipeline (typically a manual sync from the live config dir - a plain copy keeps the source mtimes and never updates the manifest). Re-run `node tools/vendor.mjs`: it rebuilds `vendor/` and rewrites `manifest.json` in the same pass. Then re-run `node tui/index.mjs --verify-manifest`. Never edit or copy into `vendor/` by hand. |
 | Hermes bridge skipped | step 7 `[--] Hermes config.yaml not found` | Install/start Hermes once (`hermes --version`), then re-run. The rest of the stack is already installed. |
+
+## License
+
+MIT - see [LICENSE](LICENSE). Fully open source: use, modify, redistribute, sell.

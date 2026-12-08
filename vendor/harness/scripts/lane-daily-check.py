@@ -45,7 +45,11 @@ EVENTS_NAME = "lane-events.jsonl"
 LOCAL_UTC_OFFSET_HOURS = 2  # Cairo (UTC+2): the local day boundary used by the deny file
 DEFAULT_TIMEOUT_S = 12.0
 EVIDENCE_WINDOW_MS = 24 * 60 * 60 * 1000
-FRESH_429_MS = 60 * 60 * 1000
+# A passing probe outranks older history. 15 minutes is the window where a
+# 429 still describes the current capacity; beyond it a 200 means the lane
+# works now. Was 60m, which denied the main lane for a whole day on a
+# 51-minute-old 429 while the probe answered 200.
+FRESH_429_MS = 15 * 60 * 1000
 
 RETRY_TYPES = frozenset({"provider.retry", "session.retry", "provider.error"})
 RATE_HINT = re.compile(r"quota|credits|spare capacity|rate limit|too many requests", re.IGNORECASE)
@@ -394,16 +398,24 @@ def evidence_429(path, now_ms):
 
 
 def decide(verdict, evidence, now_ms):
-    """Merge evidence into a probe verdict. Returns (final verdict, override reason)."""
+    """Merge evidence into a probe verdict. Returns (final verdict, override reason).
+
+    A live probe outranks history. A provider that just answered 200 is usable
+    now; an earlier 429 explains a past stop, it does not overrule a passing
+    probe (observed: tokenrouter answered 200 while a 51-minute-old 429 marked it
+    rate_limited, which would have denied the main lane for a whole day).
+    Evidence only fills in for a probe that could not answer, and only inside
+    FRESH_429_MS - older records are context, not a verdict.
+    """
     if verdict == "healthy":
         if evidence is not None and now_ms - evidence["ms"] <= FRESH_429_MS:
             age = int((now_ms - evidence["ms"]) / 60000)
-            return "rate_limited", f"429 evidence {age}m ago ({evidence['type']})"
+            return "rate_limited", f"429 evidence {age}m ago ({evidence['type']}), probe passed"
         return "healthy", None
     if verdict == "unknown":
-        if evidence is not None:
+        if evidence is not None and now_ms - evidence["ms"] <= FRESH_429_MS:
             age = int((now_ms - evidence["ms"]) / 60000)
-            return "rate_limited", f"429 evidence {age}m ago ({evidence['type']})"
+            return "rate_limited", f"429 evidence {age}m ago ({evidence['type']}), probe inconclusive"
         return "unknown", None
     return verdict, None
 

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T08:21:07.235Z",
+  "generatedAt": "2026-12-08T09:18:27.296Z",
   "algorithm": "sha256",
   "entries": [
     {
@@ -479,8 +479,8 @@
       "path": "harness/scripts/lane-daily-check.py",
       "installPath": "scripts/lane-daily-check.py",
       "origin": "~/.config/opencode/scripts/lane-daily-check.py",
-      "sha256": "dd1e4fc42ee584d0887f2f9cdb7c438fd5067b977f6f6a162a4b3a95f812b0b1",
-      "size": 18387,
+      "sha256": "9533ac4800b7fd13137f34a567ff5a8be4c85bd71d52b5403e6afb2d36570163",
+      "size": 19192,
       "mode": "666"
     },
     {
