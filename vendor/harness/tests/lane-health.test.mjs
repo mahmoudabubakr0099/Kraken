@@ -14,6 +14,7 @@ const {
   laneOf, projectEvent, appendRecord, readEvents, rollup, recommend, directive,
   stallDue, resetProjection, shareFor, latestRoot, loadFinishedFromTail,
   loadOpenStartsFromTail, eventSessionID, STALL_MS, STOPS_PER_HOUR_LIMIT, LANE_CLASSES,
+  fleetLine,
 } = lib
 
 let failed = 0
@@ -759,6 +760,105 @@ check("lane_health reads the caller's own ledger (6 + 14 = 70%), never a directo
 check("the directive carries the same percent the guard shows",
   lhBody.directive.includes("70%"))
 fs.rmSync(tmpCfg3, { recursive: true, force: true })
+
+// ---------------------------------------------------------------- 12. fleet line
+//
+// One line per turn for the parent: open children, silence, STALL, denied
+// providers. Synthesised event arrays with a fixed NOW, never the real clock.
+
+const fsStart = (sid, agent, lane, ageMs) => ({ at: iso(ageMs), type: "child.start", session: sid, agent, lane })
+const fsFinish = (sid, agent, lane, ageMs) => ({ at: iso(ageMs), type: "child.finish", session: sid, agent, lane, outcome: "succeeded" })
+const fsMove = (sid, ageMs, type = "session.step.started") => ({ at: iso(ageMs), type, session: sid })
+const fsStall = (sid, ageMs, type = "stall") => ({ at: iso(ageMs), type, session: sid })
+const FL = (evs, opts = {}) => fleetLine(evs, NOW, opts)
+const LANE_X = "build@opencode/subq-savant-1.4-free"
+
+// 1. start without finish -> open=1 with its age.
+const f1 = FL([fsStart("ses_f1", "build", LANE_X, 3 * MIN)])
+check("fleet: a start with no finish is open=1 with its age",
+  /^FLEET: open=1 /.test(f1) && f1.includes("build@opencode 3m") && !f1.includes("STALL"))
+
+// 2. start + finish -> open=0 (event fallback is marked source=events).
+check("fleet: a start followed by a finish is closed",
+  FL([fsStart("ses_f2", "build", LANE_X, MIN), fsFinish("ses_f2", "build", LANE_X, 0)]) === "FLEET: open=0 | source=events")
+
+// 3. finish then a later start for the same id -> open again (last wins).
+const f3 = FL([
+  fsStart("ses_f3", "build", LANE_X, 10 * MIN),
+  fsFinish("ses_f3", "build", LANE_X, 8 * MIN),
+  fsStart("ses_f3", "research", "research@freepi/particle", 2 * MIN),
+])
+check("fleet: a later start reopens the same session id (last wins)",
+  f3.startsWith("FLEET: open=1 ") && f3.includes("research@freepi 2m"))
+
+// 4. the stall boundary is exactly STALL_MS of silence.
+check("fleet: 6:00.000 of silence is STALL", FL([fsStart("ses_f4a", "build", LANE_X, STALL_MS)]).includes("STALL"))
+check("fleet: 5:59.999 of silence is not STALL", !FL([fsStart("ses_f4b", "build", LANE_X, STALL_MS - 1)]).includes("STALL"))
+
+// 5. The rule implemented: a stall record marks the child until later movement,
+//    and silence >= STALL_MS marks it regardless. Movement at T-1m clears a
+//    stall from T-10m (silence 1m); a stall at T-1m survives movement at T-4m
+//    (silence 4m) because the stall is the newer fact.
+check("fleet: movement at T-1m clears a stall from T-10m (silence 1m)",
+  !FL([fsStart("ses_f5a", "build", LANE_X, 12 * MIN), fsStall("ses_f5a", 10 * MIN), fsMove("ses_f5a", MIN)]).includes("STALL"))
+check("fleet: a stall at T-1m after movement at T-4m still marks STALL",
+  FL([fsStart("ses_f5b", "build", LANE_X, 12 * MIN), fsMove("ses_f5b", 4 * MIN), fsStall("ses_f5b", MIN)]).includes("STALL"))
+
+// 6. at most 3 children, sorted by silence desc, then +N more.
+const f6 = FL([["a", 8], ["b", 6], ["c", 4], ["d", 2]].map(([n, m]) => fsStart(`ses_f6_${n}`, n, `${n}@opencode/x`, m * MIN)))
+check("fleet: 4 open children show 3 by silence and +1 more",
+  /^FLEET: open=4 /.test(f6) && (f6.match(/;/g) || []).length === 2 &&
+  f6.indexOf("a@opencode") < f6.indexOf("b@opencode") && f6.includes("+1 more") && !f6.includes(" d@"))
+
+// 7. denied segment present only when a provider is denied.
+const f7 = FL([], { deny: new Set(["freepi"]), denyUntil: { freepi: NOW + HOUR } })
+check("fleet: a denied provider is named with its until time", /denied=freepi until \d{2}:\d{2}Z/.test(f7))
+check("fleet: no denied providers, no denied segment", !FL([]).includes("denied="))
+
+// 8. a malformed record is skipped, never thrown.
+const f8 = FL([null, 42, "x", { at: "not-a-date", type: "child.start", session: "ses_bad" }, fsStart("ses_f8", "build", LANE_X, MIN)])
+check("fleet: malformed records are ignored without throwing", /^FLEET: open=1 /.test(f8))
+
+// 9. length stress: the entries are what gets trimmed, never the count.
+const longAgent = "agent-" + "a".repeat(30)
+const longLane = longAgent + "@" + "p".repeat(40) + "/" + "m".repeat(40)
+const many = Array.from({ length: 25 }, (_, i) => fsStart(`ses_f9_${i}`, longAgent, longLane, (i + 1) * MIN))
+const f9 = FL(many, { deny: new Set(["freepi"]), denyUntil: { freepi: NOW + HOUR } })
+check("fleet: 25 long-named children stay <= 240 chars and keep FLEET: open=25",
+  f9.length <= 240 && f9.startsWith("FLEET: open=25") && !/[\r\n\t]/.test(f9) && /^[\x20-\x7E]*$/.test(f9))
+
+// 10. no events at all: open=0 from the event fallback.
+check("fleet: no events is open=0", FL([]) === "FLEET: open=0 | source=events" && FL(undefined) === "FLEET: open=0 | source=events")
+
+// 11. authoritative open set (watch.json open[]): it IS the open set, and the
+// event-derived set is ignored for liveness even when events disagree.
+const oc = (n, extra = {}) => Array.from({ length: n }, (_, i) => ({
+  agent: "build",
+  lane: LANE_X,
+  silent_min: n - i,
+  stall: false,
+  ...extra,
+}))
+const f11 = FL([], { openChildren: [{ agent: "build", lane: LANE_X, silent_min: 2, stall: false }] })
+check("fleet: 1 authoritative open child -> open=1, no STALE, no source=events",
+  /^FLEET: open=1 /.test(f11) && f11.includes("build@opencode 2m") &&
+  !f11.includes("STALE") && !f11.includes("source=events"))
+check("fleet: events never reopen a finished child when openChildren is provided",
+  FL([fsStart("ses_f11", "build", LANE_X, 50 * MIN)], { openChildren: [] }) === "FLEET: open=0")
+check("fleet: openChildren=[] is an explicit all-clear, not a fallback",
+  FL([fsStart("ses_f11b", "build", LANE_X, 50 * MIN)], { openChildren: [] }).startsWith("FLEET: open=0"))
+const f12 = FL([], { openChildren: oc(60) })
+check("fleet: 60 authoritative children -> 3 shown, +57 more, <=240 chars",
+  f12.startsWith("FLEET: open=60 ") && f12.includes("+57 more") &&
+  f12.length <= 240 && !/[\r\n\t]/.test(f12))
+const f13 = FL([fsStart("ses_f13", "build", LANE_X, 31 * MIN)])
+check("fleet: event fallback labels a 31m entry STALE and ends with source=events",
+  f13.includes("31m STALL STALE") && f13.endsWith("source=events"))
+const f13b = FL([fsStart("ses_f13b", "build", LANE_X, 20 * MIN)])
+check("fleet: event fallback does not label a 20m entry STALE",
+  !f13b.includes("STALE") && f13b.endsWith("source=events"))
+check("fleet: denied segment survives after the source marker is added",
+  FL([], { deny: new Set(["freepi"]), denyUntil: { freepi: NOW + HOUR } }).includes("denied=freepi until"))
 
 console.log(failed ? `\n${failed} check(s) failed` : "\nall checks passed")
 console.log(`total: ${total} checks, ${failed} failed`)

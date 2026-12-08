@@ -130,9 +130,15 @@ def normalise(data: bytes, channel_id: str = "") -> bytes:
 
 def walk(root: Path) -> dict:
     files = {}
-    for dirpath, _dirnames, filenames in os.walk(root):
+    for dirpath, dirnames, filenames in os.walk(root):
+        # Build detritus, not source: running the vendored Python suites writes
+        # __pycache__ next to the scripts, and a .pyc can never be compared to
+        # source. Prune it here so a test run cannot look like content drift.
+        dirnames[:] = [d for d in dirnames if d != "__pycache__"]
         base = Path(dirpath)
         for name in filenames:
+            if name.endswith(".pyc"):
+                continue
             full = base / name
             try:
                 rel = full.relative_to(root).as_posix()

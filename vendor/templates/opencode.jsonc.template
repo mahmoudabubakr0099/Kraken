@@ -639,18 +639,6 @@
           "catalog": 120000,
           "execution": 180000
         }
-      },
-      "browse": {
-        "type": "local",
-        "command": [
-          "{{HOME}}\\.local\\bin\\browse.exe",
-          "mcp"
-        ],
-        "cwd": "{{HOME}}",
-        "pool": true,
-        "environment": {
-          "OPENCODE_BROWSER_RUNTIME": "auto-update"
-        }
       }
     }
   }

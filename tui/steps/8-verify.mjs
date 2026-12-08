@@ -82,20 +82,23 @@ export async function apply(ctx) {
   let failed = 0;
   const env = opencodeEnv(ctx);
 
-  // 1. CLI versions
+  // 1. CLI versions. Hermes is never installed by us: when it is absent the
+  // step-3 result is already "blocked", so verify must not double-count it as a
+  // failure. Report it as skipped with the reason, and keep the exit code.
   for (const [name, cmd, args] of [
     ['opencode --version', 'opencode', ['--version']],
     ['hermes --version', 'hermes', ['--version']],
   ]) {
     const res = runCmd(ctx, cmd, args, { timeoutMs: 30000 });
     const ok = res.exitCode === 0;
-    if (!ok) failed += 1;
+    const optional = cmd === 'hermes';
+    if (!ok && !optional) failed += 1;
     recordCheck(ctx, ctx.step, {
       name,
       command: `${cmd} ${args.join(' ')}`,
       exitCode: res.exitCode,
-      status: ok ? 'pass' : 'fail',
-      reason: ok ? null : `exit ${res.exitCode}`,
+      status: ok ? 'pass' : optional ? 'skip' : 'fail',
+      reason: ok ? null : optional ? 'Hermes not installed (step 3 blocked) - not a failure' : `exit ${res.exitCode}`,
       outputHead: res.stdout || res.stderr,
     });
   }

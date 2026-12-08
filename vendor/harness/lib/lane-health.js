@@ -896,3 +896,182 @@ export function stallDue(lastMoveMs, nowMs, stallMs = STALL_MS) {
   if (!Number.isFinite(lastMoveMs) || !Number.isFinite(nowMs)) return false
   return nowMs - lastMoveMs >= stallMs
 }
+
+// ---------------------------------------------------------------- fleet line
+
+// One line, every turn: which child sessions are still open, how long each has
+// been silent, and which are stalled. This is the only signal a parent gets
+// when it ended its turn and a background child is stuck in retry backoff:
+// the child never goes idle, so the parent is never woken.
+//
+// opts.openChildren (watch.json open[] from lane-watch.py, which reads the DB)
+// is the authoritative liveness set. Without it the line falls back to the
+// capture events, labels entries older than 30 min STALE, and ends with
+// source=events so the reader knows the count may overcount closed sessions.
+//
+// Deliberately total: any unparseable event is skipped, and any internal
+// failure returns "FLEET: unknown" rather than throwing into a model call.
+const MAX_FLEET = 240
+const FLEET_SHOW = 3
+const FLEET_DENY_MAX = 3
+const FLEET_PROVIDER_MAX = 24
+const FLEET_REASON_MAX = 24
+// An event-derived open entry older than this is unreliable: children closed
+// before/without a finish record never emit one, so the count drifts high.
+const FLEET_STALE_MS = 30 * 60 * 1000
+
+// `build@opencode` from agent "build" and lane "build@opencode/subq-...": the
+// provider is the useful half, the model id would crowd out the age.
+function fleetName(agent, lane) {
+  const l = str(lane) || ""
+  const at = l.indexOf("@")
+  const laneAgent = at > 0 ? l.slice(0, at) : null
+  const provider = at >= 0 ? l.slice(at + 1).split("/")[0] : null
+  const a = str(agent) || laneAgent || "unknown"
+  return provider ? `${a}@${provider}` : a
+}
+
+// Epoch ms, ISO string or numeric string -> "HH:MMZ"; unreadable -> null.
+function fleetUntil(v) {
+  let ms = null
+  if (typeof v === "number") ms = v
+  else if (typeof v === "string" && v.trim()) ms = Date.parse(v)
+  if (ms === null || !Number.isFinite(ms)) return null
+  return new Date(ms).toISOString().slice(11, 16) + "Z"
+}
+
+// `denied=freepi until 22:00Z`. Names come from opts.deny (Set/array) or, when
+// that is absent, from the keys of opts.denyUntil. Bounded by construction so
+// the segment can never be the reason the line exceeds its budget.
+function fleetDenied(opts) {
+  try {
+    const o = obj(opts) || {}
+    const until = obj(o.denyUntil)
+    const reasons = obj(o.denyReasons)
+    let names = []
+    if (o.deny instanceof Set) names = [...o.deny]
+    else if (Array.isArray(o.deny)) names = o.deny
+    else if (until) names = Object.keys(until)
+    const seen = new Set()
+    const parts = []
+    for (const raw of names) {
+      const p = str(raw)
+      if (!p || seen.has(p)) continue
+      seen.add(p)
+      const name = p.length > FLEET_PROVIDER_MAX ? p.slice(0, FLEET_PROVIDER_MAX) : p
+      const t = until ? fleetUntil(until[p]) : null
+      const reason = reasons ? str(reasons[p]) : null
+      if (t) parts.push(`${name} until ${t}`)
+      else if (reason) parts.push(`${name} ${reason.slice(0, FLEET_REASON_MAX)}`)
+      else parts.push(name)
+      if (parts.length >= FLEET_DENY_MAX) break
+    }
+    return parts.length ? `denied=${parts.join(", ")}` : ""
+  } catch {
+    return ""
+  }
+}
+
+export function fleetLine(events, nowMs = Date.now(), opts = {}) {
+  try {
+    const now = Number.isFinite(nowMs) ? nowMs : Date.now()
+    const list = Array.isArray(events) ? events : []
+    const o = obj(opts) || {}
+    // watch.json's open[] (from lane-watch.py, which reads the DB) is the
+    // authoritative open set when the caller provides it: the capture file only
+    // knows children the plugin saw start and finish, and a child closed
+    // before/without a finish record never emits one. An empty array is an
+    // explicit all-clear, not "no data".
+    const authoritative = Array.isArray(o.openChildren)
+    const open = []
+
+    if (authoritative) {
+      for (const raw of o.openChildren) {
+        const c = obj(raw)
+        if (!c) continue
+        const mins = num(c.silent_min)
+        const silence = mins === null ? 0 : Math.max(0, mins) * 60000
+        open.push({
+          name: fleetName(str(c.agent), str(c.lane)),
+          silence,
+          // The field is the measured verdict; the silence rule is the same
+          // floor, kept as a safety net for an entry missing the flag.
+          stalled: c.stall === true || silence >= STALL_MS,
+        })
+      }
+      open.sort((x, y) => y.silence - x.silence || x.name.localeCompare(y.name))
+    } else {
+      const children = new Map()  // session -> { startAt, agent, lane, closed }
+      const lastMove = new Map()   // session -> newest movement record (ms)
+      const lastStall = new Map()  // session -> newest stall record (ms)
+
+      for (const raw of list) {
+        const rec = obj(raw)
+        if (!rec) continue
+        const type = str(rec.type) || ""
+        const sid = str(rec.session)
+        const parsed = Date.parse(rec.at)
+        const atMs = Number.isFinite(parsed) ? parsed : null
+        if (type === "child.start") {
+          // No readable timestamp, no age: the record is unusable, so skip it
+          // rather than invent a start of "now".
+          if (!sid || atMs === null) continue
+          // Last wins: a start replaces any earlier record for the session, so a
+          // start after a finish reopens it.
+          children.set(sid, { startAt: atMs, agent: str(rec.agent), lane: str(rec.lane), closed: false })
+        } else if (type === "child.finish") {
+          const c = sid ? children.get(sid) : null
+          if (c) c.closed = true
+        } else if (sid && atMs !== null) {
+          if (type === "stall" || type === "watch.stall") {
+            lastStall.set(sid, Math.max(lastStall.get(sid) ?? -Infinity, atMs))
+          } else if (MOVEMENT_RE.test(type)) {
+            lastMove.set(sid, Math.max(lastMove.get(sid) ?? -Infinity, atMs))
+          }
+        }
+      }
+
+      for (const [sid, c] of children) {
+        if (c.closed) continue
+        const moved = lastMove.get(sid)
+        // Movement older than this start belongs to a previous epoch: clamp.
+        const moveMs = moved !== undefined && moved > c.startAt ? moved : c.startAt
+        const silence = Math.max(0, now - moveMs)
+        const stalledAt = lastStall.get(sid)
+        // Rule: a stall marks the child until later movement clears it, and
+        // silence of at least STALL_MS marks it regardless.
+        const stalled = (stalledAt !== undefined && stalledAt >= moveMs) || silence >= STALL_MS
+        open.push({ name: fleetName(c.agent, c.lane), silence, stalled, startAt: c.startAt })
+      }
+      open.sort((x, y) => y.silence - x.silence || x.startAt - y.startAt || x.name.localeCompare(y.name))
+    }
+
+    const denied = fleetDenied(opts)
+    // Without the authoritative set the count is not trustworthy: mark old
+    // entries STALE and say where the number came from.
+    const source = authoritative ? "" : " | source=events"
+    const entry = (c) =>
+      `${c.name} ${Math.floor(c.silence / 60000)}m${c.stalled ? " STALL" : ""}` +
+      `${!authoritative && c.silence > FLEET_STALE_MS ? " STALE" : ""}`
+    const head = `FLEET: open=${open.length}`
+    const build = (shown) => {
+      const more = open.length - shown.length
+      let line = head
+      if (shown.length) line += " " + shown.map(entry).join("; ")
+      if (more > 0) line += ` +${more} more`
+      if (denied) line += " | " + denied
+      return line + source
+    }
+    let shown = open.slice(0, FLEET_SHOW)
+    let line = build(shown)
+    // Trim child entries only, from the tail; the open count, the denied
+    // segment and the source marker are never what the budget removes.
+    while (line.length > MAX_FLEET && shown.length > 0) {
+      shown = shown.slice(0, -1)
+      line = build(shown)
+    }
+    return line.replace(/[\r\n\t]+/g, " ").replace(/[^\x20-\x7E]/g, "?").replace(/ {2,}/g, " ")
+  } catch {
+    return "FLEET: unknown"
+  }
+}

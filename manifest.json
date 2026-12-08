@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T06:46:54.274Z",
+  "generatedAt": "2026-12-08T07:16:10.943Z",
   "algorithm": "sha256",
   "entries": [
     {
@@ -135,8 +135,8 @@
       "path": "harness/lib/lane-health.js",
       "installPath": "lib/lane-health.js",
       "origin": "~/.config/opencode/lib/lane-health.js",
-      "sha256": "579f114241e4a0ffb90775ac73ecec263d7072c8a445dd55d3e0c7b6c3de61dd",
-      "size": 35646,
+      "sha256": "47ebc726163083ae928a5c17a9a1fcdde315627c5bb677fc0fd2c732b62019d8",
+      "size": 43516,
       "mode": "666"
     },
     {
@@ -383,8 +383,8 @@
       "path": "harness/plugins/live-guard.js",
       "installPath": "plugins/live-guard.js",
       "origin": "~/.config/opencode/plugins/live-guard.js",
-      "sha256": "692b204b91d77736ee2ba63fe949b9aecf453881fe5c78ce773e41adeaa973ea",
-      "size": 29856,
+      "sha256": "c6b8215376bbe6c275930e31288459a49ac9defa09b0f6cbf8b6726bb701bc11",
+      "size": 32780,
       "mode": "666"
     },
     {
@@ -417,6 +417,14 @@
       "origin": "~/.config/opencode/plugins/router.js",
       "sha256": "0875bdd9fd5252cb2903e67fd90ef5b496244e70e69cb5bfd04fab18538dd40b",
       "size": 21394,
+      "mode": "666"
+    },
+    {
+      "path": "harness/plugins/style-adhd.js",
+      "installPath": "plugins/style-adhd.js",
+      "origin": "~/.config/opencode/plugins/style-adhd.js",
+      "sha256": "4d24e03d11c8cf1209fb60f49cc2f4474bf5fbdfc3e2fd123972165eeca18ca7",
+      "size": 2380,
       "mode": "666"
     },
     {
@@ -455,8 +463,8 @@
       "path": "harness/scripts/harness-drift.py",
       "installPath": "scripts/harness-drift.py",
       "origin": "~/.config/opencode/scripts/harness-drift.py",
-      "sha256": "95fde0772a99ce983acc18ab808bedfcc63e21f69ab44ed5ad399ca82a56b1a2",
-      "size": 11033,
+      "sha256": "6d06d2a8695e97081e0e372c4c1dfe720b2f3bff541230f5895543ba7071bb36",
+      "size": 11404,
       "mode": "666"
     },
     {
@@ -487,8 +495,8 @@
       "path": "harness/scripts/lane-watch.py",
       "installPath": "scripts/lane-watch.py",
       "origin": "~/.config/opencode/scripts/lane-watch.py",
-      "sha256": "c227ee36e714fcb89f39ba1e6db055bdd3af698e5fc192d7839fb8267a216894",
-      "size": 31329,
+      "sha256": "6861792c1cc5f64b8321d4f2bc629f48901cb9557198440effc98439e15b3a66",
+      "size": 32248,
       "mode": "666"
     },
     {
@@ -700,6 +708,14 @@
       "mode": "666"
     },
     {
+      "path": "harness/skills/Quality/adhd/SKILL.md",
+      "installPath": "skills/Quality/adhd/SKILL.md",
+      "origin": "~/.config/opencode/skills/Quality/adhd/SKILL.md",
+      "sha256": "19ac7b21375b1fb08167177dc5accc338fe596e85a35eb9cd2944f964e32c283",
+      "size": 2219,
+      "mode": "666"
+    },
+    {
       "path": "harness/skills/Quality/capability-failure-protocol/SKILL.md",
       "installPath": "skills/Quality/capability-failure-protocol/SKILL.md",
       "origin": "~/.config/opencode/skills/Quality/capability-failure-protocol/SKILL.md",
@@ -775,24 +791,24 @@
       "path": "harness/tests/lane-health.test.mjs",
       "installPath": "tests/lane-health.test.mjs",
       "origin": "~/.config/opencode/tests/lane-health.test.mjs",
-      "sha256": "90f0f718e602e7c255842b0dfca7f9e919188778948b4dfb369a8d59742f00d7",
-      "size": 44447,
+      "sha256": "7fb0bd0f55dac4fdbcd50f6d1a6fc8885bad7cf2ca1bfb474f7907df357ccf6c",
+      "size": 50885,
       "mode": "666"
     },
     {
       "path": "harness/tests/lane-watch.test.py",
       "installPath": "tests/lane-watch.test.py",
       "origin": "~/.config/opencode/tests/lane-watch.test.py",
-      "sha256": "1796a22c18a00014bcb5910e86f6fe65c38876ca20e34b573072e91c7345e763",
-      "size": 16224,
+      "sha256": "9e7d1d2981d5a127691af1c3d1ed1edcf610d16b9784fa986a4a2e4ebfde276c",
+      "size": 17815,
       "mode": "666"
     },
     {
       "path": "harness/tests/live-guard.test.mjs",
       "installPath": "tests/live-guard.test.mjs",
       "origin": "~/.config/opencode/tests/live-guard.test.mjs",
-      "sha256": "1ed1bd2f0e91716f26bb8756303518b530765eb0fb05552507212e3f367eaf03",
-      "size": 17842,
+      "sha256": "1526a0ab1f307683207f00c987149a5c3cb3413b763d3c5d0cb2b246d0d3d6b1",
+      "size": 22698,
       "mode": "666"
     },
     {
@@ -807,12 +823,12 @@
       "path": "templates/opencode.jsonc.template",
       "installPath": "opencode.jsonc",
       "origin": "~/.config/opencode/opencode.jsonc",
-      "sha256": "13a500786a7caabf155c361a6eb112d48ccbb570bad2c0b81b027fcc17a91032",
-      "size": 16886,
+      "sha256": "5b746c23e5f35c01bca93b7a1338909bfa060717b932b0edf8150fb22effe5a4",
+      "size": 16603,
       "mode": "666"
     }
   ],
-  "vendorFiles": 101,
+  "vendorFiles": 103,
   "installRoots": [
     "agents",
     "docs",

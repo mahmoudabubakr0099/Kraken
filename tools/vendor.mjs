@@ -60,9 +60,11 @@ function isIncluded(rel) {
     case 'lib':
       return p.length === 2 && p[1].endsWith('.js');
     case 'tests':
-      // tests/*.test.mjs only: tests/eval/** holds real session transcripts
-      // (machine paths, 39KB) and must never be vendored.
-      return p.length === 2 && p[1].endsWith('.mjs');
+      // tests/*.test.mjs and tests/*.test.py only: tests/eval/** holds real
+      // session transcripts (machine paths, 39KB) and must never be vendored.
+      // The two Python suites (lane-watch, lane-daily-check) are vendored so a
+      // fresh install can verify its own watchdog, not just the JS plugins.
+      return p.length === 2 && (p[1].endsWith('.mjs') || (p[1].startsWith('lane-') && p[1].endsWith('.test.py')));
     default:
       return false;
   }

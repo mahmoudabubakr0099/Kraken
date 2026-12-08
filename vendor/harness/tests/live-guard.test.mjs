@@ -266,9 +266,78 @@ if (fallbackDispatch.ok) {
 }
 console.log("\nSUBAGENT LANE FALLBACK:\n" + JSON.stringify(fallbackDispatch) + "\n" + JSON.stringify(healthyDispatch))
 
+// ---- fleet line in the context hook ----------------------------------------
+// A root session gets the FLEET line next to the LANES directive; a child gets
+// neither. The line is cached 60 s per process, so the clock is driven instead
+// of slept: within one minute the old line is reused, after it the new child
+// appears.
+seedLane([
+  { at: at(10), session: "ses_lane_win", agent: "build", lane: WIN, type: "child.start" },
+  { at: at(9), session: "ses_lane_win", agent: "build", lane: WIN, type: "child.finish", outcome: "succeeded", busySeconds: 1300 },
+  { at: at(2), session: "ses_fleet_open", agent: "research", lane: "research@freepi/particle", type: "child.start" },
+])
+seed("fleet_root", 9)
+const fleetRootText = await directiveFor("fleet_root")
+const fleetChildText = await directiveFor("child_session")
+const fleetOf = (t) => (t.match(/FLEET:[^\n]*/) || [""])[0]
+const realNow = Date.now
+let shift = 61 * 1000 // expire anything the calls above cached
+Date.now = () => realNow() + shift
+let t1f = "", t2f = "", t3f = ""
+try {
+  seedLane([{ at: at(3), session: "ses_fleet_a", agent: "build", lane: WIN, type: "child.start" }])
+  t1f = fleetOf(await directiveFor("fleet_root"))
+  seedLane([
+    { at: at(3), session: "ses_fleet_a", agent: "build", lane: WIN, type: "child.start" },
+    { at: at(2), session: "ses_fleet_b", agent: "research", lane: "research@freepi/particle", type: "child.start" },
+  ])
+  t2f = fleetOf(await directiveFor("fleet_root"))
+  shift += 61 * 1000
+  t3f = fleetOf(await directiveFor("fleet_root"))
+} finally {
+  Date.now = realNow
+}
+
+// ---- watch.json in the fleet line -----------------------------------------
+// lane-watch.py's DB-backed snapshot wins over the event-derived set while it
+// is fresh (<=15 min); a stale or malformed file is ignored and the line says
+// source=events. The LANES directive is pushed in every case.
+function seedWatch(doc) {
+  fs.mkdirSync(LANE, { recursive: true })
+  fs.writeFileSync(path.join(LANE, "watch.json"), typeof doc === "string" ? doc : JSON.stringify(doc))
+}
+seed("watch_root", 9)
+const WATCH_EVENTS = [
+  { at: at(10), session: "ses_lane_win", agent: "build", lane: WIN, type: "child.start" },
+  { at: at(9), session: "ses_lane_win", agent: "build", lane: WIN, type: "child.finish", outcome: "succeeded", busySeconds: 1300 },
+  { at: at(3), session: "ses_watch_a", agent: "build", lane: WIN, type: "child.start" },
+  { at: at(2), session: "ses_watch_b", agent: "research", lane: "research@freepi/particle", type: "child.start" },
+  { at: at(1), session: "ses_watch_c", agent: "verify", lane: "verify@freepi/particle", type: "child.start" },
+]
+let tW1 = "", tW2 = "", tW3 = "", w1 = "", w2 = "", w3 = "", shiftW = 183 * 1000
+try {
+  Date.now = () => realNow() + shiftW
+  seedLane(WATCH_EVENTS)
+  seedWatch({ at: at(2), open_total: 1, open: [
+    { session: "ses_watch_a", agent: "build", provider: "tokenrouter", model: "m", lane: WIN, age_min: 20, silent_min: 3, stall: false },
+  ] })
+  w1 = await directiveFor("watch_root"); tW1 = fleetOf(w1)
+  shiftW += 61 * 1000
+  Date.now = () => realNow() + shiftW
+  seedWatch({ at: at(30), open_total: 1, open: [
+    { session: "ses_watch_a", agent: "build", provider: "tokenrouter", model: "m", lane: WIN, age_min: 40, silent_min: 30, stall: true },
+  ] })
+  w2 = await directiveFor("watch_root"); tW2 = fleetOf(w2)
+  shiftW += 61 * 1000
+  Date.now = () => realNow() + shiftW
+  seedWatch("{ this is not json")
+  w3 = await directiveFor("watch_root"); tW3 = fleetOf(w3)
+} finally {
+  Date.now = realNow
+}
+
 const checks = [
-  ["child is never gated (a child IS the delegation)", child1 === "allowed" && child2 === "allowed"],
-  ["user override (\"do it yourself\") lifts the gate", overrode === "allowed"],
+  ["child is never gated (a child IS the delegation)", child1 === "allowed" && child2 === "allowed"],  ["user override (\"do it yourself\") lifts the gate", overrode === "allowed"],
   ["gate releases after 3 refusals instead of deadlocking", released === "allowed"],
   ["root with 9 heavy calls and no delegation is blocked", root1.startsWith("blocked: DELEGATION_REQUIRED")],
   ["block counter incremented on the root session", rootState.blocks === 1],
@@ -311,6 +380,23 @@ const checks = [
       delegateLine.from === "freepi/deepseek-v4.1-flash" &&
       delegateLine.to === "deepai-free/deepseek-v4.1-flash" &&
       delegateLine.agent === "build" && delegateLine.taskClass === "coding")],
+  // Fleet status: the per-turn line a parent sees while a background child is
+  // stuck in retry backoff (it never goes idle, so nothing else wakes the parent).
+  ["root context carries both the FLEET line and the LANES line",
+    fleetRootText.includes("FLEET:") && fleetRootText.includes("LANES:")],
+  ["a child session gets no FLEET line (early return preserved)",
+    !fleetChildText.includes("FLEET:")],
+  ["the fleet line is cached for 60 s and recomputed after expiry",
+    t1f.includes("open=1") && t2f === t1f && t3f.includes("open=2")],
+  // watch.json: the DB-backed snapshot beats the event-derived set while fresh.
+  ["a fresh watch.json wins over events (open=1, no source=events)",
+    tW1.includes("open=1") && !tW1.includes("source=events") && tW1.includes("build@tokenrouter 3m")],
+  ["watch.json older than 15 min is ignored (event fallback, open=3)",
+    tW2.includes("open=3") && tW2.includes("source=events")],
+  ["a malformed watch.json is ignored, never thrown (event fallback)",
+    tW3.includes("open=3") && tW3.includes("source=events")],
+  ["the LANES directive is still pushed with a fresh, stale or malformed watch.json",
+    w1.includes("LANES:") && w2.includes("LANES:") && w3.includes("LANES:")],
 ]
 
 let failed = 0

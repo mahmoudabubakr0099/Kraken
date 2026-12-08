@@ -22,7 +22,7 @@
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
-import { readEvents, rollup, recommend, directive, appendRecord } from "../lib/lane-health.js"
+import { readEvents, rollup, recommend, directive, appendRecord, fleetLine } from "../lib/lane-health.js"
 import { AGENT_CLASS, agentPins, loadDenyList, resolveDispatch, unhealthyProviders } from "../lib/subagent-lanes.js"
 
 const GLOBAL_CONFIG = process.env.OPENCODE_CONFIG_DIR || path.join(os.homedir(), ".config/opencode")
@@ -73,6 +73,50 @@ function denyNow() {
     denyCache = { at: Date.now(), deny: denyCache.deny || new Set() }
   }
   return denyCache.deny
+}
+
+// Fleet status line (open children, silence, STALL). The context hook fires on
+// every model call, and the events file can be ~100 KB, so the line lives 60 s
+// per process: the same minute never re-reads the files. state/lane/watch.json
+// (written by lane-watch.py every 5 min from the DB) is read under that same
+// 60 s cache and only trusted while its `at` is at most 15 min old; a missing,
+// stale or malformed watch file falls back to the event-derived line, which
+// says source=events. A failure keeps the last line rather than hiding the
+// signal.
+const FLEET_CACHE_MS = 60 * 1000
+const WATCH_MAX_AGE_MS = 15 * 60 * 1000
+const FLEET_UNKNOWN = { line: "FLEET: unknown", watchAgeMin: null, source: "unknown" }
+let fleetCache = { at: 0, result: FLEET_UNKNOWN }
+function fleetNow() {
+  const now = Date.now()
+  if (fleetCache.at && now - fleetCache.at < FLEET_CACHE_MS) return fleetCache.result
+  let result = FLEET_UNKNOWN
+  try {
+    const { events } = readEvents(LANE_DIR)
+    const deny = denyNow()
+    const denyDoc = readJson(path.join(GLOBAL_CONFIG, "state", "lane", "deny-providers.json"), null)
+    const denyUntil = {}
+    if (deny && deny.size && denyDoc && denyDoc.until !== undefined && denyDoc.until !== null) {
+      for (const p of deny) denyUntil[p] = denyDoc.until
+    }
+    // The authoritative open set, when the watchdog's snapshot is fresh.
+    // Everything about this read is optional: no file, bad JSON, a bad `at`
+    // or an old `at` all just mean "pass nothing" and keep the event fallback.
+    const watch = readJson(path.join(LANE_DIR, "watch.json"), null)
+    let openChildren
+    let watchAgeMin = null
+    if (watch && typeof watch === "object" && Array.isArray(watch.open)) {
+      const at = Date.parse(watch.at)
+      if (Number.isFinite(at)) {
+        watchAgeMin = Math.max(0, Math.round((now - at) / 60000))
+        if (now - at <= WATCH_MAX_AGE_MS) openChildren = watch.open
+      }
+    }
+    const line = fleetLine(events, now, { deny, denyUntil, openChildren })
+    result = { line, watchAgeMin, source: openChildren ? "watch" : "events" }
+  } catch {}
+  fleetCache = { at: now, result }
+  return result
 }
 
 // How a dispatch into a known-dead lane is handled. "mutate" rewrites
@@ -612,24 +656,37 @@ export default {
           if (s?.parentID) return
           const state = load(sid)
           const text = injectText(state, sid)
-          if (!text) return
-          event.system.push({ type: "text", text })
-          // Trace: proves the directive actually reached a model call, not just
-          // that it was computed. Capped so a long session cannot grow it.
+          if (text) event.system.push({ type: "text", text })
+          // Fleet status: its own push after the directive, in its own
+          // try/catch. A fleet failure must never cost the directive above, and
+          // "FLEET: unknown" is still pushed - a missing signal is itself the
+          // signal. Cached 60 s inside fleetNow(): this hook runs per model call.
+          let fleet = FLEET_UNKNOWN
+          try { fleet = fleetNow() } catch {}
           try {
-            const trace = path.join(STATE_DIR, "injections.jsonl")
-            const size = fs.existsSync(trace) ? fs.statSync(trace).size : 0
-            if (size < 512 * 1024) {
-              ensureDir(STATE_DIR)
-              fs.appendFileSync(trace, JSON.stringify({
-                at: new Date().toISOString(), sessionID: sid,
-                mode: modeOf(sid).mode, calls: state.calls, heavy: state.heavy,
-                delegated: (state.delegated || []).length, memoryWrites: state.memoryWrites,
-                blocks: state.blocks || 0,
-                directives: text.split("\n").slice(1).map((l) => l.split(":")[0]),
-              }) + "\n")
-            }
+            event.system.push({ type: "text", text: fleet.line })
           } catch {}
+          if (text) {
+            // Trace: proves the directive actually reached a model call, not just
+            // that it was computed. The fleet source and the age of watch.json are
+            // recorded so a stale/ignored snapshot is auditable. Capped so a long
+            // session cannot grow it.
+            try {
+              const trace = path.join(STATE_DIR, "injections.jsonl")
+              const size = fs.existsSync(trace) ? fs.statSync(trace).size : 0
+              if (size < 512 * 1024) {
+                ensureDir(STATE_DIR)
+                fs.appendFileSync(trace, JSON.stringify({
+                  at: new Date().toISOString(), sessionID: sid,
+                  mode: modeOf(sid).mode, calls: state.calls, heavy: state.heavy,
+                  delegated: (state.delegated || []).length, memoryWrites: state.memoryWrites,
+                  blocks: state.blocks || 0,
+                  fleetSource: fleet.source, watchAgeMin: fleet.watchAgeMin,
+                  directives: text.split("\n").slice(1).map((l) => l.split(":")[0]),
+                }) + "\n")
+              }
+            } catch {}
+          }
         } catch {}
       })
     } catch {}

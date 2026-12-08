@@ -379,6 +379,38 @@ def test_deny_expired_replaced(module, root):
     )
 
 
+def test_open_list(module, root):
+    # 55 open children with distinct silences: open[] must be capped at 50,
+    # sorted by silent desc, and open_total must keep the true count.
+    children = [
+        child(f"ses_open_{i:02d}", silence_ms=(i + 1) * 60_000, age_ms=(i + 30) * 60_000)
+        for i in range(55)
+    ]
+    db, events = make_fixture(root, children, [{"id": "ses_parent", "outcome": "succeeded"}], [])
+    run_watch(module, db, events, root / "state", [])
+    doc = read_json(root / "state" / "watch.json")
+    opened = doc.get("open")
+    check("12 open: open[] present and capped at 50 of 55",
+          isinstance(opened, list) and len(opened) == 50, len(opened) if isinstance(opened, list) else opened)
+    check("12 open: open_total is the true row count even when capped",
+          doc.get("open_total") == 55, doc.get("open_total"))
+    check("12 open: children_open keeps its old meaning (all rows)",
+          doc.get("children_open") == 55, doc.get("children_open"))
+    silents = [e.get("silent_min") for e in opened or []]
+    check("12 open: sorted by silent desc",
+          silents == sorted(silents, reverse=True), silents[:5])
+    first = (opened or [{}])[0]
+    check(
+        "12 open: entry carries the full id, lane, agent, age and stall flag",
+        first.get("session") == "ses_open_54"
+        and first.get("lane") == "build@freepi/deepseek-v4.1-flash"
+        and first.get("agent") == "build"
+        and first.get("age_min") is not None
+        and first.get("stall") is True,
+        first,
+    )
+
+
 def main():
     module = load_watch()
     with tempfile.TemporaryDirectory(prefix="lane-watch-test-") as td:
@@ -394,6 +426,7 @@ def main():
         test_boundary(module, root / "9")
         test_deny_mark(module, root / "10")
         test_deny_expired_replaced(module, root / "11")
+        test_open_list(module, root / "12")
     print()
     print(f"TOTAL {TOTAL} PASSED {TOTAL - len(FAILED)} FAILED {len(FAILED)}")
     if FAILED:

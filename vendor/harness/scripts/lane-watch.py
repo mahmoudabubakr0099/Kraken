@@ -7,7 +7,8 @@ Reads (local only, no network):
 
 Writes:
   state/lane/watch.json                     machine-readable result + alerted-id set
-                                            + interrupted-id set
+                                            + interrupted-id set + the full open
+                                            list (open[], capped, with open_total)
   state/lane/lane-events.jsonl               one watch.stall line per newly-stalled child
                                             + one watch.interrupt line per interrupting run
   state/lane/deny-providers.json             providers denied for the rest of the local
@@ -58,6 +59,7 @@ STALL_MIN = 6.0  # mirror of STALL_MS = 6 * 60 * 1000 in lib/lane-health.js
 LONG_RUNNING_MIN = 45.0
 MAX_ALERTS_PER_RUN = 50
 MAX_INTERRUPTS_PER_RUN = 5
+OPEN_LIST_CAP = 50  # watch.json open[] is capped; open_total keeps the true count
 INTERRUPT_TIMEOUT_S = 60
 STUCK_EVENT_WINDOW_MIN = 60.0
 PARENT_IDLE_MIN = 2.0
@@ -778,9 +780,29 @@ def main(argv=None, now_ms=None):
             iconn.close()
     interrupted_after = kept_interrupted | (set(interrupt_record["ok"]) if interrupt_record else set())
 
+    # The full open set for fleetLine: every open child from the DB, not just
+    # the stalls, sorted by silence desc (the order the line shows). Capped so
+    # watch.json stays small; open_total is the true count.
+    open_sorted = sorted(rows, key=lambda r: (-(r["silent_raw"] or 0.0), r["id"]))
+    open_entries = [
+        {
+            "session": r["id"],
+            "agent": r["agent"],
+            "provider": r["provider"],
+            "model": r["model"],
+            "lane": r["lane"],
+            "age_min": r["age_min"],
+            "silent_min": r["silent_min"],
+            "stall": r["stall"],
+        }
+        for r in open_sorted[:OPEN_LIST_CAP]
+    ]
+
     payload = {
         "at": ms_iso(now_ms),
         "children_open": len(rows),
+        "open_total": len(rows),
+        "open": open_entries,
         "stalls": [entry(r, "; ".join(r["stall_reasons"])) for r in stalls],
         "long_running": [entry(r, f"open {r['age_min']:.1f}m" if r["age_min"] is not None else "long_running")
                          for r in long_rows],

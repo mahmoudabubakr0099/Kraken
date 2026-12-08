@@ -332,9 +332,14 @@ export function exitCodeFor(report) {
 
 async function runInstall(ctx) {
   print(ctx, `Kraken installer - ${ctx.mode === 'dry-run' ? 'DRY RUN (nothing is written)' : 'install'}`);
-  print(ctx, `  home:       ${normalizeTildes(ctx.home, ctx.home)}`);
-  print(ctx, `  config dir: ${normalizeTildes(ctx.configDir, ctx.home)}`);
-  print(ctx, `  report:     ${normalizeTildes(ctx.reportPath, ctx.home)}`);
+  // Tilde is only meaningful against the real user home. Inside a --home
+  // sandbox, printing "~" hid where the files actually went (WSL test showed
+  // "home: ~" while writing to /tmp/kh), so show the absolute path instead.
+  const tildeBase = ctx.flags.home ? null : resolveHome(ctx.env, ctx.platform);
+  const showPath = (p) => (tildeBase ? normalizeTildes(p, tildeBase) : p);
+  print(ctx, `  home:       ${showPath(ctx.home)}`);
+  print(ctx, `  config dir: ${showPath(ctx.configDir)}`);
+  print(ctx, `  report:     ${showPath(ctx.reportPath)}`);
   print(ctx, '');
   print(ctx, 'Steps:');
   print(ctx, renderStepList(STEPS.map((s) => ({ num: s.num, title: s.title, explain: s.explain, status: 'pending' }))));
