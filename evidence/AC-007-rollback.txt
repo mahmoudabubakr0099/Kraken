@@ -1,0 +1,23 @@
+﻿AC-007 - rollback restores the seeded tree by sha256, deletes created files, refuses a mismatched report
+COMMAND: cmd /c "node tui\index.mjs --home C:\Users\Mventor\AppData\Local\Temp\kraken-verify\ac007-1e29e195 --yes < NUL"   [after seeding opencode.jsonc + a modified plugins/factory.js]
+  seeded files: 2
+EXIT: 0
+COMMAND: node tui/index.mjs --home C:\Users\Mventor\AppData\Local\Temp\kraken-verify\ac007-1e29e195 --rollback --report "C:\Users\Mventor\AppData\Local\Temp\kraken-verify\ac007-1e29e195\.config\opencode\state\install\install-report.json"
+EXIT: 0
+OUTPUT (real):
+  [ok] restored 2 file(s)
+  [ok] deleted 96 file(s)
+  [ok] every restored file matches its recorded pre-install sha256
+
+seeded files sha256 unchanged after rollback: True (diffs: none)
+installer-created files recorded in report: 95; still present after rollback: 0
+backup files remaining (rollback keeps backups by design): 2
+
+COMMAND: node tui/index.mjs --home <mismatch-dir> --rollback --report <foreign-report.json with a different targetConfigHash>
+EXIT: 1
+OUTPUT: [!!] rollback target mismatch: report is for ~/.config/opencode, active config dir is ~/.config/opencode
+OUTPUT:      config-dir fingerprints differ: report 4a0d3269e783 != active 4f7fb2b5c65a
+OUTPUT:      re-run with --force to restore into the active config dir anyway
+  victim file still present (refusal has no side effects): True
+
+VERDICT: PASS - install exit 0; rollback exit 0; seeded sha256 unchanged=True; created files still present=0/95; mismatched-fingerprint rollback exit 1 (refused, victim untouched=True)

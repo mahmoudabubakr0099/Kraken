@@ -1,0 +1,55 @@
+THROWAWAY-HOME INSTALL, NON-INTERACTIVE, AND IDEMPOTENT RE-RUN
+=============================================================
+date: 2026-12-08
+sandbox: <TEMP>/opencode/kraken-v2-home   (paths sanitized)
+stdin is closed with `< NUL`: the run cannot read an answer.
+
+$ cmd /c "node tui/index.mjs --home <TEMP>/opencode/kraken-v2-home --yes < NUL"
+exit 0
+
+Report 1 (install):
+  targetHome: ~ | targetConfigDir: ~/.config/opencode | targetConfigHash: <sha256 path fingerprint>
+  preflight  ok       checks=7   (python: pass)
+  opencode   ok       checks=1
+  hermes     ok       checks=1
+  harness    ok       actions=92  92 changed, 0 unchanged
+  config     ok       actions=6   0 provider(s), 5 dropped (no keys); 5 MCP servers kept
+  providers  skipped  actions=5   no provider keys available
+  bridge     skipped  actions=1   Hermes config.yaml not found (sandboxed)
+  verify     ok       checks=21   all checks passed or were skipped with a reason
+  summary: {"ok":6,"skipped":2,"failed":0,"blocked":0,"wrote":93,"wouldWrote":0,"backedUp":0}
+  secretScan: {"patterns":6,"hits":0}
+  report contains username: false
+
+$ cmd /c "node tui/index.mjs --home <TEMP>/opencode/kraken-v2-home --yes < NUL>"
+exit 0
+
+Report 2 (re-run):
+  harness    ok       0 changed, 92 unchanged
+  config     ok       0 provider(s), 5 dropped (file identical)
+  summary: {"ok":6,"skipped":2,"failed":0,"blocked":0,"wrote":0,"wouldWrote":0,"backedUp":0}
+
+Tree hash of the installed config, state/ excluded:
+  run 1: {"root":"<SANDBOX>/.config/opencode","files":93,"aggregate":"a6c0d3e44fdcac9441d9f0907337dc9d39ff786d09cf800245fdd966d8942300"}
+  run 2: {"root":"<SANDBOX>/.config/opencode","files":93,"aggregate":"a6c0d3e44fdcac9441d9f0907337dc9d39ff786d09cf800245fdd966d8942300"}
+  same tree: true
+
+Why state/ is excluded: state/install/install-report.json contains per-run
+timestamps and opencode writes runtime state there. A file-level diff of the
+FULL tree between two consecutive installs shows exactly one changed file:
+
+  changed: 1, added: 0, removed: 0
+    changed state/install/install-report.json
+
+i.e. every managed file (plugins, agents, skills, mcp, docs, scripts, tests,
+opencode.jsonc) is byte-identical; only the report that records the run differs.
+
+DONE #3 second half - the installed config parses:
+$ cmd /c "set OPENCODE_CONFIG_DIR=<SANDBOX>/.config/opencode & opencode debug config"
+exit: 0
+JSON parsed: yes | sources: 5
+providers present in config: true
+mcp servers: Browse, SearXNG, Hermes, Graphify, Docker (count 5)
+
+The sandbox's own opencode.jsonc (not the merged view): providers 0 (no keys),
+mcp servers Browse, SearXNG, Hermes, Graphify, Docker.

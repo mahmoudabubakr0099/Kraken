@@ -1,0 +1,25 @@
+ROLLBACK
+========
+date: 2026-12-08
+
+1) Wrong-target refusal (report from sandbox A, active config dir sandbox B)
+$ node tui/index.mjs --home <TEMP>/kraken-v2-other --report <report-from-A>.json --rollback
+[!!] rollback target mismatch: report is for ~/.config/opencode, active config dir is ~/.config/opencode
+     config-dir fingerprints differ: report a44f1a6e4370 != active ce7d442940ef
+     re-run with --force to restore into the active config dir anyway
+exit: 1
+
+(The display paths are both tilde-normalized - the report never stores a
+username - so the sha256 config-dir fingerprint is what proves they differ.)
+
+2) Real backup round-trip (pre-existing file restored to its old sha256)
+seed: <SANDBOX-C>/.config/opencode/opencode.jsonc = {"seeded":true}
+$ node tui/index.mjs --home <SANDBOX-C> --yes < NUL      exit 0
+$ node tui/index.mjs --home <SANDBOX-C> --rollback       exit 0
+[ok] restored 1 file(s)
+[ok] deleted 93 file(s)
+[ok] every restored file matches its recorded pre-install sha256
+
+pre-install sha256:  297ded4848b5954f9dcc238859d176596fe26bb060bbfed61291472cb3ca0a51
+post-rollback sha256: 297ded4848b5954f9dcc238859d176596fe26bb060bbfed61291472cb3ca0a51
+equal: true

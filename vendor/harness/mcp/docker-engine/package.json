@@ -1,0 +1,14 @@
+{
+  "name": "docker-engine-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Local MCP server exposing the projects-manager Docker backend: direct Engine API (pipe/unix/tcp), Compose-label project discovery, ordered project actions, validated container mutations, background system-df accounting, kind/kubectl readers.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test"
+  }
+}

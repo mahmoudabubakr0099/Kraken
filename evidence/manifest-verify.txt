@@ -1,0 +1,18 @@
+MANIFEST VERIFY (manifest.json vs vendor/ sha256)
+==================================================
+date: 2026-12-08
+$ node tui/index.mjs --verify-manifest
+[ok] manifest verified: 93 file(s), no drift
+exit 0
+
+Tamper test (append one byte string to a vendored file, then restore):
+$ Add-Content vendor/harness/agents/build.md 'tampered' -NoNewline
+$ node tui/index.mjs --verify-manifest
+[!!] drift: harness/agents/build.md (expected 36124265cedf..., got 6ebfc9926111...)
+[!!] manifest FAILED: 93 checked, 1 drift, 0 missing
+exit 1
+
+$ Copy-Item <saved original> vendor/harness/agents/build.md
+$ node tui/index.mjs --verify-manifest
+[ok] manifest verified: 93 file(s), no drift
+exit 0

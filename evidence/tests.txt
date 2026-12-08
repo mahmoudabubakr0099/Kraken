@@ -1,0 +1,20 @@
+TEST SUITE
+==========
+date: 2026-12-08
+$ node --test tests/
+...
+tests 67
+suites 0
+pass 67
+fail 0
+cancelled 0
+skipped 0
+todo 0
+duration_ms 1020.6619
+exit 0
+
+Covers: fsx, render, manifest, secrets (incl. provider-id mapping and token
+conventions), rollback (incl. real backup round-trip), JSONC, report
+(tilde-normalization, path fingerprint, wouldWrote), PromptSession with
+injected keys, CLI argument parsing, vendor hygiene (no machine user paths, no
+tests/eval), Hermes YAML merge, MCP-list/models-URL parsing.

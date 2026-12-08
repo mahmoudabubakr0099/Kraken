@@ -1,0 +1,26 @@
+﻿AC-003 - throwaway HOME install produces the full config tree and opencode parses it
+COMMAND: cmd /c "node tui\index.mjs --home C:\Users\Mventor\AppData\Local\Temp\kraken-verify\ac003-0c4e3041 --yes < NUL"
+EXIT: 0
+OUTPUT (tail, real):
+    ok        6
+    skipped   2
+    failed    0
+    wrote     97 file(s), 0 backup(s)
+    warnings  0
+    elapsed   26.4s
+  VERDICT: DONE with 0 warning(s)
+  Report: ~/.config/opencode/state/install/install-report.json
+
+plugins (11): capability-ledger, deepai, eval, factory, freellmapi, lane-health, live-guard, memory, models, project-guard, router
+  GOAL 9 names missing: none
+agents (6 .md): build, criticize, kraken, research, test, verify
+  5 role agents missing: none
+skill bundle dirs (5): Browser, Design, Infra, Quality, Research
+MCP names (6): Browse, SearXNG, Hermes, Graphify, Docker, browse
+  required MCP names missing: none
+
+COMMAND: $env:OPENCODE_CONFIG_DIR="C:\Users\Mventor\AppData\Local\Temp\kraken-verify\ac003-0c4e3041\.config\opencode"; opencode debug config
+EXIT: 0
+OUTPUT: parses via JSON.parse=True; array of 5 document(s)
+
+VERDICT: PASS - install exit 0; plugins=11/11 (9 GOAL names missing: 0); role agents missing: 0; skill dirs=5/5; MCP missing: 0; opencode debug config exit 0 parses=True

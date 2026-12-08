@@ -1,0 +1,23 @@
+﻿AC-002 - dry-run exits 0, report marks all 8 steps would-do, no backup created in the window
+COMMAND: node tui/index.mjs --dry-run --report C:\Users\Mventor\AppData\Local\Temp\kraken-verify\ac002-bf0aebe3\r.json
+EXIT: 0
+OUTPUT (report rows, real):
+  preflight=would-do
+  opencode=would-do
+  hermes=would-do
+  harness=would-do
+  config=would-do
+  providers=would-do
+  bridge=would-do
+  verify=would-do
+  steps=8 mode=dry-run allWouldDo=True
+
+*.bak-* under C:\Users\Mventor\.config\opencode during the window:
+  before=26 after=26 new=0
+  (none created)
+
+CONTROL quote from evidence/test-summary.md:
+  | AC-002 control | **PASS** | `node --test --test-name-pattern "AC-002 control" tests/e2e/acceptance.test.mjs` | `✔ AC-002 control: config dir churns without the installer (16397.2ms)` / `[CONTROL PROVEN] no installer ran, yet the config dir churned: 4 path(s) in 2 x 8 s` |
+  | AC-002 control | **PASS** | `node --test --test-name-pattern "AC-002 control" tests/e2e/acceptance.test.mjs` | `✔ AC-002 control: config dir churns without the installer (16397.2ms)` / `[CONTROL PROVEN] no installer ran, yet the config dir churned: 4 path(s) in 2 x 8 s` |
+
+VERDICT: PASS - dry-run exited 0; 8/8 steps would-do; new *.bak-* files: 0

@@ -1,0 +1,28 @@
+﻿AC-001 - entry points: install.ps1 + install.sh both hand off to tui/index.mjs
+COMMAND: powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1 --dry-run
+EXIT: 0
+OUTPUT (tail, real):
+  -------
+    ok        0
+    failed    0
+    would-do  8
+    wrote     0 file(s), 0 backup(s)
+    would-write 4 file(s)
+    warnings  0
+    elapsed   49.3s
+  VERDICT: DONE with 0 warning(s) (dry run, nothing was written)
+  Report: ~/Repos/researches/Kraken@Opencode/install-report.json
+VERDICT line: VERDICT: DONE with 0 warning(s) (dry run, nothing was written)
+
+COMMAND: bash -n install.sh   [bash = C:\Program Files\Git\bin\bash.exe (Git Bash); WSL bash.exe failed: Wsl/Service/WSAETIMEDOUT]
+EXIT: 0
+OUTPUT:
+  (no output - syntax OK)
+
+tui/index.mjs reference in install.ps1:
+  line 7: the machine + user environment, then hands off to tui\index.mjs.
+tui/index.mjs reference in install.sh:
+  line 5: # hands off to tui/index.mjs. Usage: sh install.sh [installer options]
+install.sh shebang: #!/usr/bin/env sh
+
+VERDICT: PASS - install.ps1 --dry-run exited 0 and printed 'VERDICT: DONE with 0 warning(s) (dry run, nothing was written)'; bash -n exited 0; both entry points reference tui/index.mjs

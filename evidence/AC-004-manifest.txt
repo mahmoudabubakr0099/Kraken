@@ -1,0 +1,21 @@
+﻿AC-004 - manifest covers every vendored file, verify detects drift, restore is byte-for-byte
+COMMAND: node tui/index.mjs --verify-manifest
+EXIT: 0
+OUTPUT: [ok] manifest verified: 97 file(s), no drift
+manifest entries: 97 (expected 97)
+3 sampled sha256:
+  harness/agents/build.md expected=93258172a4e3f5c9... actual=93258172a4e3f5c9... match=True
+  harness/plugins/memory.js expected=6c942cc46443ac37... actual=6c942cc46443ac37... match=True
+  templates/opencode.jsonc.template expected=13a500786a7caabf... actual=13a500786a7caabf... match=True
+
+COMMAND: tamper one byte of vendor\harness/agents/build.md then node tui/index.mjs --verify-manifest
+EXIT: 1
+OUTPUT: [!!] drift: harness/agents/build.md (expected 93258172a4e3..., got 6cbea09b91c4...)
+OUTPUT: [!!] manifest FAILED: 97 checked, 1 drift, 0 missing
+  output names the tampered file: True
+COMMAND: restore original bytes -> node tui/index.mjs --verify-manifest
+  restored sha256=93258172a4e3f5c9... original=93258172a4e3f5c9... byte-identical=True
+EXIT: 0
+OUTPUT: [ok] manifest verified: 97 file(s), no drift
+
+VERDICT: PASS - verify exit 0 ('[ok] manifest verified: 97 file(s), no drift'); 97 entries; 3/3 sampled hashes match; tamper exit 1 naming file=True; restored byte-identical=True; re-verify exit 0

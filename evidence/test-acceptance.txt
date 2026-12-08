@@ -1,0 +1,31 @@
+✔ AC-001 entry points exist, share the same engine and guard MSYS (16244.5216ms)
+[CONTROL PROVEN] no installer ran, yet the config dir churned: 4 path(s) in 2 x 8 s
+  ~ state/live/injections.jsonl
+  ~ state/live/ses_dbd8a0483ffeC1jBwHrjYtsMGU.json
+  ~ state/live/injections.jsonl
+  ~ state/live/ses_dadb1fe8dffetVOJN0IMXOa4pn.json
+[i] full-tree diff after dry-run: 0 path(s)
+[i] keyed install exit=0 (17032ms) - provider probe may legitimately fail offline
+[i] providers checks: tokenrouter /models=>fail (invalid or expired key (HTTP 401)) | tokenrouter chat/completions=>fail (invalid or expired key (HTTP 401)) | openrouter /models=>pass | openrouter chat/completions=>fail (invalid or expired key (HTTP 401)) | deepai-free /models=>fail (invalid or expired key (HTTP 401)) | deepai-free chat/completions=>fail (invalid or expired key (HTTP 401)) | freepi /models=>fail (model or endpoint not found (HTTP 404)) | freepi chat/completions=>fail (invalid or expired key (HTTP 401)) | freellmapi /models=>fail (invalid or expired key (HTTP 401)) | freellmapi chat/completions=>fail (invalid or expired key (HTTP 401))
+[SKIP] mode 600 check on Windows (POSIX mode bits are not meaningful); inspecting the ACL instead
+[ok] FreeLLMAPI one-token live call PASSED with the machine key
+[i] seeded install exit=0 (15757ms)
+[i] README failure modes: 7
+✔ AC-002 control: config dir churns without the installer (16397.1994ms)
+✔ AC-002 dry-run is pure and writes a fully populated would-do report (10001.6394ms)
+✔ AC-003 throwaway-home install produces plugins, agents, skills, MCPs and a parseable config (16076.6621ms)
+✔ AC-004 manifest covers every vendored file and verify detects a flipped byte (721.5834ms)
+✔ AC-005 no secret literals in repo/reports while the rendered config keeps the key literal (17163.0388ms)
+✔ AC-006 non-interactive install with five env keys renders all providers and stores secrets restricted (36671.1285ms)
+✔ AC-007 rollback restores the seeded tree by sha256 and deletes created files (16103.0183ms)
+✔ AC-008 README covers install/verify/rollback/failure modes and its commands exist (1123.5431ms)
+✔ idempotency: second install changes nothing and reports 0 writes (31762.7808ms)
+✔ rollback refuses a report whose config-dir fingerprint does not match (189.7316ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 162627.6568

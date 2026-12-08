@@ -1,0 +1,24 @@
+﻿AC-006 - non-interactive --yes install with five env keys renders all providers and probes chat/completions
+COMMAND: cmd /c "node tui\index.mjs --home C:\Users\Mventor\AppData\Local\Temp\kraken-verify\ac006-8dc9d03d --yes < NUL"   [with 5 synthetic 40-char KRAKEN_* key env vars]
+EXIT: 0
+OUTPUT (tail, real):
+    ok        6
+    skipped   1
+    failed    1
+    wrote     98 file(s), 0 backup(s)
+    warnings  10
+    elapsed   30.5s
+  VERDICT: DONE with 10 warning(s)
+  Report: ~/.config/opencode/state/install/install-report.json
+
+rendered provider ids (5): tokenrouter,openrouter,deepai-free,freepi,freellmapi
+  required ids missing: none
+chat/completions checks (5) from install-report.json:
+  tokenrouter chat/completions | exit=401 | 401-class=true | invalid or expired key (HTTP 401)
+  openrouter chat/completions | exit=401 | 401-class=true | invalid or expired key (HTTP 401)
+  deepai-free chat/completions | exit=401 | 401-class=true | invalid or expired key (HTTP 401)
+  freepi chat/completions | exit=401 | 401-class=true | invalid or expired key (HTTP 401)
+  freellmapi chat/completions | exit=401 | 401-class=true | invalid or expired key (HTTP 401)
+secrets store exists: True (size 448 bytes)
+
+VERDICT: PASS - install exit 0; 5/5 provider ids incl freellmapi=True; 5 chat/completions checks; all 401-class=True; secrets store=True

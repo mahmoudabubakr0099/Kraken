@@ -1,0 +1,41 @@
+DRY-RUN PURITY - <HOME>/.config/opencode is unchanged by `node tui/index.mjs --dry-run`
+====================================================================================
+date: 2026-12-08
+host: Windows, node v24.20.0
+method: sha256 tree hash before and after one dry-run, in the same shell command.
+        tree hash = sha256 over sorted "relpath\0sha256\n" lines of every file.
+
+$ $cfg = "$env:USERPROFILE\.config\opencode"
+$ $before = node tree-hash.mjs $cfg
+$ node tui/index.mjs --dry-run
+$ $after = node tree-hash.mjs $cfg
+
+exit: 0
+before: {"root":"<HOME>/.config/opencode","files":304,"aggregate":"13e25beb744b2994cf1f8ac54e02f66bb37a4db3e75cc3a18279fc1685155238"}
+after:  {"root":"<HOME>/.config/opencode","files":304,"aggregate":"13e25beb744b2994cf1f8ac54e02f66bb37a4db3e75cc3a18279fc1685155238"}
+
+(the root path is sanitized to <HOME> in this transcript; file count and
+aggregate hash are the exact values printed by the command)
+
+RESULT: before == after (same file count, same aggregate sha256): true
+
+Dry-run step statuses from the written report (install-report.json):
+  preflight  ok
+  opencode   ok
+  hermes     ok
+  harness    would-do   (3 file(s) would change, 89 identical)
+  config     would-do   (3 provider(s))
+  providers  would-do   (3 provider(s) would be probed; no network call in dry-run)
+  bridge     ok         (opencode-remote already present, left untouched)
+  verify     would-do   (6 check(s) planned, none executed)
+  summary: {"ok":4,"skipped":0,"failed":0,"blocked":0,"wrote":0,"wouldWrote":4,"backedUp":0}
+  secretScan: {"patterns":6,"hits":0}
+  targetHome: "~", targetConfigDir: "~/.config/opencode" (no username in the report)
+
+Runtime caveat: the live agent runtime occasionally writes its own files under
+state/ (one earlier measurement window caught state/live/<session>.json being
+written by the runtime, not by the installer). That is why an additional
+managed-tree hash excluding state|curator|memory|models is also recorded; in
+the run above both the full tree and the managed tree were identical
+before/after. The installer's dry-run code path writes nothing except the
+report in the current directory.

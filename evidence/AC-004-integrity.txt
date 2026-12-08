@@ -1,0 +1,69 @@
+AC-004 MANIFEST INTEGRITY - ROOT CAUSE + REGENERATION (2026-12-08)
+==================================================================
+
+ROOT CAUSE
+----------
+vendor/ was refreshed from the live harness AFTER manifest.json was generated
+(manifest generatedAt 2026-12-08T00:19:19Z).
+- 12 manifest entries drifted; every drifted vendor file was byte-identical to
+  its live counterpart and carried the SAME mtime as the live file
+  (local 03:28-07:23). tools/vendor.mjs writes with writeFileSync (mtime = run
+  time), so the refresh was a timestamp-preserving copy, not the pipeline.
+- Session evidence (opencode.db, session parts): at 05:32Z a session ran
+  scripts/harness-drift.py and then a Copy-Item loop copying drifted + new
+  files from ~/.config/opencode into vendor/harness. Earlier copies at
+  02:29Z and 03:16Z. The manifest was never regenerated afterwards.
+- No scheduled task, startup item, Run key, watcher or automation syncs the
+  live config into vendor/ (Get-ScheduledTask / Run key / Startup folder /
+  automation table checked). The re-copy is a manual/agent workflow, not a
+  service; it recurs whenever the live harness is edited and copied back.
+- vendor/harness/{lib,tests} directory mtimes were 07:32 local, matching the
+  05:32Z copy batch.
+- `node tools/vendor.mjs --check` only re-hashes; it never regenerates.
+
+REGENERATION (single pass: vendor tree + manifest.json)
+-------------------------------------------------------
+$ node tools/vendor.mjs
+vendor: 97 files, 1116604 bytes
+secrets replaced: deepai-free:2 freellmapi:1 freepi:1 openrouter:1 tokenrouter:1
+manifest: manifest.json (97 entries)
+EXIT=0
+
+VERIFY
+------
+$ node tui/index.mjs --verify-manifest
+[ok] manifest verified: 97 file(s), no drift
+EXIT=0
+
+REPO TEST SUITE
+---------------
+$ node --test tests/
+tests 78 | pass 78 | fail 0 | cancelled 0 | skipped 0 | todo 0
+EXIT=0
+
+ACCEPTANCE SLICE
+----------------
+$ node --test --test-name-pattern "AC-003|AC-004|AC-005" tests/e2e/acceptance.test.mjs
+AC-003 throwaway-home install produces plugins, agents, skills, MCPs and a
+       parseable config                                            PASS
+AC-004 manifest covers every vendored file and verify detects a
+       flipped byte                                                PASS
+AC-005 no secret literals in repo/reports while the rendered config
+       keeps the key literal                                       PASS
+tests 3 | pass 3 | fail 0 | cancelled 0 | skipped 0 | todo 0
+EXIT=0
+
+SECRET / MACHINE-PATH SCAN
+-------------------------
+Patterns: tui/core/secrets.mjs secretLiteralScan + user-path needles
+(built by concatenation so this file never contains the literal).
+vendor:   97 files, secretHits=0, machinePathHits=0
+evidence: 13 files, secretHits=0, machinePathHits=0
+Newly vendored lane-health / live-guard files: 0 machine paths, 0 home
+tokens; no secret literals (covered by the vendor scan above).
+
+PLUGIN COUNT
+------------
+11 plugins vendored: the 9 GOAL names (factory, memory, router, models,
+live-guard, deepai, capability-ledger, freellmapi, project-guard) +
+eval.js + lane-health.js. AC-003's 9-name assertion is unchanged.

@@ -1,0 +1,19 @@
+ENTRY POINTS
+============
+date: 2026-12-08
+
+1) PowerShell bootstrap
+$ powershell -NoProfile -ExecutionPolicy Bypass -File install.ps1 --dry-run
+  ... (dry-run output) ...
+  would-write 4 file(s)
+  elapsed   9.7s
+VERDICT: DRY-RUN COMPLETE - nothing was written
+Report: ~/Repos/researches/Kraken@Opencode/install-report.json
+exit 0
+
+2) POSIX bootstrap (syntax check; execution is a stated gap on Windows)
+$ bash -n install.sh
+exit 0
+(bash: C:\WINDOWS\System32\bash.exe)
+
+Both scripts invoke the same engine: tui/index.mjs.

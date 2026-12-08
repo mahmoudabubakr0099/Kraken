@@ -1,0 +1,18 @@
+{
+  "name": "kraken-installer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One-command TUI installer for the Kraken agent stack (OpenCode + Hermes + harness + free providers)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "bin": {
+    "kraken-install": "tui/index.mjs"
+  },
+  "scripts": {
+    "start": "node tui/index.mjs",
+    "dry-run": "node tui/index.mjs --dry-run",
+    "verify": "node tui/index.mjs --verify-manifest"
+  }
+}

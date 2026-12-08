@@ -1,0 +1,77 @@
+﻿[i] dry-run changed the real config dir; attribution:
+  ~ state/live/ses_dacd2606cffeEPrZ4d4GBhLR4a.json [not planned by installer]
+[i] keyed install exit=1 (19393ms) - provider probe may legitimately fail offline
+[i] seeded install exit=0 (19979ms)
+[i] README failure modes: 7
+✔ AC-001 entry points exist, share the same engine and guard MSYS (18858.5188ms)
+✖ AC-002 dry-run is pure and writes a fully populated would-do report (12476.6536ms)
+✔ AC-003 throwaway-home install produces plugins, agents, skills, MCPs and a parseable config (22048.4932ms)
+✔ AC-004 manifest covers every vendored file and verify detects a flipped byte (1419.9525ms)
+✔ AC-005 no secret literals in repo/reports while the rendered config keeps the key literal (19659.0501ms)
+✖ AC-006 non-interactive install with five env keys renders all providers and stores secrets restricted (22060.9075ms)
+✔ AC-007 rollback restores the seeded tree by sha256 and deletes created files (20298.6525ms)
+✔ AC-008 README covers install/verify/rollback/failure modes and its commands exist (1395.5467ms)
+✔ idempotency: second install changes nothing and reports 0 writes (37710.8971ms)
+✔ rollback refuses a report whose config-dir fingerprint does not match (220.9262ms)
+Ôℹ tests 10
+Ôℹ suites 0
+Ôℹ pass 8
+Ôℹ fail 2
+Ôℹ cancelled 0
+Ôℹ skipped 0
+Ôℹ todo 0
+Ôℹ duration_ms 156328.6169
+
+✖ failing tests:
+
+test at tests\e2e\acceptance.test.mjs:249:1
+✖ AC-002 dry-run is pure and writes a fully populated would-do report (12476.6536ms)
+  AssertionError [ERR_ASSERTION]: dry-run must not touch the real config dir: tree differs
+    added:    
+    removed:  
+    changed:  state/live/ses_dacd2606cffeEPrZ4d4GBhLR4a.json
+      at assertSameTree (file:///<HOME>/Repos/researches/Kraken@Opencode/tests/e2e/acceptance.test.mjs:130:10)
+      at TestContext.<anonymous> (file:///<HOME>/Repos/researches/Kraken@Opencode/tests/e2e/acceptance.test.mjs:294:3)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests\e2e\acceptance.test.mjs:481:1
+✖ AC-006 non-interactive install with five env keys renders all providers and stores secrets restricted (22060.9075ms)
+  AssertionError [ERR_ASSERTION]: AC-006 defects:
+   - install exit code 1, expected 0 (VERDICT: COMPLETED WITH FAILURES - see the report)
+   - rendered config is missing provider 'freellmapi' (have: tokenrouter, openrouter, deepai-free, freepi)
+   - secrets store missing: <HOME>\AppData\Local\Temp\kraken-e2e-8Nctis\.config\opencode\state\secrets\providers.json
+  + actual - expected
+  
+  + [
+  +   'install exit code 1, expected 0 (VERDICT: COMPLETED WITH FAILURES - see the report)',
+  +   "rendered config is missing provider 'freellmapi' (have: tokenrouter, openrouter, deepai-free, freepi)",
+  +   'secrets store missing: <HOME>\\AppData\\Local\\Temp\\kraken-e2e-8Nctis\\.config\\opencode\\state\\secrets\\providers.json'
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///<HOME>/Repos/researches/Kraken@Opencode/tests/e2e/acceptance.test.mjs:550:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1397:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:969:18)
+      at Test.postRun (node:internal/test_runner/test:1537:19)
+      at Test.run (node:internal/test_runner/test:1462:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:969:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ 'install exit code 1, expected 0 (VERDICT: COMPLETED WITH FAILURES - see the report)', "rendered config is missing provider 'freellmapi' (have: tokenrouter, openrouter, deepai-free, freepi)", 'secrets store missing: <HOME>\\AppData\\Local\\Temp\\kraken-e2e-8Nctis\\.config\\opencode\\state\\secrets\\providers.json' ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

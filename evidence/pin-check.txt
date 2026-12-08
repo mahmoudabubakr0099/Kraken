@@ -1,0 +1,77 @@
+PIN CHECK - which model do the build/test agents actually resolve to?
+======================================================================
+date: 2026-12-08
+cwd:  ~/Repos/researches/Kraken@Opencode
+opencode: v2.4.4   node: v24.20.0
+
+Commands run in the project directory
+-------------------------------------
+$ opencode debug config        (JSON printed; filtered here: the raw document
+                                contains literal provider keys, so only source
+                                type/path and top-level info keys are shown)
+$ opencode debug agents        (JSON printed; parsed and filtered to id/model)
+$ node <read-only sqlite probe of session_v2.model>
+$ ancestor search for opencode.json(c) / .opencode/opencode.json(c)
+
+1) Config sources that opencode actually merged (in order)
+---------------------------------------------------------
+[0] document   info keys: websearch, providers
+[1] document   path: ~/.config/opencode/opencode.jsonc      (global)
+[2] directory  path: ~/.config/opencode
+[3] document   path: ~/Repos/researches/Kraken@Opencode/opencode.jsonc   <-- project pin
+               info keys: $schema, agents
+[4] directory  path: ~/Repos/researches/Kraken@Opencode/.opencode
+
+Ancestor search: no other opencode.json/opencode.jsonc or
+.opencode/opencode.json(c) exists in any parent directory.
+
+2) Resolved agents (`opencode debug agents`, model field)
+---------------------------------------------------------
+build -> opencode/subq-savant-1.4-free
+test  -> opencode/subq-savant-1.4-free
+
+(for context: free-coder -> freepi/deepseek-v4.1-flash, general -> freellmapi/auto:smart)
+
+3) Actual recorded model of the delegated build child sessions
+--------------------------------------------------------------
+(open ~/.local/share/opencode/opencode.db read-only; session_v2)
+
+ses_dad0f5324ffew7W7t6IqRWJawW  agent=build
+  model={"id":"subq-savant-1.4-free","providerID":"opencode"}
+ses_dad009f91ffemu30O1xvlGogw4  agent=build
+  model={"id":"subq-savant-1.4-free","providerID":"opencode"}
+
+4) What the V2 docs say about precedence
+---------------------------------------
+Config (https://opencode.ai/docs/config):
+  "Discovery walks from the filesystem root down to the current Location
+   directory, merging direct opencode.json(c) files first, then
+   .opencode/opencode.json(c) files - so any .opencode config overrides any
+   direct config, and both override global config."
+
+Agents (https://opencode.ai/docs/agents):
+  "Agent definitions merge in configuration order. Later scalar values
+   replace earlier values, request maps merge by key, and permission rules
+   append."
+  Agent markdown files live at ~/.config/opencode/agents/<name>.md or
+  .opencode/agents/<name>.md; `agents.<id>` in opencode.jsonc merges with the
+  file-derived agent.
+
+5) Finding
+----------
+The pin IS effective: the project opencode.jsonc is discovered (source [3])
+and its agents.build.model / agents.test.model override the global
+build.md/test.md frontmatter (model: freepi/deepseek-v4.1-flash), as both
+`opencode debug agents` and the recorded child-session models show.
+
+The conflicting "build on freepi/deepseek-v4.1-flash" telemetry is therefore
+NOT the agent pin. Two plausible sources, both outside the project config:
+  a) the router plugin's default policy (vendor/harness/plugins/router.js,
+     DEFAULT_POLICY.classes.coding) lists freepi/deepseek-v4.1-flash first and
+     records the routed model as lane telemetry;
+  b) a spawn that passes an explicit model override to the subagent tool,
+     which takes precedence over the agent's configured model.
+Neither is fixable by editing this project's opencode.jsonc.
+
+Action: no config change was made. The pin already resolves correctly and the
+evidence above proves it.

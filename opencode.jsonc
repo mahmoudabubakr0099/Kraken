@@ -1,0 +1,18 @@
+// project-local overrides
+{
+  "$schema": "https://opencode.ai/config.json",
+  "agents": {
+    "build": {
+      "model": {
+        "providerID": "opencode",
+        "model": "subq-savant-1.4-free"
+      }
+    },
+    "test": {
+      "model": {
+        "providerID": "opencode",
+        "model": "subq-savant-1.4-free"
+      }
+    }
+  }
+}

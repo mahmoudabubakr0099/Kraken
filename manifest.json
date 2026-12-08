@@ -1,0 +1,827 @@
+{
+  "schema": 1,
+  "generatedAt": "2026-12-08T06:46:54.274Z",
+  "algorithm": "sha256",
+  "entries": [
+    {
+      "path": "harness/agents/build.md",
+      "installPath": "agents/build.md",
+      "origin": "~/.config/opencode/agents/build.md",
+      "sha256": "93258172a4e3f5c991d878276eef4e64548893479c9c55b0144d8a16c9f06db8",
+      "size": 2566,
+      "mode": "666"
+    },
+    {
+      "path": "harness/agents/criticize.md",
+      "installPath": "agents/criticize.md",
+      "origin": "~/.config/opencode/agents/criticize.md",
+      "sha256": "defc4b819fcbd9d4f29a7a1ef9b15a4c1fbc44bb18151c4ee57bcee0b642574c",
+      "size": 2556,
+      "mode": "666"
+    },
+    {
+      "path": "harness/agents/kraken.md",
+      "installPath": "agents/kraken.md",
+      "origin": "~/.config/opencode/agents/kraken.md",
+      "sha256": "a77452152a4ab9abf5f0e0cffd596d6c8166b20b71311ae750a02d3844f6af47",
+      "size": 12776,
+      "mode": "666"
+    },
+    {
+      "path": "harness/agents/research.md",
+      "installPath": "agents/research.md",
+      "origin": "~/.config/opencode/agents/research.md",
+      "sha256": "809ac30207ef69e43d4f44f74f9e407e9d86a70a53e451b47838afd3b933013d",
+      "size": 3234,
+      "mode": "666"
+    },
+    {
+      "path": "harness/agents/test.md",
+      "installPath": "agents/test.md",
+      "origin": "~/.config/opencode/agents/test.md",
+      "sha256": "c95d84a141d3efe91c4b16eda83ad2a5b6df983920e821e68cda08c14951cce8",
+      "size": 2011,
+      "mode": "666"
+    },
+    {
+      "path": "harness/agents/verify.md",
+      "installPath": "agents/verify.md",
+      "origin": "~/.config/opencode/agents/verify.md",
+      "sha256": "39f9e522b61edb0ae656e6c349143c91971ccfeaa7ec47a28d5dcd0e6f1afc56",
+      "size": 2692,
+      "mode": "666"
+    },
+    {
+      "path": "harness/docs/deepai.md",
+      "installPath": "docs/deepai.md",
+      "origin": "~/.config/opencode/docs/deepai.md",
+      "sha256": "2197770b9a648d2496536578c0e84562f60c34dd74fc3efd8bf5359eb7280f6f",
+      "size": 11073,
+      "mode": "666"
+    },
+    {
+      "path": "harness/docs/free-providers.md",
+      "installPath": "docs/free-providers.md",
+      "origin": "~/.config/opencode/docs/free-providers.md",
+      "sha256": "ff5de390d444ca61f3da99fc64c0d5bb196ca65f371282027140146841bc05fa",
+      "size": 10494,
+      "mode": "666"
+    },
+    {
+      "path": "harness/docs/harness-brief.html",
+      "installPath": "docs/harness-brief.html",
+      "origin": "~/.config/opencode/docs/harness-brief.html",
+      "sha256": "1f74dccaff66d716a0101053f6b2f1283871fb6d0563ed3d321d96aeda8b5842",
+      "size": 68007,
+      "mode": "666"
+    },
+    {
+      "path": "harness/docs/hermes-bridge.md",
+      "installPath": "docs/hermes-bridge.md",
+      "origin": "~/.config/opencode/docs/hermes-bridge.md",
+      "sha256": "592aad3d9f9e74fde9f4857226517ebb5cdbf7384172926c01998ec130c7410f",
+      "size": 5422,
+      "mode": "666"
+    },
+    {
+      "path": "harness/docs/lane-health.md",
+      "installPath": "docs/lane-health.md",
+      "origin": "~/.config/opencode/docs/lane-health.md",
+      "sha256": "ddab1fbe504a1ed5ab50101825424a114684158f9cd1d2d6927ef6e59d1de542",
+      "size": 10265,
+      "mode": "666"
+    },
+    {
+      "path": "harness/docs/living-harness.md",
+      "installPath": "docs/living-harness.md",
+      "origin": "~/.config/opencode/docs/living-harness.md",
+      "sha256": "bd34bf77daf8a4bf28c488383de899fdf91bfcf4b1804c0708cdde1edc6ae49b",
+      "size": 47898,
+      "mode": "666"
+    },
+    {
+      "path": "harness/docs/model-availability.md",
+      "installPath": "docs/model-availability.md",
+      "origin": "~/.config/opencode/docs/model-availability.md",
+      "sha256": "929955818d34953832a22b93ec4929d8caf4bc3699be9513f9315930ee24d3c0",
+      "size": 5245,
+      "mode": "666"
+    },
+    {
+      "path": "harness/lib/curator-candidates.js",
+      "installPath": "lib/curator-candidates.js",
+      "origin": "~/.config/opencode/lib/curator-candidates.js",
+      "sha256": "b8450560e0f9ec930ed6cc02321584b3fcb0a53a75c0a9bb0b9a2e25bb88620b",
+      "size": 3221,
+      "mode": "666"
+    },
+    {
+      "path": "harness/lib/curator-ledger.js",
+      "installPath": "lib/curator-ledger.js",
+      "origin": "~/.config/opencode/lib/curator-ledger.js",
+      "sha256": "d6beb11c7d32ab0904a2500bdcd3187b945cd7613c33c9010e35032304554b4f",
+      "size": 10049,
+      "mode": "666"
+    },
+    {
+      "path": "harness/lib/eval-predicate.js",
+      "installPath": "lib/eval-predicate.js",
+      "origin": "~/.config/opencode/lib/eval-predicate.js",
+      "sha256": "86c1e3ce22de9d28660724693976fc8b5fb21f7e6c41f0caaa4dfbf49537111b",
+      "size": 3390,
+      "mode": "666"
+    },
+    {
+      "path": "harness/lib/lane-health.js",
+      "installPath": "lib/lane-health.js",
+      "origin": "~/.config/opencode/lib/lane-health.js",
+      "sha256": "579f114241e4a0ffb90775ac73ecec263d7072c8a445dd55d3e0c7b6c3de61dd",
+      "size": 35646,
+      "mode": "666"
+    },
+    {
+      "path": "harness/lib/subagent-lanes.js",
+      "installPath": "lib/subagent-lanes.js",
+      "origin": "~/.config/opencode/lib/subagent-lanes.js",
+      "sha256": "d222bf780aa160b1b1d5cf1cf60e259435ecb4aebd1ad0abe3c9050ee63dadf9",
+      "size": 19716,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/README.md",
+      "installPath": "mcp/docker-engine/README.md",
+      "origin": "~/.config/opencode/mcp/docker-engine/README.md",
+      "sha256": "1b82d98ac69cf12e8587f23dd42c1336b6fea2c01bbe3d38b64c1d7305905696",
+      "size": 4457,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/lib/actions.js",
+      "installPath": "mcp/docker-engine/lib/actions.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/lib/actions.js",
+      "sha256": "59c82a91fdebc29e396f5ebdf7fc8952341229387d54ca00e304ab271a65f525",
+      "size": 2677,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/lib/cache.js",
+      "installPath": "mcp/docker-engine/lib/cache.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/lib/cache.js",
+      "sha256": "8fe0873d35028b3fb2dc9dabeb1e4ebbdcff20b7f529bc9894e2d8f18d6bbfd5",
+      "size": 878,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/lib/client.js",
+      "installPath": "mcp/docker-engine/lib/client.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/lib/client.js",
+      "sha256": "eeb477456583a4ea2bbc9b9ca80bbd1f0399d468c968261b7db54cb34b6c7583",
+      "size": 4724,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/lib/containers.js",
+      "installPath": "mcp/docker-engine/lib/containers.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/lib/containers.js",
+      "sha256": "06c1045fd7642175578ccb7b8f98011100a6b0caf2eabdc7fd4b3ce8e5cb3d36",
+      "size": 17399,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/lib/disk.js",
+      "installPath": "mcp/docker-engine/lib/disk.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/lib/disk.js",
+      "sha256": "74365ff1473b8e808766dc57dc4f2b35af29fb96f7de6a006ebe832dd07d5e1e",
+      "size": 2439,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/lib/exec.js",
+      "installPath": "mcp/docker-engine/lib/exec.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/lib/exec.js",
+      "sha256": "af1721a477e52366279bab69a493b31263aa94b541b203f9244b50cb26bf5bdf",
+      "size": 661,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/lib/host.js",
+      "installPath": "mcp/docker-engine/lib/host.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/lib/host.js",
+      "sha256": "bf3922da19091cffd40a7e5f00243ec58ed5cad18bdeac64bd98299f251b3f74",
+      "size": 1075,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/lib/kubernetes.js",
+      "installPath": "mcp/docker-engine/lib/kubernetes.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/lib/kubernetes.js",
+      "sha256": "a38d5f0b5947f3fcb6e86f272a041e7ae227d109222f60d09674a366765fa675",
+      "size": 4965,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/lib/normalize.js",
+      "installPath": "mcp/docker-engine/lib/normalize.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/lib/normalize.js",
+      "sha256": "c76cb4655246eaa02dbbe7e6e3f0893a8f4d28884587be0eb851d6d2f7840a1f",
+      "size": 743,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/lib/offline.js",
+      "installPath": "mcp/docker-engine/lib/offline.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/lib/offline.js",
+      "sha256": "a82dbc48cb32ad4fb7b65a57356524cfa64a346075a520dddd67bf5e293e2fcb",
+      "size": 5171,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/lib/repo.js",
+      "installPath": "mcp/docker-engine/lib/repo.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/lib/repo.js",
+      "sha256": "c391e533c5cc45ff3db4af3804253fbb806ad558e3654a9e8fd36d66ee8633b4",
+      "size": 1737,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/lib/state.js",
+      "installPath": "mcp/docker-engine/lib/state.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/lib/state.js",
+      "sha256": "cec0377e27ff8f7c100c0fd92f5b0b2b3680495e6594b78122442252bf5c2ef1",
+      "size": 19614,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/lib/stats.js",
+      "installPath": "mcp/docker-engine/lib/stats.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/lib/stats.js",
+      "sha256": "0dc1f2dfc6f0ce217c2704e425db7a6f3b8ac0d8a80e31f3e7658e4c9fd5cd41",
+      "size": 1017,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/package.json",
+      "installPath": "mcp/docker-engine/package.json",
+      "origin": "~/.config/opencode/mcp/docker-engine/package.json",
+      "sha256": "d9a5bec06955cec43a2a07db5e663f1216312709dddc3bb617a5c2520a101c63",
+      "size": 474,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/server.mjs",
+      "installPath": "mcp/docker-engine/server.mjs",
+      "origin": "~/.config/opencode/mcp/docker-engine/server.mjs",
+      "sha256": "4166d10bfce65a3fd5ffc0133d114e351ef4638f7fe09bf8d06189ba5fb5cbd8",
+      "size": 18931,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/test/actions.test.js",
+      "installPath": "mcp/docker-engine/test/actions.test.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/test/actions.test.js",
+      "sha256": "8b03c308dc3cab2931c2581e91b6dc439be07a60ef8463cee90063cac58c278c",
+      "size": 2935,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/test/backend.test.js",
+      "installPath": "mcp/docker-engine/test/backend.test.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/test/backend.test.js",
+      "sha256": "2c9440d61d3711c5de0fec55a405f387424a5bb8fdb01357257f52dcf91dc3b9",
+      "size": 6021,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/test/containers.test.js",
+      "installPath": "mcp/docker-engine/test/containers.test.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/test/containers.test.js",
+      "sha256": "479d413c1e9a8947ce6cb5976332659a91ef2d41ce8814845ce5b551e0380cb5",
+      "size": 5827,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker-engine/test/mcp.test.js",
+      "installPath": "mcp/docker-engine/test/mcp.test.js",
+      "origin": "~/.config/opencode/mcp/docker-engine/test/mcp.test.js",
+      "sha256": "ebd2582cf8391e315d81614e0e86d22987c409460cfa042bdea54312fcc1d751",
+      "size": 3809,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/docker/facade.mjs",
+      "installPath": "mcp/docker/facade.mjs",
+      "origin": "~/.config/opencode/mcp/docker/facade.mjs",
+      "sha256": "307c7c3a902c55b4ba2077a3b4991061b324f57fe37929eb3f11590ea1105105",
+      "size": 9680,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/hermes-remote/server.py",
+      "installPath": "mcp/hermes-remote/server.py",
+      "origin": "~/.config/opencode/mcp/hermes-remote/server.py",
+      "sha256": "a89981d8d87e790c9848d09afd0427401f6e6900084d06c20870ba6b7dfa42b7",
+      "size": 21576,
+      "mode": "666"
+    },
+    {
+      "path": "harness/mcp/searxng/server.py",
+      "installPath": "mcp/searxng/server.py",
+      "origin": "~/.config/opencode/mcp/searxng/server.py",
+      "sha256": "d152086ba8feea863e902fb55214770992cb609fd9016d87c775e74cfee32e8d",
+      "size": 11884,
+      "mode": "666"
+    },
+    {
+      "path": "harness/plugins/capability-ledger.js",
+      "installPath": "plugins/capability-ledger.js",
+      "origin": "~/.config/opencode/plugins/capability-ledger.js",
+      "sha256": "7bd809fde054d36ada5d728564b10c97b50280d02661ad3ee83b232d0f649454",
+      "size": 30669,
+      "mode": "666"
+    },
+    {
+      "path": "harness/plugins/deepai.js",
+      "installPath": "plugins/deepai.js",
+      "origin": "~/.config/opencode/plugins/deepai.js",
+      "sha256": "1d97f9bfccacde47464427e0a30df53de0881f0974cb2da2b71c5a05212d5ee1",
+      "size": 15268,
+      "mode": "666"
+    },
+    {
+      "path": "harness/plugins/eval.js",
+      "installPath": "plugins/eval.js",
+      "origin": "~/.config/opencode/plugins/eval.js",
+      "sha256": "d5e10684bdede95a0247147c5410565d754ccacdec436d5d1e63323d1bf589f1",
+      "size": 4693,
+      "mode": "666"
+    },
+    {
+      "path": "harness/plugins/factory.js",
+      "installPath": "plugins/factory.js",
+      "origin": "~/.config/opencode/plugins/factory.js",
+      "sha256": "3f9e99e1556c8ab67685e65700a831caa2ed55cc25f2603cc1901d10cc373006",
+      "size": 95234,
+      "mode": "666"
+    },
+    {
+      "path": "harness/plugins/freellmapi.js",
+      "installPath": "plugins/freellmapi.js",
+      "origin": "~/.config/opencode/plugins/freellmapi.js",
+      "sha256": "61f70ebf041e36fbda2b049adad608b13ffe5981938261e93f9a2daf67ada164",
+      "size": 13403,
+      "mode": "666"
+    },
+    {
+      "path": "harness/plugins/lane-health.js",
+      "installPath": "plugins/lane-health.js",
+      "origin": "~/.config/opencode/plugins/lane-health.js",
+      "sha256": "842019f32221853bc8d86ddf736f896248ec6c4b961beff25f019007a95eec67",
+      "size": 16422,
+      "mode": "666"
+    },
+    {
+      "path": "harness/plugins/live-guard.js",
+      "installPath": "plugins/live-guard.js",
+      "origin": "~/.config/opencode/plugins/live-guard.js",
+      "sha256": "692b204b91d77736ee2ba63fe949b9aecf453881fe5c78ce773e41adeaa973ea",
+      "size": 29856,
+      "mode": "666"
+    },
+    {
+      "path": "harness/plugins/memory.js",
+      "installPath": "plugins/memory.js",
+      "origin": "~/.config/opencode/plugins/memory.js",
+      "sha256": "6c942cc46443ac379a0b0ebe2d76028b82bfe111d9fd4c09c84612140de70d86",
+      "size": 28591,
+      "mode": "666"
+    },
+    {
+      "path": "harness/plugins/models.js",
+      "installPath": "plugins/models.js",
+      "origin": "~/.config/opencode/plugins/models.js",
+      "sha256": "f598656ccf2d6335d5ff55e97ec419812e777737e69b3dd5f95ce56981aba2c4",
+      "size": 18938,
+      "mode": "666"
+    },
+    {
+      "path": "harness/plugins/project-guard.js",
+      "installPath": "plugins/project-guard.js",
+      "origin": "~/.config/opencode/plugins/project-guard.js",
+      "sha256": "37cf8315b4b0b0174cd56da989bd313cf2a51b9c97c8767c438716b079b3707f",
+      "size": 4477,
+      "mode": "666"
+    },
+    {
+      "path": "harness/plugins/router.js",
+      "installPath": "plugins/router.js",
+      "origin": "~/.config/opencode/plugins/router.js",
+      "sha256": "0875bdd9fd5252cb2903e67fd90ef5b496244e70e69cb5bfd04fab18538dd40b",
+      "size": 21394,
+      "mode": "666"
+    },
+    {
+      "path": "harness/scripts/check-doc-constants.py",
+      "installPath": "scripts/check-doc-constants.py",
+      "origin": "~/.config/opencode/scripts/check-doc-constants.py",
+      "sha256": "4f3f615cefe028da5ffa6f7e80d3a1eafeb3261b64bbb12c0199142118103c8c",
+      "size": 10600,
+      "mode": "666"
+    },
+    {
+      "path": "harness/scripts/durable-run.py",
+      "installPath": "scripts/durable-run.py",
+      "origin": "~/.config/opencode/scripts/durable-run.py",
+      "sha256": "d3680d8e635a80e26d4e7d0b1f34e68e773aa9ee1235a337f806fc5af72c1157",
+      "size": 13232,
+      "mode": "666"
+    },
+    {
+      "path": "harness/scripts/eval_mine.py",
+      "installPath": "scripts/eval_mine.py",
+      "origin": "~/.config/opencode/scripts/eval_mine.py",
+      "sha256": "4e13ae7cb0a0ef1d228d5d1ea8f29ccaeb56ca7e788cf5ded153780887b5b0da",
+      "size": 11205,
+      "mode": "666"
+    },
+    {
+      "path": "harness/scripts/harness-audit.py",
+      "installPath": "scripts/harness-audit.py",
+      "origin": "~/.config/opencode/scripts/harness-audit.py",
+      "sha256": "1e5030af96f040b92ef4c73476cf9035014a7cd5c1bbdc89f26dc85d361242b9",
+      "size": 7621,
+      "mode": "666"
+    },
+    {
+      "path": "harness/scripts/harness-drift.py",
+      "installPath": "scripts/harness-drift.py",
+      "origin": "~/.config/opencode/scripts/harness-drift.py",
+      "sha256": "95fde0772a99ce983acc18ab808bedfcc63e21f69ab44ed5ad399ca82a56b1a2",
+      "size": 11033,
+      "mode": "666"
+    },
+    {
+      "path": "harness/scripts/install-lane-tasks.ps1",
+      "installPath": "scripts/install-lane-tasks.ps1",
+      "origin": "~/.config/opencode/scripts/install-lane-tasks.ps1",
+      "sha256": "5ecdc63b8d1235be23fbfed85a70b68926f588ea176d635d9466dca6e5ed66ba",
+      "size": 3439,
+      "mode": "666"
+    },
+    {
+      "path": "harness/scripts/lane-daily-check.py",
+      "installPath": "scripts/lane-daily-check.py",
+      "origin": "~/.config/opencode/scripts/lane-daily-check.py",
+      "sha256": "dd1e4fc42ee584d0887f2f9cdb7c438fd5067b977f6f6a162a4b3a95f812b0b1",
+      "size": 18387,
+      "mode": "666"
+    },
+    {
+      "path": "harness/scripts/lane-report.py",
+      "installPath": "scripts/lane-report.py",
+      "origin": "~/.config/opencode/scripts/lane-report.py",
+      "sha256": "3e757b54e89023f0141903a049e4b60af081408c2673335861a262356d7ab4df",
+      "size": 33413,
+      "mode": "666"
+    },
+    {
+      "path": "harness/scripts/lane-watch.py",
+      "installPath": "scripts/lane-watch.py",
+      "origin": "~/.config/opencode/scripts/lane-watch.py",
+      "sha256": "c227ee36e714fcb89f39ba1e6db055bdd3af698e5fc192d7839fb8267a216894",
+      "size": 31329,
+      "mode": "666"
+    },
+    {
+      "path": "harness/scripts/ledger-proof.mjs",
+      "installPath": "scripts/ledger-proof.mjs",
+      "origin": "~/.config/opencode/scripts/ledger-proof.mjs",
+      "sha256": "0322fe073d139b0aece5628c1ff2e72ad1e3372822f51f2143817b571775c9c2",
+      "size": 5386,
+      "mode": "666"
+    },
+    {
+      "path": "harness/scripts/model-availability.py",
+      "installPath": "scripts/model-availability.py",
+      "origin": "~/.config/opencode/scripts/model-availability.py",
+      "sha256": "882714d6cbd9fd6aa9d4094a405dbb3f1179796b176c2d77368db96b447fadf0",
+      "size": 27119,
+      "mode": "666"
+    },
+    {
+      "path": "harness/scripts/sync-providers.py",
+      "installPath": "scripts/sync-providers.py",
+      "origin": "~/.config/opencode/scripts/sync-providers.py",
+      "sha256": "d27d1300067c13d9592673a2261562d8a4aae9968c2ffe700dff7c44bf87d348",
+      "size": 8689,
+      "mode": "666"
+    },
+    {
+      "path": "harness/scripts/transcribe.py",
+      "installPath": "scripts/transcribe.py",
+      "origin": "~/.config/opencode/scripts/transcribe.py",
+      "sha256": "5964bb52b95f8a263d3e95abd798ab1670aabbdd2588f6cccd6683073328ba2c",
+      "size": 10196,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Browser/tab-hygiene/SKILL.md",
+      "installPath": "skills/Browser/tab-hygiene/SKILL.md",
+      "origin": "~/.config/opencode/skills/Browser/tab-hygiene/SKILL.md",
+      "sha256": "ac5e00095878b8fc6bdc8b80bcad86428d98e86d325a29ef7aaa6fe8d1172f94",
+      "size": 2730,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Design/offline-first-ui/SKILL.md",
+      "installPath": "skills/Design/offline-first-ui/SKILL.md",
+      "origin": "~/.config/opencode/skills/Design/offline-first-ui/SKILL.md",
+      "sha256": "8612640803bc5a28d1c42ed1b9796c2f98e6cdbdaaccb72276e16d243e19efed",
+      "size": 7737,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Design/offline-first-ui/references/offline-state-machine.md",
+      "installPath": "skills/Design/offline-first-ui/references/offline-state-machine.md",
+      "origin": "~/.config/opencode/skills/Design/offline-first-ui/references/offline-state-machine.md",
+      "sha256": "f0792a7756f6ebfb4881e54966fa3cf5aa124b133c4b740863cf027c9911736a",
+      "size": 9342,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Design/offline-first-ui/references/provenance.md",
+      "installPath": "skills/Design/offline-first-ui/references/provenance.md",
+      "origin": "~/.config/opencode/skills/Design/offline-first-ui/references/provenance.md",
+      "sha256": "a867ea033d846517847ce1dfc4a75dcf804699f199a09a7543c264f592a0e6da",
+      "size": 7079,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Design/offline-first-ui/references/ui-status-patterns.md",
+      "installPath": "skills/Design/offline-first-ui/references/ui-status-patterns.md",
+      "origin": "~/.config/opencode/skills/Design/offline-first-ui/references/ui-status-patterns.md",
+      "sha256": "2c500b313cd433e0e474fe97c368b91c9a6be92d01677d53e1d5b26d4decadc5",
+      "size": 11359,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Design/offline-first-ui/references/verification-without-a-daemon.md",
+      "installPath": "skills/Design/offline-first-ui/references/verification-without-a-daemon.md",
+      "origin": "~/.config/opencode/skills/Design/offline-first-ui/references/verification-without-a-daemon.md",
+      "sha256": "a14c30c17875749c10905607c14d7091048af0fd7e27fd0391b9d056f5165e54",
+      "size": 15099,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Design/ui-ux-design/SKILL.md",
+      "installPath": "skills/Design/ui-ux-design/SKILL.md",
+      "origin": "~/.config/opencode/skills/Design/ui-ux-design/SKILL.md",
+      "sha256": "3f4ac05f9e7d44017dbb8fcb62451f2ae17380883caed7647418d806724c0dd4",
+      "size": 9952,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Design/ui-ux-design/references/checklist.md",
+      "installPath": "skills/Design/ui-ux-design/references/checklist.md",
+      "origin": "~/.config/opencode/skills/Design/ui-ux-design/references/checklist.md",
+      "sha256": "a4c1b3c85227c473640e40187544c10eb4316fa972dc29b786d8b92b45206094",
+      "size": 2014,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Design/ui-ux-design/references/components.md",
+      "installPath": "skills/Design/ui-ux-design/references/components.md",
+      "origin": "~/.config/opencode/skills/Design/ui-ux-design/references/components.md",
+      "sha256": "02681cf7e221e838c1450ac2441e047dfad0f60399f701c66a79e3e1db521765",
+      "size": 10543,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Design/ui-ux-design/references/motion.md",
+      "installPath": "skills/Design/ui-ux-design/references/motion.md",
+      "origin": "~/.config/opencode/skills/Design/ui-ux-design/references/motion.md",
+      "sha256": "ff4e98da9c9933cc2919bff66530bf69076934a114a5112855f7a1c7cdd210f0",
+      "size": 4652,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Design/ui-ux-design/references/palette.md",
+      "installPath": "skills/Design/ui-ux-design/references/palette.md",
+      "origin": "~/.config/opencode/skills/Design/ui-ux-design/references/palette.md",
+      "sha256": "269ef27ce0c299831c34cc3bde47940fa8cd0e7f4f3d1f0c96382404614b1348",
+      "size": 5855,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Design/ui-ux-design/references/provenance.md",
+      "installPath": "skills/Design/ui-ux-design/references/provenance.md",
+      "origin": "~/.config/opencode/skills/Design/ui-ux-design/references/provenance.md",
+      "sha256": "d2170147bad8925a530058e7fee8b66f6dcc8ca5e2cc302ef3ab33e392ac9efb",
+      "size": 2292,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Design/ui-ux-design/references/type-space.md",
+      "installPath": "skills/Design/ui-ux-design/references/type-space.md",
+      "origin": "~/.config/opencode/skills/Design/ui-ux-design/references/type-space.md",
+      "sha256": "0314791def58bad6b9171ec76846f2f487fc5f805bdf1ed832bbae9430fb1e5c",
+      "size": 3456,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Infra/Docker/SKILL.md",
+      "installPath": "skills/Infra/Docker/SKILL.md",
+      "origin": "~/.config/opencode/skills/Infra/Docker/SKILL.md",
+      "sha256": "afd27457a44e88ac3f4d834dfbbc8cb5525260e7051ee9c9bfdbc62af5a210ef",
+      "size": 11563,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Infra/Docker/references/cleanup.md",
+      "installPath": "skills/Infra/Docker/references/cleanup.md",
+      "origin": "~/.config/opencode/skills/Infra/Docker/references/cleanup.md",
+      "sha256": "664a8e4d081035f326d1110ac59f40fb1a8bb21932e6edbbc183ff6cacfc0256",
+      "size": 3854,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Infra/Docker/references/compose.md",
+      "installPath": "skills/Infra/Docker/references/compose.md",
+      "origin": "~/.config/opencode/skills/Infra/Docker/references/compose.md",
+      "sha256": "4ea0fcf744a343b44ed75fab8ca29ec78d110f32bb43737cec6095052982818c",
+      "size": 4432,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Infra/Docker/references/docker-mcp.md",
+      "installPath": "skills/Infra/Docker/references/docker-mcp.md",
+      "origin": "~/.config/opencode/skills/Infra/Docker/references/docker-mcp.md",
+      "sha256": "167dc7891ae54d5e77c050a3ddacd67f2f5602014cdbc3c145174eea8d024ec5",
+      "size": 9928,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Infra/Docker/references/engine-api.md",
+      "installPath": "skills/Infra/Docker/references/engine-api.md",
+      "origin": "~/.config/opencode/skills/Infra/Docker/references/engine-api.md",
+      "sha256": "bed83288c6ff5b3ab2d09f15b6134eebd6f6553a1ccb98a7ad2aa29c657ef418",
+      "size": 12170,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Infra/Docker/references/kubernetes-kind.md",
+      "installPath": "skills/Infra/Docker/references/kubernetes-kind.md",
+      "origin": "~/.config/opencode/skills/Infra/Docker/references/kubernetes-kind.md",
+      "sha256": "264a9258bad527553401bf13ee4545544377e60967b12a2ecc31128d7acbe4f3",
+      "size": 4854,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Infra/Docker/references/manifests.md",
+      "installPath": "skills/Infra/Docker/references/manifests.md",
+      "origin": "~/.config/opencode/skills/Infra/Docker/references/manifests.md",
+      "sha256": "fb7eba5909d8635082f79e7ccffd7000d4df664a750391942b98355334135bae",
+      "size": 4483,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Infra/Docker/references/troubleshooting.md",
+      "installPath": "skills/Infra/Docker/references/troubleshooting.md",
+      "origin": "~/.config/opencode/skills/Infra/Docker/references/troubleshooting.md",
+      "sha256": "57d25b49ab925d787148741bec76703de2cbaf9c045f3915f3dfdbec84964ba0",
+      "size": 7643,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Infra/Docker/references/wsl2-memory.md",
+      "installPath": "skills/Infra/Docker/references/wsl2-memory.md",
+      "origin": "~/.config/opencode/skills/Infra/Docker/references/wsl2-memory.md",
+      "sha256": "46c27988023f3fe67202ded7afa6b132d2c4abdd9bf789b10dc8147740dd6dec",
+      "size": 3931,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Quality/capability-failure-protocol/SKILL.md",
+      "installPath": "skills/Quality/capability-failure-protocol/SKILL.md",
+      "origin": "~/.config/opencode/skills/Quality/capability-failure-protocol/SKILL.md",
+      "sha256": "2371fcd66490ecc399ed723507dfa0cdf3a1a006d65dba7ee3733e43e85777ae",
+      "size": 4540,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Quality/standards-gate/SKILL.md",
+      "installPath": "skills/Quality/standards-gate/SKILL.md",
+      "origin": "~/.config/opencode/skills/Quality/standards-gate/SKILL.md",
+      "sha256": "82f585ad91e25e530cfbbda196059058ffbd4f7cbfb5353c81060ef5229a5f0e",
+      "size": 4502,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Research/graphify/SKILL.md",
+      "installPath": "skills/Research/graphify/SKILL.md",
+      "origin": "~/.config/opencode/skills/Research/graphify/SKILL.md",
+      "sha256": "22e02a417499af1ea354b2c1c88d15a9b6cb1af0d74a61e96aadefb4800f88bf",
+      "size": 3499,
+      "mode": "666"
+    },
+    {
+      "path": "harness/skills/Research/searxng/SKILL.md",
+      "installPath": "skills/Research/searxng/SKILL.md",
+      "origin": "~/.config/opencode/skills/Research/searxng/SKILL.md",
+      "sha256": "1aa81bb9c95281a462103ed06862f02391c4b91673c19a654a4c0b54946286a9",
+      "size": 2642,
+      "mode": "666"
+    },
+    {
+      "path": "harness/tests/capability-ledger.test.mjs",
+      "installPath": "tests/capability-ledger.test.mjs",
+      "origin": "~/.config/opencode/tests/capability-ledger.test.mjs",
+      "sha256": "01c26de9cc4ab5f5d9e9751d61b4172306c61c68a3d8366700fc83aa6ae14ee3",
+      "size": 8947,
+      "mode": "666"
+    },
+    {
+      "path": "harness/tests/curator-candidates.test.mjs",
+      "installPath": "tests/curator-candidates.test.mjs",
+      "origin": "~/.config/opencode/tests/curator-candidates.test.mjs",
+      "sha256": "f88182d0332365116e37326d3b8a6975dcadcfa5996920704f08f623303632af",
+      "size": 2656,
+      "mode": "666"
+    },
+    {
+      "path": "harness/tests/curator-rollback.test.mjs",
+      "installPath": "tests/curator-rollback.test.mjs",
+      "origin": "~/.config/opencode/tests/curator-rollback.test.mjs",
+      "sha256": "050eb4309d05349b05719b0e14ce5deddc38a2a53831ab4fc99256b9d4f0f742",
+      "size": 5050,
+      "mode": "666"
+    },
+    {
+      "path": "harness/tests/eval-corpus.test.mjs",
+      "installPath": "tests/eval-corpus.test.mjs",
+      "origin": "~/.config/opencode/tests/eval-corpus.test.mjs",
+      "sha256": "b03edef260d039d165af052149ec3be0fef289a6985b95c777bd7035cf6d5225",
+      "size": 3152,
+      "mode": "666"
+    },
+    {
+      "path": "harness/tests/lane-daily-check.test.py",
+      "installPath": "tests/lane-daily-check.test.py",
+      "origin": "~/.config/opencode/tests/lane-daily-check.test.py",
+      "sha256": "248a1ef8cbbe1c1b1475534969d45aecf60aceee4f93342a5c0a5ef6454c50f9",
+      "size": 11522,
+      "mode": "666"
+    },
+    {
+      "path": "harness/tests/lane-health.test.mjs",
+      "installPath": "tests/lane-health.test.mjs",
+      "origin": "~/.config/opencode/tests/lane-health.test.mjs",
+      "sha256": "90f0f718e602e7c255842b0dfca7f9e919188778948b4dfb369a8d59742f00d7",
+      "size": 44447,
+      "mode": "666"
+    },
+    {
+      "path": "harness/tests/lane-watch.test.py",
+      "installPath": "tests/lane-watch.test.py",
+      "origin": "~/.config/opencode/tests/lane-watch.test.py",
+      "sha256": "1796a22c18a00014bcb5910e86f6fe65c38876ca20e34b573072e91c7345e763",
+      "size": 16224,
+      "mode": "666"
+    },
+    {
+      "path": "harness/tests/live-guard.test.mjs",
+      "installPath": "tests/live-guard.test.mjs",
+      "origin": "~/.config/opencode/tests/live-guard.test.mjs",
+      "sha256": "1ed1bd2f0e91716f26bb8756303518b530765eb0fb05552507212e3f367eaf03",
+      "size": 17842,
+      "mode": "666"
+    },
+    {
+      "path": "harness/tests/subagent-lanes.test.mjs",
+      "installPath": "tests/subagent-lanes.test.mjs",
+      "origin": "~/.config/opencode/tests/subagent-lanes.test.mjs",
+      "sha256": "8a013154407b2bfb29e40768ad8cb0c273a4e7420627942b4308145130c9b7dc",
+      "size": 17474,
+      "mode": "666"
+    },
+    {
+      "path": "templates/opencode.jsonc.template",
+      "installPath": "opencode.jsonc",
+      "origin": "~/.config/opencode/opencode.jsonc",
+      "sha256": "13a500786a7caabf155c361a6eb112d48ccbb570bad2c0b81b027fcc17a91032",
+      "size": 16886,
+      "mode": "666"
+    }
+  ],
+  "vendorFiles": 101,
+  "installRoots": [
+    "agents",
+    "docs",
+    "lib",
+    "mcp",
+    "opencode.jsonc",
+    "plugins",
+    "scripts",
+    "skills",
+    "tests"
+  ]
+}

@@ -1,0 +1,26 @@
+SOURCE INTEGRITY CHECK (read-only harness source)
+source: <HOME>/.config/opencode (paths relative to source root)
+
+Part A - real source tree before/after `node tools/vendor.mjs`
+files before: 297
+files after:  297
+aggregate sha256 before: 557b0aa2eca384210b58ae572d98dce6feaa63335b427d685801e8e252e15903
+aggregate sha256 after:  557b0aa2eca384210b58ae572d98dce6feaa63335b427d685801e8e252e15903
+changed: 0, added: 0, removed: 0
+unchanged files: 297 of 297
+changed outside runtime dirs (state|curator|memory|models): none
+note: state/live/* files are written by the running agent runtime itself; they are
+excluded from vendoring and are never written by tools/vendor.mjs (which only reads the source).
+RESULT: all files under <HOME>/.config/opencode unchanged (same sha256 set) before vs after the run: true
+
+Part B - pipeline read-only proof on a controlled copy of the source
+copy: 297 files at a temp path
+aggregate sha256 before: 557b0aa2eca384210b58ae572d98dce6feaa63335b427d685801e8e252e15903
+aggregate sha256 after:  557b0aa2eca384210b58ae572d98dce6feaa63335b427d685801e8e252e15903
+changed: 0, added: 0, removed: 0
+RESULT (pipeline): all files in the source copy unchanged (same sha256 set) across a full vendor run: true
+
+Part C - vendor idempotency
+vendor tree aggregate sha256 before: 47dd34f0dc924149d548944b1f1839182f05a7f5067d7dd78e632db3a42b6827
+vendor tree aggregate sha256 after:  47dd34f0dc924149d548944b1f1839182f05a7f5067d7dd78e632db3a42b6827
+RESULT (idempotent): vendor tree byte-identical across runs (manifest generatedAt excluded): true

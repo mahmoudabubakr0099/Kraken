@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Living Harness - self-assessment brief</title>
+<style>
+:root{
+  --bg:#05060b; --panel:#0a0d15; --card:#0f131c; --inset:#070910;
+  --text:#f4f6fb; --text2:#a9b2c4; --muted:#7e89a0;
+  --line:#1b2130; --line2:#2a3247;
+  --blue:#4d8dff; --link:#7fb0ff; --red:#ff3d5e; --magenta:#d946ef;
+  --ok:#2ed47f; --warn:#f0b429; --bad:#ff6b84;
+  --mono:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --r:10px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text2);font:400 15px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:8px;background:var(--card);color:var(--text);padding:8px 14px;border:1px solid var(--line2);z-index:100}
+.skip:focus{left:8px}
+.shell{display:grid;grid-template-columns:282px minmax(0,1fr);max-width:1440px;margin:0 auto}
+.toc{position:sticky;top:0;align-self:start;height:100dvh;overflow-y:auto;border-right:1px solid var(--line);padding:26px 18px 26px 24px;background:var(--panel);z-index:20}
+.toc-head{font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:0 6px 14px}
+.toc nav ol{list-style:none;margin:0;padding:0}
+.toc nav li{margin:0}
+.toc nav a{display:flex;gap:10px;align-items:baseline;padding:7px 8px;border-radius:6px;color:var(--text2);font-size:13.5px;line-height:1.3}
+.toc nav a:hover{background:var(--card);color:var(--text);text-decoration:none}
+.toc nav a span{font:600 10.5px/1 var(--mono);color:var(--muted);min-width:18px}
+.toc nav a.status-link{border-top:1px solid var(--line);margin-top:10px;padding-top:12px}
+.toc-foot{margin-top:20px;padding:12px 6px 0;border-top:1px solid var(--line);font-size:11.5px;line-height:1.5;color:var(--muted)}
+main{min-width:0;padding:44px 56px 120px}
+.masthead{border-bottom:1px solid var(--line);padding-bottom:30px;margin-bottom:8px}
+.kicker{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin:0 0 14px}
+h1{font:600 38px/1.12 var(--sans);letter-spacing:-.02em;color:var(--text);margin:0 0 14px;max-width:20ch}
+.lede{font-size:16.5px;line-height:1.55;color:var(--text2);max-width:70ch;margin:0 0 26px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+.stat b{display:block;font:300 30px/1.05 var(--sans);color:var(--text);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stat span{display:block;margin-top:7px;font:600 10.5px/1.3 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+section{padding-top:52px}
+h2{display:flex;align-items:baseline;gap:14px;font:600 24px/1.25 var(--sans);color:var(--text);margin:0 0 6px;letter-spacing:-.01em;scroll-margin-top:18px}
+h2 .num{font:600 12px/1 var(--mono);color:var(--blue);letter-spacing:.04em}
+h3{font:600 15.5px/1.4 var(--sans);color:var(--text);margin:30px 0 8px}
+h4{font:600 12px/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:24px 0 8px}
+p{max-width:74ch;margin:0 0 14px}
+ul,ol{max-width:74ch;margin:0 0 16px;padding-left:22px}
+li{margin:0 0 8px}
+code{font:400 12.5px/1.45 var(--mono);background:var(--inset);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:#cfd6e6;overflow-wrap:anywhere}
+pre{font:400 12.5px/1.5 var(--mono);background:var(--inset);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;overflow-x:auto;color:#cfd6e6;margin:0 0 18px;max-width:100%}
+pre code{background:none;border:0;padding:0;font-size:12.5px}
+.ev{background:var(--inset);border-left:2px solid var(--line2);border-radius:0 8px 8px 0;padding:12px 16px;margin:0 0 18px;font-size:13.5px;color:var(--text2);max-width:84ch}
+.ev b{color:var(--text)}
+.src{font-size:12px;line-height:1.6;color:var(--muted);border-top:1px solid var(--line);padding-top:12px;margin-top:26px;max-width:none}
+.src code{font-size:11.5px;background:none;border:0;padding:0;color:var(--muted)}
+.tablewrap{overflow-x:auto;margin:0 0 20px;border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5;background:var(--panel)}
+th{font:600 10.5px/1.3 var(--sans);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left;padding:11px 14px;background:var(--card);border-bottom:1px solid var(--line2);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--text2)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td code{font-size:11.8px}
+.badge{display:inline-flex;align-items:center;gap:7px;height:23px;padding:0 9px;border-radius:999px;border:1px solid;font:600 10px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:none}
+.built{color:var(--ok);border-color:rgba(46,212,127,.35);background:rgba(46,212,127,.07)}
+.partial{color:var(--warn);border-color:rgba(240,180,41,.35);background:rgba(240,180,41,.07)}
+.notbuilt{color:var(--bad);border-color:rgba(255,107,132,.35);background:rgba(255,107,132,.07)}
+.pill{display:inline-block;font:600 10.5px/1 var(--mono);padding:4px 7px;border:1px solid var(--line2);border-radius:5px;color:var(--text2);background:var(--inset)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:100%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.card h4{margin-top:0}
+.card p{font-size:13.5px;margin-bottom:8px;max-width:none}
+.card ul{font-size:13.5px;margin-bottom:0;padding-left:18px}
+.principle{counter-reset:none;list-style:none;padding-left:0;max-width:78ch}
+.principle li{position:relative;padding:0 0 14px 46px;margin:0;border-bottom:1px solid var(--line)}
+.principle li:last-child{border-bottom:0}
+.principle li b.n{position:absolute;left:0;top:0;font:600 12px/1.6 var(--mono);color:var(--blue);width:32px}
+.principle li strong{color:var(--text);display:block;font-weight:600;margin-bottom:2px}
+.principle li em{font-style:normal;color:var(--muted);font-size:12.5px}
+.tag{display:inline-block;font:600 10px/1 var(--mono);letter-spacing:.04em;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:3px 6px;margin-left:6px}
+hr{border:0;border-top:1px solid var(--line);margin:34px 0}
+.foot{padding-top:26px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;margin-top:60px}
+.note{font-size:13px;color:var(--muted);max-width:74ch}
+@media (max-width:1080px){main{padding:36px 32px 96px}}
+@media (max-width:900px){
+  .shell{display:block}
+  .toc{position:sticky;top:0;height:auto;max-height:44vh;border-right:0;border-bottom:1px solid var(--line2);padding:12px 16px}
+  .toc-head{padding-bottom:8px}
+  .toc nav ol{display:flex;flex-wrap:wrap;gap:2px 8px}
+  .toc nav a{padding:4px 6px;font-size:12px}
+  .toc nav a span{display:none}
+  .toc-foot{display:none}
+  main{padding:26px 18px 80px}
+  h1{font-size:30px}
+  .grid2{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#s1">Skip to content</a>
+<div class="shell">
+
+<aside class="toc" aria-label="Table of contents">
+  <div class="toc-head">Contents</div>
+  <nav>
+    <ol>
+      <li><a href="#s1"><span>01</span>What the harness measures</a></li>
+      <li><a href="#s2"><span>02</span>Evidence base and what it rules out</a></li>
+      <li><a href="#s3"><span>03</span>The ten design principles</a></li>
+      <li><a href="#s4"><span>04</span>Architecture A / B / C / D</a></li>
+      <li><a href="#s5"><span>05</span>Capability surface today</a></li>
+      <li><a href="#s6"><span>06</span>Free models and the router</a></li>
+      <li><a href="#s7"><span>07</span>Memory layers and scoping</a></li>
+      <li><a href="#s8"><span>08</span>Live guard and delegation metrics</a></li>
+      <li><a href="#s9"><span>09</span>Defects, corrections, open questions</a></li>
+      <li><a href="#s10"><span>10</span>Weakest links</a></li>
+      <li><a class="status-link" href="#status"><span>--</span>Status table</a></li>
+    </ol>
+  </nav>
+  <div class="toc-foot">
+    Built 2026-12-07 from files on this machine.<br>
+    10 plugins, 252,778 bytes.<br>
+    No external requests.
+  </div>
+</aside>
+
+<main>
+
+<header class="masthead">
+  <p class="kicker">Self-assessment, not a pitch</p>
+  <h1>The Living Harness</h1>
+  <p class="lede">A maintenance layer around an agent's capability surface: it reconciles what is declared against what actually loads, records failures as signal, gates any authoring behind evidence, and measures the agent's own compliance per task. The point is not to generate skills. The point is to stop believing things about itself that are not true.</p>
+  <div class="stats">
+    <div class="stat"><b>10</b><span>loadable skills, 0 drift</span></div>
+    <div class="stat"><b>5 / 9</b><span>MCP enabled / catalogued</span></div>
+    <div class="stat"><b>31 + 9</b><span>inbox + ledger records</span></div>
+    <div class="stat"><b>40 / 40</b><span>eval cases passing</span></div>
+    <div class="stat"><b>326</b><span>gateway models, 112 available</span></div>
+  </div>
+</header>
+
+<!-- ============================================================ 1 -->
+<section id="s1">
+  <h2><span class="num">01</span> What the harness is, and the problem it measures</h2>
+  <p>The harness wraps four things that an agent claims to have: skills, MCP servers, plugins and named agents. Its job is to keep the claim equal to the fact. It does not write skills from conversation, and the evidence below is the reason.</p>
+  <p>Two failure modes motivated it, both measured on this install.</p>
+
+  <h3>1.1 Declared is not loadable</h3>
+  <p>On 2026-12-06 the skill store held 21 entries marked <code>enabled</code>. Only 9 of them could actually load in a global session: one path did not exist, 13 were scoped to a single project, and 2 loadable skills were missing from the store entirely. The field meant "someone wrote this row", not "the agent can use this".</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Signal</th><th class="num">2026-12-06</th><th class="num">2026-12-07</th><th>Where measured</th></tr></thead>
+      <tbody>
+        <tr><td>Skill-store entries</td><td class="num">21</td><td class="num">23</td><td><code>factory/stores/skill-store.json</code></td></tr>
+        <tr><td>Entries marked enabled</td><td class="num">21</td><td class="num">10</td><td>same file</td></tr>
+        <tr><td>Enabled entries whose path is missing</td><td class="num">1</td><td class="num">0</td><td>same file</td></tr>
+        <tr><td>Loadable in a global session</td><td class="num">9</td><td class="num">10</td><td><code>state/effective-capabilities-7fefba45.json</code></td></tr>
+        <tr><td>Drift: declared but unloadable</td><td class="num">14</td><td class="num">0</td><td>same file, recomputed 21:32:50Z</td></tr>
+        <tr><td>Drift: loadable but undeclared</td><td class="num">2</td><td class="num">0</td><td>same file</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">The 2026-12-06 column is the pre-repair record carried from the previous revision of this brief; it cannot be re-measured now that the repair is done. The 2026-12-07 column was recomputed by <code>computeCapabilities(null)</code> this session at 21:29:09Z and saved by the hook at 21:32:50Z.</p>
+  <p>The repair removed the dead <code>browse</code> row, scoped 13 <code>blender-*</code> entries to their project, and registered <code>standards-gate</code> and <code>tab-hygiene</code>. The store now reads 23 entries / 10 enabled, with 0 missing paths.</p>
+
+  <h3>1.2 A capability that fails after claiming success</h3>
+  <p><code>searxng_search</code> returned HTTP 200 and then crashed on <code>'charmap' codec can't encode characters</code>, because the MCP server wrote non-ASCII JSON through a cp1252 stdout. Web research was silently degraded for an unknown period. A capability that answers "OK" and then fails is worse than an absent one, because nothing notices.</p>
+  <p>Fixed by writing UTF-8 bytes to <code>sys.stdout.buffer</code> and reading <code>sys.stdin.buffer</code>. The proof was a CJK and an accented query round-tripping under <code>PYTHONIOENCODING=cp437</code> with <code>isError=False</code> and no <code>charmap</code> in stderr.</p>
+
+  <h3>1.3 What it costs</h3>
+  <p>Per turn the reconciler costs a handful of <code>readdir</code> calls and one JSON read; no model call. Per chat task, zero or one appended JSON line. The expensive work (authoring) is opt-in and currently not built. The full design record is 667 lines / 47,914 bytes in <code>docs/living-harness.md</code>.</p>
+  <p class="src">Sources: <code>docs/living-harness.md</code> sections 1-2, 7; <code>factory/stores/skill-store.json</code>; <code>state/effective-capabilities-7fefba45.json</code>; <code>mcp/searxng/server.py</code>.</p>
+</section>
+
+<!-- ============================================================ 2 -->
+<section id="s2">
+  <h2><span class="num">02</span> The evidence base, and what it rules out</h2>
+  <p>The design is not derived from taste. Each load-bearing decision traces to a measured result, mostly from the research pass over arXiv and primary specifications. Section 2 of the design doc was re-verified on 2026-12-07: 16 claims were checked against primary sources, 0 numbers changed, and 5 claims were marked unverified. The doc carries 14 <code>[V]</code> and 16 <code>[I]</code> markers across its section 2 (lines 35-96).</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Finding</th><th>Number</th><th>State</th><th>What it forced here</th></tr></thead>
+      <tbody>
+        <tr><td>Skills authored from conversation, without an executed trajectory</td><td>-15 pp</td><td><span class="tag">[I]</span></td><td>No free-form skill generation; author only from a run (principle 3)</td></tr>
+        <tr><td>Structured patch vs whole-file rewrite</td><td>-95.6% tokens</td><td><span class="tag">[V]</span></td><td>Patch-only gate planned (step 7, not built)</td></tr>
+        <tr><td>Admission rate of candidate improvements</td><td>2.4 / 87</td><td><span class="tag">[I]</span></td><td>Admission is rare by default; "no change" is the normal answer</td></tr>
+        <tr><td>Protected regression set with vs without replay</td><td>64/64 vs 56/64</td><td><span class="tag">[V]</span></td><td>Every edit replays a protected set before adoption</td></tr>
+        <tr><td>Small focused skills vs large exhaustive ones</td><td>+13 to +24 pp</td><td><span class="tag">[I]</span></td><td>Max 3 modules per skill; prune never-correct entries</td></tr>
+        <tr><td>Skill selector accuracy, maintained or not</td><td>~43%</td><td><span class="tag">[I]</span></td><td>The binding constraint is catalog size, roughly 15 global skills</td></tr>
+        <tr><td>Pure hourly cadence self-maintenance</td><td>-15 points</td><td><span class="tag">[I]</span></td><td>Event-driven, never clock-driven (principle 9)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Hermes v0.23.6 supplied the maintenance shape, read from source rather than docs: deterministic aging (always on) split from LLM consolidation (off by default); archive, never delete; provenance declared as a permission bit; read-before-write; and a three-way check of what the model says it did against its actual tool calls.</p>
+
+  <div class="ev"><b>What the 2026-12-07 re-check could not source.</b> Five claims are marked <code>[I]</code> and must not be quoted as established: (1) the "-15 pp after 30 rewrite rounds" claim, whose closest located source reports +19.9 pp instead; (2) the "2.4 of 87 admitted" admission rate, where the nearest located gate reports 52 of 85; (3) the ~43% metadata-only selection accuracy and the "+13 to +24 pp" pruning gain; (4) details of the MCP registry (preview status was re-confirmed, but "metadata only / delegated scanning / not for direct host consumption" and exact-version enforcement could not be loaded); (5) part of the attack taxonomy: tool poisoning and confused deputy are sourced, while rug pull, tool shadowing and <code>tools/list_changed</code> hijack remain secondary-source only.</div>
+
+  <h3>What the evidence rules out</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Not built</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Agent writes new skills from conversation</td><td>-15 pp (unverified); a skill without a run is a guess</td></tr>
+        <tr><td>Whole-file skill regeneration</td><td>Context collapse; ACE exists to avoid it</td></tr>
+        <tr><td>Hourly cron self-maintenance</td><td>The one pure-cadence experiment lost 15 points (unverified)</td></tr>
+        <tr><td>Auto-add MCP servers from a registry</td><td>Registry is preview; scanning is delegated; rug-pull is documented</td></tr>
+        <tr><td>Automatic store repair</td><td>Destroys the drift trail that is the diagnostic</td></tr>
+        <tr><td>Embedding-based dedupe</td><td>Text-list prior art is cheaper; embeddings go stale and add a dependency</td></tr>
+        <tr><td>Auto-delete of anything</td><td>Archive only, always</td></tr>
+        <tr><td>"Skills created" as success</td><td>Counts consolidation artifacts, not value</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ev"><b>Honest caveat.</b> The SOTA pass ran while SearXNG was broken and used the arXiv API as its search engine. Vendor and practitioner writing is therefore under-sampled. SearXNG has a live success record at 2026-12-07T21:02:18Z, but the re-run of section 2 is still open question 5 in the design doc.</div>
+  <p class="src">Sources: <code>docs/living-harness.md</code> sections 2 (lines 35-96), 5, 8; Hermes v0.23.6 source on this machine. Access date 2026-12-07.</p>
+</section>
+
+<!-- ============================================================ 3 -->
+<section id="s3">
+  <h2><span class="num">03</span> The ten design principles</h2>
+  <p>Non-negotiable in the sense that each one has a failed experiment or a measured number behind it. The tag names where the principle came from.</p>
+  <ol class="principle">
+    <li><b class="n">01</b><strong>Belief must be compared to reality.</strong><span class="tag">drift + selector accuracy</span>Never act on a capability record without verifying it loads in the current scope.</li>
+    <li><b class="n">02</b><strong>Deterministic before intelligent.</strong><span class="tag">Hermes stage 1</span>Anything computable without a model runs without one, always, for free.</li>
+    <li><b class="n">03</b><strong>Author only from a run.</strong><span class="tag">-15 pp</span>No skill text from the model's prior. A candidate needs an executed trajectory, a failure, or an environment change.</li>
+    <li><b class="n">04</b><strong>Patch, never rewrite.</strong><span class="tag">-95.6% tokens</span>Structured incremental edits only; whole-file regeneration is context collapse.</li>
+    <li><b class="n">05</b><strong>Admission is rare by default.</strong><span class="tag">2.4 / 87</span>A new skill must beat an existing one on paired tasks, or it does not enter.</li>
+    <li><b class="n">06</b><strong>Protected behaviour is replayed before adoption.</strong><span class="tag">64/64 vs 56/64</span>Every edit runs a small regression set of things that already work.</li>
+    <li><b class="n">07</b><strong>Archive, never delete; provenance declared, never inferred.</strong><span class="tag">Hermes</span>Deletion is reversible, and origin is a permission bit, not a guess.</li>
+    <li><b class="n">08</b><strong>Small and focused beats large and exhaustive.</strong><span class="tag">+13 to +24 pp</span>At most 3 modules per skill; prune never-correct entries aggressively.</li>
+    <li><b class="n">09</b><strong>Event-driven, not clock-driven, with a hard budget.</strong><span class="tag">SICA; failed cadence</span>Trigger on failure or change; cap spend per run.</li>
+    <li><b class="n">10</b><strong>Self-report is not evidence.</strong><span class="tag">three-way reconciliation</span>Reconcile every claim against tool calls, files and exit codes.</li>
+  </ol>
+  <p class="src">Source: <code>docs/living-harness.md</code> section 3, lines 96-110.</p>
+</section>
+
+<!-- ============================================================ 4 -->
+<section id="s4">
+  <h2><span class="num">04</span> Architecture A / B / C / D, and what is deliberately not built</h2>
+  <p>Four components in dependency order. A and B are safe to ship first; C and D are gated behind them. A and B are built, D is built except for one unrollbackable line, C is still a specification.</p>
+
+<pre><code>            +----------------------------------------------+
+  every     |  A. Reconciler  (deterministic, no LLM)      |
+  turn ---->|  declared vs on-disk vs loadable -> drift    |
+            +-------------------+--------------------------+
+                                | truthful capability ledger
+            +-------------------v--------------------------+
+  task end ->|  B. Signal capture (cheap, append-only)      |
+            |  failures, env changes, techniques -> inbox  |
+            +-------------------+--------------------------+
+                                | candidates (never auto-promoted)
+            +-------------------v--------------------------+
+  gated     |  C. Authoring gate (LLM, opt-in, rare)       |
+            |  read-before-write - patch - paired eval     |
+            +-------------------+--------------------------+
+                                | accepted diffs + evidence
+            +-------------------v--------------------------+
+  audit     |  D. Ledger + report (append-only, replayable)|
+            |  DONE -> .opencode/factory/candidates.json   |
+            |  snapshot bytes -> curator/blobs/&lt;sha256&gt;    |
+            |  curator_rollback: dry-run, then restore     |
+            +----------------------------------------------+</code></pre>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>A - Reconciler: built</h4>
+      <p><code>plugins/capability-ledger.js</code>, 30,669 bytes, its own plugin so the Factory state machine is untouched. Runs on the per-turn context hook.</p>
+      <ul>
+        <li>10 effective skills, 0 declared-but-unloadable, 0 loadable-but-undeclared</li>
+        <li>9 MCP servers catalogued, 5 enabled; config-level drift 0</li>
+        <li>Three-source compare: <code>opencode.jsonc</code> keys vs store vs loadable</li>
+        <li>Hash-gated drift warning: one note when drift changes, silence on repeat</li>
+        <li>22/22 checks in <code>tests/capability-ledger.test.mjs</code></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>B - Signal capture: built</h4>
+      <p><code>curator/inbox.jsonl</code>, append-only. Nothing is promoted automatically.</p>
+      <ul>
+        <li>31 records: 12 failure, 14 technique, 5 correction</li>
+        <li>Last append 2026-12-07T20:34:00.524Z</li>
+        <li>Factory DONE candidates: <code>lib/curator-candidates.js</code>, 3,221 B, keyed by <code>executionID</code>; 13/13 checks, second call returns <code>skipped</code></li>
+        <li>No production candidates file yet: no DONE run has fired since the feature landed</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>C - Authoring gate: not built</h4>
+      <p>Designed in full, deliberately not implemented: the corpus exists now, but admission has not been calibrated against it.</p>
+      <ul>
+        <li>Read-before-write, patch-only, schema checks: step 7, not built</li>
+        <li>Paired eval has 40 mined cases (20 shellpatch, 20 search); browser and media have 0</li>
+        <li>Correct output when evidence is thin is "no change"</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>D - Ledger and report: built, one bad line</h4>
+      <p><code>curator/ledger.jsonl</code> holds 9 lines; 2 blobs of exact bytes sit in <code>curator/blobs/</code>.</p>
+      <ul>
+        <li>Every new write snapshots before/after bytes to <code>curator/blobs/&lt;sha256&gt;</code> and verifies each blob is a file of the exact size before appending</li>
+        <li><code>curator_rollback</code>: dry-run by default, <code>apply:true</code> restores and re-reads to prove identity</li>
+        <li>Line 5 is a stale snapshot with no blobs; it stays as unrollbackable history</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>4.1 Implementation order, measured</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th class="num">#</th><th>Step</th><th>State</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1</td><td>Fix MCP encoding defects</td><td><span class="badge built">Built</span></td><td>Non-ASCII round-trip under <code>PYTHONIOENCODING=cp437</code>; no <code>charmap</code></td></tr>
+        <tr><td class="num">2</td><td>Reconciler + effective-capabilities</td><td><span class="badge built">Built</span></td><td>10 effective / 0 unloadable / 0 undeclared at 21:32:50Z</td></tr>
+        <tr><td class="num">3</td><td>Hash-gated drift warning</td><td><span class="badge built">Built</span></td><td>Fault-injected ghost skill: exactly 1 note, 0 on repeat</td></tr>
+        <tr><td class="num">4</td><td><code>skill_store_reconcile</code></td><td><span class="badge built">Built</span></td><td>Dry run reports only; apply writes blobs + ledger line</td></tr>
+        <tr><td class="num">5</td><td>Chat inbox append</td><td><span class="badge built">Built</span></td><td>31 valid JSONL records</td></tr>
+        <tr><td class="num">6</td><td>Factory candidate collection at DONE</td><td><span class="badge built">Built</span></td><td>13/13 checks; idempotent by <code>executionID</code>; no production file yet</td></tr>
+        <tr><td class="num">7</td><td>Read-before-write + patch enforcement</td><td><span class="badge notbuilt">Not built</span></td><td>Designed; corpus exists but no enforcement</td></tr>
+        <tr><td class="num">8</td><td>Paired-eval runner + protected set</td><td><span class="badge partial">Partial</span></td><td>40 cases, model-free predicates; no authoring loop consumes them</td></tr>
+        <tr><td class="num">9</td><td>Ledger + rollback command</td><td><span class="badge built">Built</span></td><td>9 ledger lines, 2 blobs, dry-run rollback; 22/22 checks</td></tr>
+        <tr><td class="num">10</td><td>MCP verification on change</td><td><span class="badge partial">Partial</span></td><td>Three-source drift on every reconcile; no automatic health probe on change</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="src">Sources: <code>plugins/capability-ledger.js</code>; <code>lib/curator-ledger.js</code> (10,049 B); <code>lib/curator-candidates.js</code>; <code>curator/ledger.jsonl</code>; <code>curator/blobs/</code>.</p>
+</section>
+
+<!-- ============================================================ 5 -->
+<section id="s5">
+  <h2><span class="num">05</span> Capability surface today</h2>
+  <p>Everything below is read from the live configuration, not from a report. MCP reachability is the exception: it is read from the last real tool record, and unknown is kept as unknown.</p>
+
+  <h3>5.1 Skills: 10 loadable</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Skill</th><th>Source</th><th>What it is for</th></tr></thead>
+      <tbody>
+        <tr><td><code>Docker</code></td><td>disk</td><td>Containers, Compose, WSL memory, the single Docker MCP facade</td></tr>
+        <tr><td><code>capability-failure-protocol</code></td><td>disk</td><td>Repair vs escalate when a tool fails; subagents stop with evidence</td></tr>
+        <tr><td><code>graphify</code></td><td>disk</td><td>Code graph and repository memory queries</td></tr>
+        <tr><td><code>offline-first-ui</code></td><td>disk</td><td>Dashboards whose backend may be stopped</td></tr>
+        <tr><td><code>searxng</code></td><td>disk</td><td>Private web search through the local instance</td></tr>
+        <tr><td><code>standards-gate</code></td><td>disk</td><td>Classify, define the bar, close capability gaps, verify</td></tr>
+        <tr><td><code>tab-hygiene</code></td><td>disk</td><td>Keep browser tabs bounded and closed</td></tr>
+        <tr><td><code>ui-ux-design</code></td><td>disk</td><td>Dark-first tokens, contrast, dense ops layout</td></tr>
+        <tr><td><code>opencode</code></td><td>built-in</td><td>OpenCode configuration and plugin development</td></tr>
+        <tr><td><code>report</code></td><td>built-in</td><td>Collect diagnostics and publish an issue</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Eight of the ten carry a <code>SKILL.md</code> on disk across 5 category folders; the other 2 are built-ins with no path. The store holds 23 rows because it keeps archived and project-scoped entries; 10 are enabled, and none of those points at a missing path.</p>
+
+  <h3>5.2 MCP servers: 5 declared, 9 catalogued, 5 enabled</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Server</th><th>State</th><th>Reachable</th><th>Surface</th></tr></thead>
+      <tbody>
+        <tr><td><code>Browse</code></td><td><span class="badge built">Enabled</span></td><td>unknown</td><td>Real browser: navigate, snapshot, click, screenshot</td></tr>
+        <tr><td><code>Docker</code></td><td><span class="badge built">Enabled</span></td><td>false (live record)</td><td>Single facade merging engine control and the Hub/docs gateway</td></tr>
+        <tr><td><code>Graphify</code></td><td><span class="badge built">Enabled</span></td><td>unknown</td><td>Symbols, callers, impact, tests, recall</td></tr>
+        <tr><td><code>Hermes</code></td><td><span class="badge built">Enabled</span></td><td>unknown</td><td>Agent-to-agent bridge, Telegram channel <code>{{CHANNEL_ID}}</code></td></tr>
+        <tr><td><code>SearXNG</code></td><td><span class="badge built">Enabled</span></td><td>true (live record)</td><td>Self-hosted search, health probe</td></tr>
+        <tr><td><code>context7</code>, <code>github</code>, <code>playwright</code>, <code>DockerDocs</code></td><td><span class="badge notbuilt">Disabled</span></td><td>unknown</td><td>Catalogued, not enabled</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Reachability summary at 21:32:50Z: 1 reachable, 1 unreachable, 7 unknown. <code>SearXNG</code> is <code>true</code> from a live tool record with <code>lastOk</code> 2026-12-07T21:02:18.179Z and source <code>live-record</code>. <code>Docker</code> is <code>false</code> because its last live record is a failure at 2026-12-07T21:27:58.039Z (a 404 from a deliberately invalid repository probe). Servers with no calls stay <code>null</code>, not assumed healthy.</p>
+  <div class="ev"><b>Drift, closed.</b> The duplicate <code>browse</code> / <code>Browse</code> key is gone: <code>opencode.jsonc</code> declares 5 keys and the store holds 9 / 5 enabled. The reconciler compares config keys, store rows and loadable entries as three separate sources and reports config-level drift as its own category. At 21:32:50Z <code>driftCount</code> is 0 with <code>duplicates</code>, <code>unknown</code>, <code>caseMismatch</code> and <code>missing</code> all empty. <code>tests/capability-ledger.test.mjs</code> passes 22/22.</div>
+
+  <h3>5.3 Plugins: 10, 252,778 bytes</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>File</th><th class="num">Bytes</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><code>factory.js</code></td><td class="num">95,234</td><td>Factory state machine, AC gate, evidence resolution, curator writes</td></tr>
+        <tr><td><code>capability-ledger.js</code></td><td class="num">30,669</td><td>Reconciler, three-source drift, reachability</td></tr>
+        <tr><td><code>memory.js</code></td><td class="num">28,591</td><td>Global and project memory, scope by binding</td></tr>
+        <tr><td><code>router.js</code></td><td class="num">21,394</td><td>Provider health, choose, chat failover, limits</td></tr>
+        <tr><td><code>live-guard.js</code></td><td class="num">20,111</td><td>Per-task counters, directives, delegation and share gates</td></tr>
+        <tr><td><code>models.js</code></td><td class="num">18,938</td><td>Model catalog, routing, usage records</td></tr>
+        <tr><td><code>deepai.js</code></td><td class="num">15,268</td><td>DeepAI media API and Code-lane reporting</td></tr>
+        <tr><td><code>freellmapi.js</code></td><td class="num">13,403</td><td>FreeLLMAPI chat readiness, media, search, usage</td></tr>
+        <tr><td><code>eval.js</code></td><td class="num">4,693</td><td>Model-free eval corpus replay</td></tr>
+        <tr><td><code>project-guard.js</code></td><td class="num">4,477</td><td>Project boundary checks</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Naming is provider-level by rule: a plugin is <code>kraken-&lt;system&gt;</code>, never a modality. <code>eval.js</code> is the new file this upgrade; the directory now holds 10 plugins / 252,778 bytes.</p>
+
+  <h3>5.4 Named agents: 14</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Agent</th><th>Pinned model</th><th>Defined in</th><th>Use</th></tr></thead>
+      <tbody>
+        <tr><td><code>kraken</code></td><td>parent model</td><td><code>agents/kraken.md</code></td><td>Front agent, user-facing</td></tr>
+        <tr><td><code>build</code></td><td><code>freepi/deepseek-v4.1-flash</code></td><td><code>agents/build.md</code></td><td>Factory implementation</td></tr>
+        <tr><td><code>test</code></td><td><code>freepi/deepseek-v4.1-flash</code></td><td><code>agents/test.md</code></td><td>Independent tests</td></tr>
+        <tr><td><code>verify</code></td><td><code>freepi/particle</code></td><td><code>agents/verify.md</code></td><td>Read-only evidence</td></tr>
+        <tr><td><code>research</code></td><td><code>freepi/particle</code></td><td><code>agents/research.md</code></td><td>Cited investigation</td></tr>
+        <tr><td><code>criticize</code></td><td><code>deepai-free/claude-haiku-5-5</code></td><td><code>agents/criticize.md</code></td><td>Fresh-context critique</td></tr>
+        <tr><td><code>free-fast</code></td><td><code>freepi/ling-3.0-flash</code></td><td><code>opencode.jsonc</code></td><td>Mechanical work</td></tr>
+        <tr><td><code>free-coder</code></td><td><code>freepi/deepseek-v4.1-flash</code></td><td><code>opencode.jsonc</code></td><td>Implementation and refactor</td></tr>
+        <tr><td><code>free-reason</code></td><td><code>deepai-free/claude-haiku-5-5</code></td><td><code>opencode.jsonc</code></td><td>Review and planning</td></tr>
+        <tr><td><code>free-long</code></td><td><code>freepi/particle</code></td><td><code>opencode.jsonc</code></td><td>Whole-repo reading</td></tr>
+        <tr><td><code>free-router</code></td><td><code>freellmapi/auto:smart</code></td><td><code>opencode.jsonc</code></td><td>Volume work, failover</td></tr>
+        <tr><td><code>general</code></td><td><code>freepi/deepseek-v4.1-flash</code></td><td><code>opencode.jsonc</code></td><td>Built-in, overridden</td></tr>
+        <tr><td><code>explore</code></td><td><code>freepi/particle</code></td><td><code>opencode.jsonc</code></td><td>Built-in, overridden</td></tr>
+        <tr><td><code>plan</code></td><td>none (default)</td><td><code>opencode.jsonc</code></td><td>Planning aid, hidden</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Pins were verified in <code>session_v2</code>, which now holds 252 child sessions. Post-pin lanes appear as measured: <code>free-fast</code> 9 on <code>freepi/ling-3.0-flash</code>, <code>free-coder</code> 8 on <code>freepi/deepseek-v4.1-flash</code>, <code>free-router</code> 6 on <code>freellmapi/auto:smart</code>, <code>free-reason</code> 2 on <code>deepai-free/claude-haiku-5-5</code>, <code>research</code> 3 on <code>freepi/particle</code>, <code>build</code> 5 on <code>freepi/deepseek-v4.1-flash</code>.</p>
+  <h3>5.5 Eval corpus: 40 cases, mined not generated</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Domain</th><th class="num">Prompts</th><th class="num">Sessions</th><th class="num">Cases</th><th>Note</th></tr></thead>
+      <tbody>
+        <tr><td>shellpatch</td><td class="num">502</td><td class="num">228</td><td class="num">20</td><td>Tool calls whose prompt asked for a patch or shell fix</td></tr>
+        <tr><td>search</td><td class="num">49</td><td class="num">16</td><td class="num">20</td><td>Prompts whose trace contains a search or fetch call</td></tr>
+        <tr><td>browser</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><code>insufficient_history</code>: 0 tool parts in 21,397</td></tr>
+        <tr><td>media</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td><code>insufficient_history</code>: 0 tool parts in 21,397</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The cases were mined mechanically from <code>opencode.db</code> at 2026-12-07T19:44:59.755Z; the manifest records 21,397 tool parts in total. <code>eval_run</code> replays model-free predicates (outcome, at least one allowed tool, no error status) and reports 40 cases / 40 passed / 0 failed. A vendor-style "drop the tools" trace fails both predicates tested: shellpatch reports <code>anyTool: none of [shell, edit, write, patch, bash]</code> and search reports <code>anyTool: none of [webfetch, websearch, search, searxng_search]</code>.</p>
+  <p class="src">Sources: <code>plugins/*.js</code>; <code>agents/*.md</code>; <code>opencode.jsonc</code>; <code>factory/stores/mcp-store.json</code>; <code>state/effective-capabilities-7fefba45.json</code>; sqlite <code>opencode.db</code> table <code>session_v2</code>.</p>
+</section>
+
+<!-- ============================================================ 6 -->
+<section id="s6">
+  <h2><span class="num">06</span> Free-model providers and the router, with honest limits</h2>
+  <p>Five providers are declared. Thirty-five model ids are configured across them, but one provider is a local gateway that exposes 326 models on its own. Nothing here is paid: the budget is a $0.30 cap on one lane and zero-cost models everywhere else.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Provider</th><th class="num">Declared models</th><th>Measured limit</th><th>Role</th></tr></thead>
+      <tbody>
+        <tr><td><code>freepi</code></td><td class="num">9</td><td>Cap $0.30; spent $0.001398589; remaining $0.298602; concurrency 1</td><td>Cheap default lanes</td></tr>
+        <tr><td><code>deepai-free</code></td><td class="num">11</td><td>Plan free, <code>isPro: false</code>; no published rate limit (<code>null</code>); lane header must match the current build</td><td>Review and vision lanes</td></tr>
+        <tr><td><code>freellmapi</code></td><td class="num">12</td><td>Gateway 326 models: 112 available, 214 unavailable in the model list; live readiness was 74 at 04:58:46Z</td><td>Failover and volume</td></tr>
+        <tr><td><code>tokenrouter</code></td><td class="num">2</td><td>No published cap; parent's lane</td><td>Parent model</td></tr>
+        <tr><td><code>openrouter</code></td><td class="num">1</td><td>One configured <code>free</code> alias</td><td>Last-resort failover</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The FreeLLMAPI readiness number moves because readiness is a live execution state, not a property of the model list. The model-list file says 112 available at read time; the limits probe at 04:58:46Z said 74 ready. Both are true at their timestamps; neither is invented.</p>
+
+  <h3>6.1 The router is a policy, not a hope</h3>
+  <p><code>plugins/router.js</code> exposes four tools and keeps its decisions in files:</p>
+  <ul>
+    <li><code>router_health</code> probes each provider and caches for 10 minutes; <code>refresh: true</code> forces a pass.</li>
+    <li><code>router_choose</code> walks <code>state/router-policy.json</code>, skips unhealthy or exhausted candidates, returns a pick plus fallbacks and the rejection reason for each.</li>
+    <li><code>router_chat</code> tries up to four candidates in order, records each attempt in <code>state/router-events.jsonl</code>, and stops early on auth, plan or lane failures.</li>
+    <li><code>router_limits</code> reports what each provider publishes, with <code>null</code> where nothing is published.</li>
+  </ul>
+  <p><code>state/router-events.jsonl</code> holds 13 routed calls for 2026-12-07, 3 of them failures. A limit that is not published stays <code>null</code>; the router never invents a number.</p>
+
+  <h3>6.2 Media: five of six modalities proven</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Modality</th><th>Evidence at 04:24:37Z</th><th>State</th></tr></thead>
+      <tbody>
+        <tr><td>image</td><td>model <code>sana</code> to 200: 768x768 JPEG, 49,707 bytes, provider pollinations, keyless, 1 per 45 s, watermarked</td><td><span class="badge built">Verified</span></td></tr>
+        <tr><td>speech</td><td>200, <code>audio/wav</code>, 110,960 bytes</td><td><span class="badge built">Verified</span></td></tr>
+        <tr><td>transcription</td><td>that WAV returned the text "Kraken Media Route is live."</td><td><span class="badge built">Verified</span></td></tr>
+        <tr><td>embeddings</td><td><code>gemini-embedding-001</code>, 3,072 dimensions</td><td><span class="badge built">Verified</span></td></tr>
+        <tr><td>search</td><td>200 via <code>exa-search</code>, 3 results</td><td><span class="badge built">Verified</span></td></tr>
+        <tr><td>video</td><td><code>cogvideox-flash</code> to 502 "All video providers failed (no usable keys)"</td><td><span class="badge notbuilt">Blocked</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Thirty-two provider keys are held in the gateway; none belongs to a video platform. Only pollinations and aihorde are keyless for images.</p>
+  <p class="src">Sources: <code>state/router-limits.json</code> (04:58:46Z); <code>state/freellmapi-models.json</code>; <code>state/freellmapi-media.json</code> (04:24:37Z); <code>state/router-events.jsonl</code>; <code>opencode.jsonc</code> providers section.</p>
+</section>
+
+<!-- ============================================================ 7 -->
+<section id="s7">
+  <h2><span class="num">07</span> Memory layers and scoping</h2>
+  <p>Memory is two stores with one rule: the store follows the session's project binding, not the current directory and not the Factory phase. That distinction was a real defect, fixed on 2026-12-07: a session bound to <code>snake3d</code> that stopped the factory fell back to global memory and hit the global budget.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Layer</th><th>Path</th><th class="num">Entries</th><th class="num">Chars</th><th>Scope</th></tr></thead>
+      <tbody>
+        <tr><td>Global</td><td><code>memory/state.json</code></td><td class="num">13 active / 11 archived</td><td class="num">2,153 active</td><td>Normal chat, any directory</td></tr>
+        <tr><td>Project</td><td><code>&lt;project&gt;/.opencode/factory/memory/state.json</code></td><td class="num">4 active</td><td class="num">985</td><td>Bound project, persists after STOP</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The project store for <code>snake3d</code> (2,555 bytes) holds four entries: stack and build, architecture split (pure logic vs renderer), verification method (headless Chrome 158 plus CDP, since Browse was unavailable), and a console-noise note about SwiftShader GL warnings. Those are lessons that belong to that project and were deliberately not copied into global memory.</p>
+
+  <h3>7.1 Budgets are hard, archive is reversible</h3>
+  <ul>
+    <li>Per-entry cap: 2,000 characters; injection cap: 5,200 characters (<code>plugins/memory.js</code> constants <code>MAX_ENTRY_CHARS</code> line 39, <code>MAX_INJECT_CHARS</code> line 40).</li>
+    <li>Per-store write budgets: 2,200 for <code>memory</code>, 1,375 for <code>user</code> (<code>STORES.*.limit</code>, lines 36-37). These are write budgets, not injection caps.</li>
+    <li>A write that would exceed the store budget is refused with <code>OVER_BUDGET</code>; the caller must send one batch that frees room first.</li>
+    <li>Removal archives (11 of 24 global items are archived), so a wrong deletion is restorable by id.</li>
+    <li>Edits are recorded in <code>memory/events.jsonl</code> with before/after text and a reason.</li>
+  </ul>
+  <p>Two global entries were wrong and were corrected rather than left in place: a false claim that the guard blocks after 6 heavy calls regardless of delegation, and a false claim that project memory ended at STOP. The media entry has been revised as verification moved from "all media blocked" to "five modalities proven, video blocked".</p>
+  <div class="ev"><b>Doc-vs-code check closed two real mismatches.</b> A stored note and the design doc claimed injection was capped at "6 items, 1400 chars". <code>plugins/memory.js</code> has no item-count cap and <code>MAX_INJECT_CHARS = 5200</code>; the 2200/1375 numbers are per-store write budgets, not injection caps. Both doc passages were corrected; see 9.1.</div>
+  <p class="src">Sources: <code>plugins/memory.js</code>; <code>memory/state.json</code>; <code>memory/events.jsonl</code>; <code>Projects/snake3d/.opencode/factory/memory/state.json</code>.</p>
+</section>
+
+<!-- ============================================================ 8 -->
+<section id="s8">
+  <h2><span class="num">08</span> The live guard: directives, enforcement, and what the metrics say</h2>
+  <p>The first audit proved that a written rule is not a behaviour. A normal-mode session did 12 shell calls itself, delegated nothing, and wrote no memory, while its system prompt asked for both. So the guard measures a task epoch and injects the measurement back into context. State lives in <code>state/live/&lt;session&gt;.json</code>; 105 such ledgers exist, and 3 of them record blocks, 5 refusals in total (maximum 2 in one epoch, so none reached the 3-refusal release in stored state).</p>
+
+  <h3>8.1 What is counted, and when it speaks</h3>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Signal</th><th>Threshold</th><th>Effect</th></tr></thead>
+      <tbody>
+        <tr><td>Heavy calls (<code>shell</code>, <code>write</code>, <code>edit</code>, <code>patch</code>)</td><td>5+</td><td><code>DELEGATION DEBT</code> directive, naming the lanes</td></tr>
+        <tr><td>Heavy calls with share below the floor</td><td>6 (<code>DELEGATION_BLOCK_AT</code>)</td><td><code>DELEGATION SHARE</code> refusal of the call</td></tr>
+        <tr><td>Pinned child work as a share of all heavy work</td><td>&lt; 25% (<code>DELEGATION_SHARE_MIN</code>)</td><td>Refuse, but only above 6 parent heavy calls</td></tr>
+        <tr><td>Refusals in one epoch</td><td>3 (<code>DELEGATION_BLOCK_MAX</code>)</td><td>Gate releases; a session can never deadlock</td></tr>
+        <tr><td>Pinned child ran, but no child did shell/write work</td><td>10 warn / 16 refuse</td><td><code>COSMETIC DELEGATION</code>; the parent must move real work out</td></tr>
+        <tr><td>Total calls with zero memory writes</td><td>8</td><td><code>MEMORY CLOSE-OUT PENDING</code>, naming the correct store</td></tr>
+        <tr><td>Failed capability tool, not yet succeeded again</td><td>immediate</td><td><code>CAPABILITY FAILURE UNRESOLVED</code> while it lasts</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Only 12 lanes discharge the delegation requirement: <code>free-fast</code>, <code>free-coder</code>, <code>free-reason</code>, <code>free-long</code>, <code>free-router</code>, <code>build</code>, <code>test</code>, <code>verify</code>, <code>research</code>, <code>criticize</code>, <code>general</code>, <code>explore</code>. Every one is pinned. A child session is never gated: a child <i>is</i> the delegation.</p>
+
+  <h3>8.2 The delegation story, measured</h3>
+  <p>Before pinning, the gate accepted any subagent, and every Factory role was secretly running on the parent's quota. The history in <code>session_v2.model</code> still shows it across 252 child sessions:</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Agent</th><th class="num">Child sessions</th><th>Model recorded</th></tr></thead>
+      <tbody>
+        <tr><td><code>build</code></td><td class="num">91</td><td>tokenrouter (the parent's model)</td></tr>
+        <tr><td><code>general</code></td><td class="num">19</td><td>tokenrouter</td></tr>
+        <tr><td><code>verify</code></td><td class="num">17</td><td>tokenrouter</td></tr>
+        <tr><td><code>producer</code></td><td class="num">14</td><td>tokenrouter (removed agent, history remains)</td></tr>
+        <tr><td><code>explore</code></td><td class="num">11</td><td>tokenrouter</td></tr>
+        <tr><td><code>test</code></td><td class="num">5</td><td>tokenrouter</td></tr>
+        <tr><td><code>research</code></td><td class="num">4</td><td>tokenrouter</td></tr>
+        <tr><td><code>criticize</code></td><td class="num">3</td><td>tokenrouter</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>That is 164 child sessions on the parent's lane. A second block of 30 <code>build</code> sessions ran on <code>opencode/subq-savant-1.4-free</code>. After pinning, the free models listed in 5.4 appear in the same table: <code>free-fast</code> 9, <code>free-coder</code> 8, <code>free-router</code> 6, <code>free-reason</code> 2, <code>research</code> 3 and <code>build</code> 5.</p>
+
+  <h3>8.3 The share gate, and the bug that hid it</h3>
+  <p>The gate no longer refuses on "zero delegations". It refuses only when pinned child work is below <code>DELEGATION_SHARE_MIN = 0.25</code> of all heavy work, measured after 6 parent heavy calls. The formula is pinned child heavy / (parent heavy + all child heavy).</p>
+  <ul>
+    <li><code>tests/live-guard.test.mjs</code> (9,363 bytes): 15/15 checks pass, including the 25% floor allowed and 10% blocked.</li>
+    <li>An extraction bug recorded <code>childSessionID: null</code> for delegated calls; the live directive could not see child work, so the gate was measuring zero. Fixed: parsing now records <code>childSessionSource: "regex"</code>.</li>
+    <li>The fix is visible in the ledger: the 5 delegated entries at 21:00-21:24Z resolved their child ids by regex; 10 older entries from 06:20-06:43Z still carry <code>null</code> and are historical.</li>
+    <li>The parent's live directive at 2026-12-07T20:46:09Z read <code>share 77% (43/56)</code>  -  43 heavy calls in pinned children out of 56 total. The current parent ledger's epoch 7 read 6 parent heavy + 31 child heavy (83.8%) when this brief was written; the counter resets per epoch, so the share moves with the work.</li>
+  </ul>
+
+  <h3>8.4 How to verify the model pins yourself</h4>
+<pre><code>py -3 -c "import sqlite3; c=sqlite3.connect(r'file:{{HOME}}/.local/share/opencode/opencode.db?mode=ro',uri=True); [print(r) for r in c.execute('select agent,model,count(*) from session_v2 where parent_id is not null group by 1,2 order by 3 desc')]"</code></pre>
+  <p class="note">A root session ignores an agent's pinned model; pins apply to subagent sessions. That is why the check filters on <code>parent_id is not null</code>.</p>
+  <p class="src">Sources: <code>plugins/live-guard.js</code> (constants at lines 45-63 and 234, 312-314); <code>tests/live-guard.test.mjs</code>; <code>state/live/</code> (105 ledgers); sqlite <code>opencode.db</code>.</p>
+</section>
+
+<!-- ============================================================ 9 -->
+<section id="s9">
+  <h2><span class="num">09</span> Known defects, corrections, and open questions</h2>
+  <p>This section exists because principle 10 applies to the harness itself. Every item below was observed on this install; the fixed ones carry the evidence that closed them.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Defect</th><th>State</th><th>Evidence / fix</th></tr></thead>
+      <tbody>
+        <tr><td>Skill store claimed 21 enabled; 9 loadable, 1 missing path, 13 project-only, 2 undeclared</td><td><span class="badge built">Fixed</span></td><td>Now 23 entries / 10 enabled / 0 missing paths; effective 10, drift 0/0</td></tr>
+        <tr><td>SearXNG returned 200 then crashed on non-ASCII</td><td><span class="badge built">Fixed</span></td><td>UTF-8 buffer I/O; round-trip under <code>PYTHONIOENCODING=cp437</code>; live success 21:02:18Z</td></tr>
+        <tr><td>Delegation accepted unpinned lanes; 164 child sessions on the parent's model</td><td><span class="badge built">Fixed</span></td><td>Pins in frontmatter/config; <code>SELECTED_AGENTS</code>; models verified in <code>session_v2</code></td></tr>
+        <tr><td><code>ac_set_status</code> only checked delegation inside LOOP; <code>factory_stop</code> first bypassed it</td><td><span class="badge built">Fixed</span></td><td>PASS outside LOOP now requires a recorded <code>build</code>/<code>test</code>/<code>verify</code> run</td></tr>
+        <tr><td>Cosmetic delegation: <code>childHeavy</code> captured at call-return, always 0</td><td><span class="badge built">Fixed</span></td><td>Lazy <code>childHeavyOf()</code> reads the child ledger at gate time; regression test added</td></tr>
+        <tr><td>Delegation extraction recorded <code>childSessionID: null</code>; the share gate saw 0 child work</td><td><span class="badge built">Fixed</span></td><td><code>source=regex</code> now; 5 entries resolved; 10 older nulls remain as history</td></tr>
+        <tr><td>Model routing pointed every role at <code>opencode/tinsel-alpha-free</code>, a provider that does not exist; a <code>producer</code> ghost had 14 sessions</td><td><span class="badge built">Fixed</span></td><td>Routes rewritten to existing providers; <code>producer</code> removed (history remains)</td></tr>
+        <tr><td>Plugin id <code>kraken-freellmapi-media</code> described half the provider</td><td><span class="badge built">Fixed</span></td><td>Renamed <code>kraken-freellmapi</code>; naming rule in docs section 16</td></tr>
+        <tr><td>DeepAI described as having "no chat endpoint" in a stored note and 3 doc passages</td><td><span class="badge built">Fixed</span></td><td>Claims scoped to the public media API; Code lane named as <code>deepai-free</code></td></tr>
+        <tr><td>Doc claimed memory injection "6 items, 1400 chars"; code has no item cap and 5,200 chars</td><td><span class="badge built">Fixed</span></td><td>Doc corrected; checker now 9 MATCH / 0 MISMATCH / 5 UNVERIFIED, exit 0</td></tr>
+        <tr><td>Duplicate <code>browse</code> / <code>Browse</code> MCP keys</td><td><span class="badge built">Fixed</span></td><td>Config now 5 keys; three-source drift returns <code>driftCount 0</code> with all drift buckets empty</td></tr>
+        <tr><td>Curated ledger line 5 (<code>mcp_reconcile</code>) is a stale snapshot, not a rollback candidate</td><td><span class="badge notbuilt">Open</span></td><td>See 9.1: no blobs, wrong afterSha, timestamp precedes its append; kept as unrollbackable history</td></tr>
+        <tr><td>Byte-level config rollback is unsafe while writers rewrite <code>opencode.jsonc</code></td><td><span class="badge notbuilt">Open</span></td><td>File rewritten at 20:09:15Z after line 5's snapshot; restore would fight live writers</td></tr>
+        <tr><td>Video generation has no usable provider key</td><td><span class="badge notbuilt">Blocked</span></td><td>502 "All video providers failed (no usable keys)"</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>9.1 The unrollbackable line, in full</h3>
+  <p>Ledger line 5 is a real record with a fake guarantee. It names <code>beforeSha</code> 1c90bdcb... and <code>afterSha</code> 716646ccd996ef7cca8b3da6cb9b922c2400d447b4a0f9ca1aa5a0b8874d8d2f, but its blobs were never written to the real curator dir (the only blob stores on disk are temp dirs under <code>%TEMP%\curator-rollback-*</code>). Its <code>afterSha</code> does not match <code>opencode.jsonc</code> on disk, which hashes to b8a818cdae21b39d9f89aa9187df70870f6cf058f2bcd77cc66e18028f6db11f at 17,676 bytes. And its <code>at</code> (2026-12-07T00:40:30.087Z) predates the append of lines 1-4 (00:45-00:47Z). It is left untouched as unrollbackable history; <code>curator/inbox.jsonl</code> line 31 records it.</p>
+  <p>The safety property that now holds: every new ledger line writes its before/after bytes to <code>curator/blobs/&lt;sha256&gt;</code> and refuses to append unless each blob is a regular file of the exact expected size. The two blobs on disk are the skill-store snapshot pair  -  aec17621...ca6b78 (9,894 bytes) and 0e3495b0...ace81c (10,058 bytes)  -  and both filenames equal the sha256 of their bytes. Each proof run appended 2 lines (5 to 7, then 7 to 9) and restored the sha exactly: before aec17621, after 0e3495b0, restored aec17621, <code>IDENTICAL=true</code>.</p>
+  <p>The remaining hazard is not the ledger; it is the target. <code>opencode.jsonc</code> was rewritten at 20:09:15Z after line 5's snapshot. A byte-level restore of a live config is unsafe while something else may write it, so rollback is a curator-store tool, not a config-management tool.</p>
+
+  <h3>9.2 The doc-vs-code checker</h3>
+  <p><code>scripts/check-doc-constants.py</code> (265 lines) extracts 11 constants from <code>plugins/*.js</code> and <code>lib/*.js</code> and matches them against claims in <code>docs/living-harness.md</code>. First run found 2 real mismatches: the "6 items, 1400 chars" claim, and the 2200/1375 line conflating per-store write budgets with injection caps. Both were fixed. Current run: 9 MATCH, 0 MISMATCH, 5 UNVERIFIED (literal thresholds 5+, 8+, 10/16, and two external spec numbers), exit 0.</p>
+
+  <h3>9.3 Open questions, stated as questions</h3>
+  <ol>
+    <li><b>Is 40 cases enough to calibrate authoring?</b> The corpus replays real predicates, but it has zero browser and zero media history. Two domains have no baseline at all.</li>
+    <li><b>Paired evidence may be unaffordable</b> for a single-user install. The admission paper admitted 2.4 of 87 with a budget (unverified). "Propose, don't adopt" may be the correct final state.</li>
+    <li><b>Selector accuracy is ~43% regardless of maintenance</b> (unverified). That, not tuning, is why the catalog should stay under roughly 15 global skills. It currently holds 10.</li>
+    <li><b>Hermes already implements most of this</b> and runs on the same machine. Pointing the harness at Hermes' curator and building only the reconciler remains a legitimate alternative; it was not chosen because Hermes' curator is coupled to its own store.</li>
+    <li><b>The evidence base is arXiv-heavy.</b> The SOTA pass ran while search was broken. SearXNG now has a live success record, so the re-run is possible; it has not happened.</li>
+  </ol>
+  <p class="src">Sources: <code>curator/inbox.jsonl</code> (31 records); <code>curator/ledger.jsonl</code> (9 lines); <code>curator/blobs/</code>; <code>scripts/check-doc-constants.py</code>; <code>docs/living-harness.md</code> sections 8, 12-16.</p>
+</section>
+
+<!-- ============================================================ 10 -->
+<section id="s10">
+  <h2><span class="num">10</span> Weakest links, honestly</h2>
+  <p>These are the places where the harness is thinner than the rest of this document makes it sound.</p>
+  <ol>
+    <li><b>The eval corpus has no browser or media history.</b> Of 21,397 tool parts mined from <code>opencode.db</code>, zero were browser and zero were media, so those files have 0 cases. They are reported as <code>insufficient_history</code>, not padded. Any authoring claim in those domains would be untested.</li>
+    <li><b>Five literature claims cannot be sourced.</b> The -15 pp after 30 rounds, 2.4-of-87 admission, ~43% selection and +13-24 pp pruning gain, part of the MCP registry/versioning detail, and part of the attack taxonomy are <code>[I]</code>. They still appear in the principles as provenance tags, and they must not be quoted as measured results.</li>
+    <li><b>Ledger line 5 is unrollbackable.</b> It has no blobs, its afterSha does not match disk, and its timestamp predates its append. Ten of 15 delegated records in session ledgers also carry a null child id from before the extraction fix. History that cannot be repaired is still useful only if it is labelled.</li>
+    <li><b>Config rollback is unsafe while writers rewrite <code>opencode.jsonc</code>.</b> The file changed at 20:09:15Z after the last snapshot. The ledger can restore a curator-store byte image; it cannot promise that a live config file stays restored.</li>
+    <li><b>The share gate depends on child-ledger capture.</b> It reads child heavy work from <code>state/live/&lt;child&gt;.json</code>. If the child id is missing, the denominator is right and the numerator is zero. The regex extraction fixed the new path; 10 historical records remain null, and any future parser change is a silent failure mode.</li>
+  </ol>
+  <p>What would change the verdict, in order: browser and media history for the eval corpus, primary sources for the five unverified claims, a repair path for ledger line 5 that still preserves audit history, and a second Factory project that is not a browser game. Until then, the harness is strongest exactly where it started: noticing when its own records are wrong, and refusing to let the agent spend the parent's budget while claiming it delegated.</p>
+
+  <h3>10.1 The one-line self-assessment</h3>
+  <div class="ev"><b>Measured maintenance is shipped and enforced; autonomous self-improvement is still not built.</b> The 10 plugins, 10 loadable skills, 31 inbox + 9 ledger records, 40/40 eval cases, 6/6 Factory ACs and 15/15 guard tests are real. The authoring gate remains a design; the ledger now has content-addressed blobs and a working dry-run rollback, with one stale line kept as evidence of the old failure.</div>
+</section>
+
+<!-- ============================================================ status -->
+<section id="status">
+  <h2><span class="num">--</span> Status table</h2>
+  <p>Each row names its own evidence. "Built" means a file exists and a check passed; "Partial" means the file exists but the guarantee does not; "Not built" means designed only.</p>
+  <div class="tablewrap">
+    <table>
+      <thead><tr><th>Item</th><th>State</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Reconciler + effective-capability ledger</td><td><span class="badge built">Built</span></td><td>10 effective, 0 drift; <code>capability-ledger.js</code> 30,669 B; snapshot 21:32:50Z</td></tr>
+        <tr><td>Hash-gated drift warning</td><td><span class="badge built">Built</span></td><td>Fault-injected ghost skill produced exactly 1 note, 0 on repeat</td></tr>
+        <tr><td>Explicit <code>skill_store_reconcile</code></td><td><span class="badge built">Built</span></td><td>9 ledger lines; before/after blobs + SHA-256; dry run reports only</td></tr>
+        <tr><td>Chat signal inbox</td><td><span class="badge built">Built</span></td><td>31 records: 12 failure, 14 technique, 5 correction</td></tr>
+        <tr><td>Factory candidate collection at DONE</td><td><span class="badge built">Built</span></td><td>13/13 checks; keyed by <code>executionID</code>; second call <code>skipped</code>; no production file yet</td></tr>
+        <tr><td>Read-before-write + patch-only enforcement</td><td><span class="badge notbuilt">Not built</span></td><td>Step 7; corpus exists, enforcement does not</td></tr>
+        <tr><td>Paired eval + protected regression set</td><td><span class="badge partial">Partial</span></td><td>40 mined cases, 40/40 pass; no authoring loop consumes them</td></tr>
+        <tr><td>Content-addressed ledger + rollback</td><td><span class="badge built">Built</span></td><td>9 ledger lines; 2 sha-verified blobs; line 5 unrollbackable, kept as history</td></tr>
+        <tr><td>MCP verification on change</td><td><span class="badge partial">Partial</span></td><td>Three-source drift on every reconcile, driftCount 0; no health probe on change</td></tr>
+        <tr><td>Live guard: counters, directives, refusals</td><td><span class="badge built">Built</span></td><td><code>live-guard.js</code> 20,111 B; 105 ledgers; 3 with blocks, 5 refusals total</td></tr>
+        <tr><td>Delegation pinning across 12 lanes</td><td><span class="badge built">Built</span></td><td>252 child sessions; 164 pre-pin children on tokenrouter; post-pin lanes verified</td></tr>
+        <tr><td>Guard regression suite</td><td><span class="badge built">Built</span></td><td><code>tests/live-guard.test.mjs</code> 9,363 B, 15/15 PASS</td></tr>
+        <tr><td>Two-layer memory with binding-based scope</td><td><span class="badge built">Built</span></td><td>13 global active / 2,153 chars; 4 project active / 985 chars</td></tr>
+        <tr><td>Free-model router and limits</td><td><span class="badge built">Built</span></td><td>5 providers, 35 ids; gateway 326 models (112 available); 13 calls / 3 failures</td></tr>
+        <tr><td>Media and search gateway</td><td><span class="badge partial">Partial</span></td><td>5 of 6 modalities verified; video 502, no keys</td></tr>
+        <tr><td>Transcription</td><td><span class="badge built">Built</span></td><td>Local whisper via <code>scripts/transcribe.py</code>; WAV to text proven at 04:24:37Z</td></tr>
+        <tr><td>Provider-level plugin naming</td><td><span class="badge built">Built</span></td><td>10 plugins, all <code>kraken-&lt;system&gt;</code>; rename documented in section 16</td></tr>
+        <tr><td>Eval corpus for authoring</td><td><span class="badge built">Built</span></td><td>40 cases (20+20), <code>eval_run</code> 40/40; browser/media 0 = insufficient_history</td></tr>
+        <tr><td>Video generation</td><td><span class="badge notbuilt">Blocked</span></td><td>No NovAI or HuggingFace key; 502 on every provider</td></tr>
+        <tr><td>Three-source MCP drift</td><td><span class="badge built">Built</span></td><td>5 config keys / 9 catalogued / 5 enabled; 22/22 capability-ledger checks</td></tr>
+        <tr><td>Per-server reachability</td><td><span class="badge built">Built</span></td><td>1 reachable / 1 unreachable / 7 unknown; SearXNG true at 21:02:18Z</td></tr>
+        <tr><td>Delegation share gate</td><td><span class="badge built">Built</span></td><td>25% floor; 15/15 checks; live directive 43/56 = 77%</td></tr>
+        <tr><td>Doc-vs-code constant checker</td><td><span class="badge built">Built</span></td><td>11 constants; 9 MATCH, 0 MISMATCH, 5 UNVERIFIED, exit 0</td></tr>
+        <tr><td>Curator content-addressed writes</td><td><span class="badge built">Built</span></td><td>blob filename = sha256(bytes); exact-size verify before append; 2 blobs on disk</td></tr>
+        <tr><td>Curator rollback command</td><td><span class="badge built">Built</span></td><td>dry-run default; <code>apply:true</code> restores and re-reads; <code>IDENTICAL=true</code></td></tr>
+        <tr><td>Factory DONE candidates file</td><td><span class="badge built">Built</span></td><td><code>lib/curator-candidates.js</code> 3,221 B; 13/13 checks; idempotent by <code>executionID</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="foot">
+  <span>The Living Harness - self-assessment brief, 2026-12-07.</span>
+  <span>Every count above was read from a file on this machine; the paths are given per section.</span>
+</div>
+
+</main>
+</div>
+</body>
+</html>
